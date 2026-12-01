@@ -61,9 +61,9 @@ src/
 │   ├── scripts/             # smooth-scroll.ts
 │   └── styles/              # global.css y sus capas
 └── pages/
-    ├── index.astro          # / → /es/ (302)
-    ├── es/index.astro       # monta el slice con lang="es"
+    ├── index.astro          # / (landing en español)
     ├── en/index.astro       # monta el slice con lang="en"
+    ├── es/index.astro       # /es/ → / (alias 301 / fallback)
     └── _contexts/           # fuera del router
         └── home/index/
             ├── Page.astro   # raíz del slice: layout + secciones + scripts
@@ -77,7 +77,7 @@ src/
 | `src/i18n` | Traducir chrome compartido y construir URLs | `config` | `pages`, `infra` |
 | `src/infra` | Componentes, layout, estilos y utilidades reutilizables | `config`, `i18n` | `pages` (ningún slice) |
 | `src/pages/_contexts` | Composición y copy de una página | `infra`, `config`, `i18n`, su propio `i18n.ts` | otros slices |
-| `src/pages/{es,en}` | Cablear una ruta con su slice | slice de la página | lógica o markup de página |
+| `src/pages` (raíz y `en/`) | Cablear una ruta con su slice | slice de la página | lógica o markup de página |
 
 Reglas duras:
 
@@ -112,10 +112,10 @@ flowchart TB
 
 1. `astro build` evalúa `astro.config.mjs`, que declara el esquema de `astro:env`,
    el enrutado i18n y las integraciones.
-2. Astro resuelve cada archivo de `src/pages/{es,en}/` como una ruta.
-3. `es/index.astro` y `en/index.astro` importan `home/index/Page.astro` y le pasan
-   `lang`.
-4. `Page.astro` selecciona `homeCopy[lang]`, monta `BaseLayout` y ordena las ocho
+2. Astro resuelve cada archivo de `src/pages/` y `src/pages/en/` como una ruta.
+3. `index.astro` (español) y `en/index.astro` (inglés) importan
+   `home/index/Page.astro` y le pasan `lang`; `es/index.astro` es un alias 301.
+4. `Page.astro` selecciona `homeCopy[lang]`, monta `BaseLayout` y ordena las nueve
    secciones dentro de `.slide-stack`.
 5. `BaseLayout` importa `global.css` una sola vez, escribe todo el metadata del
    documento (canonical, `hreflang`, `x-default`, Open Graph, Twitter y JSON-LD) y
@@ -158,20 +158,23 @@ siguen disponibles.
 ## 7. Internacionalización
 
 - `locales = ['es', 'en']`, `defaultLocale = 'es'`.
-- `prefixDefaultLocale: true`: toda URL es `/es/…` o `/en/…`.
-- `/` redirige a `/es/` con un meta refresh de 0 s (`src/pages/index.astro`). Los
-  hosts que leen `public/_redirects` emiten un 302 antes de servir el HTML.
+- `prefixDefaultLocale: false`: el español vive en `/` y el inglés en `/en/`.
+- `/es/` es un alias permanente: los hosts que leen `public/_redirects` emiten un
+  301; los demás sirven `src/pages/es/index.astro`, un fallback `noindex` con meta
+  refresh de 0 s hacia `/`.
 - El chrome (cabecera, pie, accesibilidad) vive en `src/i18n/ui.ts` y se resuelve
   con `t(locale, key)`; el copy de página vive en el `i18n.ts` del slice.
 - El tipo `Locale` se deriva de `locales`; añadir un idioma obliga al compilador a
   señalar cada `Record<Locale, …>` incompleto.
 - Las URLs se construyen con `localePath(locale, path)`, puro y usable en Astro y
-  Vue. `astro:i18n` se reserva para código exclusivo de Astro.
+  Vue. `localePath('es')` devuelve `/`; `localePath('en', 'projects')` devuelve
+  `/en/projects/`. `astro:i18n` se reserva para código exclusivo de Astro.
 - `BaseLayout` es el único lugar que escribe canonical, alternates y `x-default`.
 
 Añadir una página exige cuatro cambios coordinados: el slice con su `Page.astro`,
-`sections/` e `i18n.ts`; la ruta en `es/`; la ruta en `en/`; y, si aplica, la clave
-en `site.routes`.
+`sections/` e `i18n.ts`; la ruta por defecto en `src/pages/<page>/`; la ruta en
+`en/`; y, si aplica, la clave en `site.routes`. `/es/...` es un alias 301, no un
+archivo de ruta.
 
 ## 8. Presentación y tokens
 
@@ -199,8 +202,11 @@ reexportadas en `src/config/env.ts`:
 | Variable | Contexto | Obligatoria | Uso |
 |---|---|---|---|
 | `PUBLIC_SITE_URL` | cliente | sí (build) | `site`, canonical, `hreflang`, sitemap, OG |
-| `PUBLIC_SITE_NAME` | cliente | no (default `Trebor`) | Marca en cabecera, pie y títulos |
+| `PUBLIC_SITE_NAME` | cliente | no (default `Trebor`) | Marca en cabecera, pie, `og:site_name` y `WebSite` |
 | `PUBLIC_CONTACT_EMAIL` | cliente | no | Enlaces `mailto:` y CTA de contacto |
+
+El nombre de la persona (`site.author`) no es una variable de entorno: vive en
+`src/config/site.ts` y alimenta el título, el `Person` de JSON-LD y el copyright.
 
 Regla de tres sitios: esquema en `astro.config.mjs`, entrada en `.env.example`,
 reexportación en `src/config/env.ts`. El consumo es siempre `@/config`, nunca
@@ -224,7 +230,8 @@ npm run preview   # sirve el build localmente
   `dist/_redirects`, `dist/_headers` y las tarjetas `dist/og/{es,en}.jpg`.
 - `public/_headers` (Netlify/Cloudflare) y `vercel.json` (Vercel) definen HSTS,
   CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, cache inmutable
-  de `_astro/` y el 302 de `/` a `/es/`. nginx necesita equivalentes.
+  de `_astro/` y el 301 de `/es/` a `/`. El salto de `www` al apex es una Redirect
+  Rule de Cloudflare. nginx necesita equivalentes.
 - El retrato vive en `src/assets/` y `astro:assets` genera AVIF, WebP y JPEG con
   `srcset`; las fuentes se sirven desde `public/`. No hay peticiones a terceros.
 - `dist/`, `.astro/`, `node_modules/` y `graphify-out/` no se versionan. `.env` y
@@ -236,7 +243,7 @@ npm run preview   # sirve el build localmente
 |---|---|
 | Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el detalle de proyectos se cambia con radios nativos; el manifiesto aparece completo; el formulario no compone el correo y queda el enlace `mailto:`; falta el botón flotante de secciones, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
 | Formulario inválido | Cada campo expone `aria-invalid` y un error inline asociado; el foco va al primer campo inválido |
-| Ruta desconocida | `dist/404.html` sirve una página bilingüe `noindex` con enlaces a `/es/` y `/en/` |
+| Ruta desconocida | `dist/404.html` sirve una página bilingüe `noindex` con enlaces a `/` y `/en/` |
 | Viewport menor de `1024 × 720` | El home vuelve al flujo vertical normal; el modo apilado no se activa |
 | `prefers-reduced-motion: reduce` | La rueda, las teclas y los saltos usan scroll nativo; orbes, pulso del manifiesto y drift de las pantallas quedan detenidos |
 | Puntero táctil o grueso | La rueda no se intercepta; se conserva la inercia del sistema |
@@ -244,14 +251,15 @@ npm run preview   # sirve el build localmente
 | `PUBLIC_CONTACT_EMAIL` vacío | Los CTAs apuntan a `#contacto`; el formulario se renderiza pero no puede enviar y muestra el aviso de no configurado |
 | `PUBLIC_SITE_URL` vacía | El build de producción falla con un mensaje explícito; en desarrollo se usa `http://localhost:4321` |
 | Navegador sin `IntersectionObserver` | Las animaciones de entrada no se ejecutan; el contenido permanece visible (`BuildProcess` lo comprueba explícitamente, el resto falla en silencio) |
-| Host sin reescrituras | `/` sirve el HTML con meta refresh de 0 s; los hosts que leen `_redirects` emiten un 302 |
+| Host sin reescrituras | `/es/` sirve el HTML con meta refresh de 0 s hacia `/`; los hosts que leen `_redirects` emiten un 301 |
 
 ## 12. Verificación
 
 Cualquier cambio:
 
 1. `npm run build` debe terminar sin errores.
-2. Revisar `/es/` y `/en/` en el servidor de desarrollo, no solo el fuente.
+2. Revisar `/`, `/en/` y el fallback `/es/` en el servidor de desarrollo, no solo
+   el fuente.
 3. Comprobar que el HTML construido no incorpora scripts de hidratación de Vue
    (`client:*`). Los scripts permitidos son los siete de la tabla de §6.
 4. Revisar que el texto visible no esté codificado en `.astro` o `.vue`: debe
@@ -260,7 +268,7 @@ Cualquier cambio:
 6. Comprobar que `dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html` y
    `dist/og/*.jpg` existen, y que el JSON-LD del HTML parsea como JSON válido.
 7. Si cambia el hero o la marca, regenerar `public/og/{es,en}.jpg` capturando
-   `/es/` y `/en/` a 1200×630 con Chrome headless y convirtiendo a JPEG.
+   `/` y `/en/` a 1200×630 con Chrome headless y convirtiendo a JPEG.
 
 No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
 
@@ -282,6 +290,8 @@ No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
 - `docs/visual-reference.md` conserva una propuesta de paleta anterior; la paleta
   vigente es la de `src/infra/styles/theme.css`.
 - El sitio no tiene CMS: el copy se edita en los `i18n.ts` y se reconstruye.
+- La landing es una sola página indexable; las páginas de proyecto/caso son la
+  siguiente palanca de SEO y todavía no existen.
 
 ## 14. Decisiones
 
@@ -292,6 +302,7 @@ No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
 | [0003](./decisions/0003-rutas-con-prefijo-de-locale.md) | Rutas con prefijo de locale y copy tipado |
 | [0004](./decisions/0004-progressive-enhancement.md) | Mejora progresiva y cero hidratación |
 | [0005](./decisions/0005-tokens-css-first.md) | Tailwind 4 CSS-first con tokens centralizados |
+| [0006](./decisions/0006-landing-en-la-raiz-y-apex-canonico.md) | Landing en la raíz y apex canónico |
 
 Cuando una decisión cambie, se escribe un ADR nuevo que referencia y reemplaza al
 anterior. Los ADR no se borran.

@@ -36,6 +36,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.05
     letterSpacing: "-0.032em"
+  quote:
+    fontFamily: "'Archivo', 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif"
+    fontSize: "clamp(2.25rem, 4vw, 4.25rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   title:
     fontFamily: "'Archivo', 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif"
     fontSize: "1.25rem"
@@ -236,6 +242,7 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 ### Hierarchy
 - **Display** (400, `clamp(2.6875rem, 5.35vw, 7rem)`, 1.0, `-0.04em`): solo el titular del hero. El peso regular es deliberado: la escala y el tracking hacen el trabajo.
 - **Headline** (400, `clamp(1.875rem, 3.1vw, 3.5rem)`, 1.05, `-0.032em`): títulos de sección, máx. 672 px de ancho.
+- **Quote** (400, `clamp(2.25rem, 4vw, 4.25rem)`, 0.98, `-0.035em`): titular de la sección de citas; una pausa editorial antes del contacto.
 - **Title** (500, 1.25rem, 1.15, `-0.02em`): títulos de tarjeta.
 - **Subtitle** (600, 0.9375rem, 1.25, `-0.015em`): nombre de empresa en el índice, título de proyecto y de solución.
 - **Panel title** (600, 1.5rem en móvil y 1.75rem en escritorio, 1.1, `-0.028em`): nombre de la empresa en la ficha.
@@ -261,7 +268,7 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 
 Marco a sangre completa, sin borde exterior ni tope de 1440 px. El contenido respira con el gutter, no con un contenedor centrado: 18 px en móvil, 24 px desde 768, 44 px desde 1024.
 
-Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en ocho pantallas apiladas de `100dvh` con `position: sticky`; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
+Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en nueve pantallas apiladas de `100dvh` con `position: sticky`; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
 
 Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos `minmax(14.5rem, 18rem) / 1fr`; kit en mosaico absoluto de tres columnas; servicios y manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
 

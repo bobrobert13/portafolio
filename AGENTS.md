@@ -66,7 +66,7 @@ these vendored support files; that is expected.
 1. Build with a real HTTPS URL: `PUBLIC_SITE_URL=https://... npm run build`
    (PowerShell: `$env:PUBLIC_SITE_URL='https://...'; npm run build`).
 2. For rendered evidence, run `npm run preview` in the background and audit
-   `/es/` and `/en/`. Use `web-quality-audit`/Lighthouse for measurement and
+   `/` and `/en/`. Use `web-quality-audit`/Lighthouse for measurement and
    `accessibility-audit` for WCAG-EM sampling.
 3. Security pass: `npm audit --audit-level=high`, `npm audit signatures`, then
    `web-security-review`, `secrets-scan` and `sca-audit`.
@@ -100,8 +100,9 @@ src/
 │       ├── slides.css       # stacked full-page sticky sheets
 │       └── utilities.css    # @utility page-container, skip-link
 └── pages/
-    ├── index.astro          # `/` → `/es/` (302)
-    ├── es/…, en/…           # 3-line route files, one per locale and page
+    ├── index.astro          # `/` (landing en español)
+    ├── en/…                 # rutas en inglés
+    ├── es/index.astro       # `/es/` → `/` (alias 301 / fallback)
     └── _contexts/           # ignored by the router: bounded contexts, vertical slices
         └── home/index/
             ├── Page.astro     # slice root: BaseLayout + sections
@@ -115,28 +116,32 @@ src/
   of the route table.
 - A **page slice** is `<context>/<page>/` and owns everything only it needs:
   `Page.astro`, its sections, and its `i18n.ts`.
-- Route files in `src/pages/{es,en}/` are wiring only — they import the slice and
-  pass the locale. Never put page markup there.
+- Route files in `src/pages/` (root) and `src/pages/en/` are wiring only — they
+  import the slice and pass the locale. Never put page markup there.
 
 Adding a page `projects` in the `portfolio` context:
 
 1. `src/pages/_contexts/portfolio/projects/Page.astro` + `sections/` + `i18n.ts`
-2. `src/pages/es/projects/index.astro` → `<ProjectsPage lang="es" />`
+2. `src/pages/projects/index.astro` → `<ProjectsPage lang="es" />`
 3. `src/pages/en/projects/index.astro` → `<ProjectsPage lang="en" />`
 
-A page must exist in **both** locale folders; a one-locale page silently breaks
-the language switcher and hreflang.
+`/es/projects/` is a 301 alias (`_redirects`/`vercel.json`), not a route file.
+
+A page must exist at the root (Spanish) **and** under `en/`; a one-locale page
+silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
 
 ## i18n
 
-- Routing: `prefixDefaultLocale: true`, so every URL is `/es/…` or `/en/…`;
-  `src/pages/index.astro` redirects `/` to `defaultLocale` (`es`).
+- Routing: `prefixDefaultLocale: false`, so Spanish lives at `/` and English at
+  `/en/`; `/es/...` is a 301 alias handled by the host, with a meta-refresh
+  fallback in `src/pages/es/index.astro`.
 - Shared chrome strings (header, footer, a11y) live in `src/i18n/ui.ts`; page copy
   lives in the slice's `i18n.ts`, typed as `Record<Locale, Copy>`.
 - Never hardcode user-visible text in `.astro` or `.vue`; never add a locale
-  without updating `locales`, the `src/pages/<locale>/` tree and every
+  without updating `locales`, the root/`en/` page tree and every
   `Record<Locale, …>` map (the compiler points at the gaps).
 - URLs: build them with `localePath(locale, path)` (pure, works in Astro and Vue).
+  `localePath('es')` is `/`; `localePath('en', 'projects')` is `/en/projects/`.
   Reserve `astro:i18n` helpers for Astro-only code.
 - `BaseLayout` emits canonical, `hreflang` alternates and `x-default`; keep it the
   only place that writes document metadata.
@@ -189,9 +194,9 @@ the language switcher and hreflang.
 
 ## Verification
 
-- Any change: `PUBLIC_SITE_URL=https://example.com npm run build` must pass
-  (PowerShell: `$env:PUBLIC_SITE_URL='https://example.com'; npm run build`), then
-  check the rendered page for **both** locales in the dev server (`/es/`, `/en/`),
+- Any change: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build` must pass
+  (PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`), then
+  check the rendered page for **both** locales in the dev server (`/`, `/en/`),
   not just the source.
 - Zero-JS rule: the built HTML must contain no `client:*` hydration scripts unless
   a component genuinely needs them. The home ships small non-hydrating scripts

@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-Portafolio personal bilingüe que reúne el trabajo, las decisiones técnicas y los servicios ofrecidos. Existe para que un visitante entienda en pocos segundos qué se construye y cómo se trabaja, y para que dé el siguiente paso: escribir por correo o abrir un caso concreto. El éxito de la sección de proyectos es que el visitante pueda situar cinco empresas reales, entender su participación en cada proyecto y reconocer las soluciones aplicadas.
+Portafolio personal bilingüe que reúne el trabajo, las decisiones técnicas y los servicios ofrecidos. Existe para que un visitante entienda en pocos segundos qué se construye y cómo se trabaja, y para que dé el siguiente paso: escribir por correo o abrir un caso concreto. El éxito de la sección de proyectos es que el visitante pueda situar el estudio, sus clientes y las empresas reales, entender su participación en cada proyecto y reconocer las soluciones aplicadas.
 
 ## Positioning
 
@@ -23,13 +23,13 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 ## Operating Context
 
 - Un solo mantenedor. El copy vive en `src/pages/_contexts/home/index/i18n.ts` y se edita a mano; no hay CMS, base de datos ni backend.
-- El contenido es real pero delgado: por cada proyecto existen descripción, responsabilidades, soluciones y stack. No existen métricas de negocio, de rendimiento ni de conversión.
-- Las cinco empresas —Cuantia, OrinocoDev, glgfreight, Colegio Simón Bolívar y OrinocoIO— son reales y verificables.
-- La entrega se valida con `npm run build` y revisión manual de `/es/` y `/en/`; no hay tests, linter ni `astro check`.
+- El contenido es real y se completa proyecto a proyecto: un cliente puede aparecer solo con su nombre hasta que se documenten descripción, responsabilidades y soluciones. No existen métricas de negocio, de rendimiento ni de conversión.
+- OrinocoDev es el estudio; Cuantia, OrinocoIO, ForoChats, Mundo Oriental, EnviosMB, OrinocoCRM y la API de pagos centralizada son sus clientes. GLG (Global Logistic Group) y Colegio Simón Bolívar son empresas aparte. Todas son reales y verificables.
+- La entrega se valida con `npm run build` y revisión manual de `/` y `/en/`; no hay tests, linter ni `astro check`.
 
 ## Capabilities and Constraints
 
-- Astro estático con prefijo de locale; ocho secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px.
+- Astro estático con prefijo de locale; nueve secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px.
 - Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, formulario de contacto, entrada del kit); el navegador de empresas no usa JavaScript.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
@@ -45,7 +45,8 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 
 ## Evidence on Hand
 
-- Copy bilingüe de cinco empresas con dos proyectos cada una: descripción, participación, soluciones estrella y stack.
+- Copy bilingüe de OrinocoDev con sus siete clientes documentados (descripción, participación y soluciones), GLG (Global Logistic Group) y Colegio Simón Bolívar.
+- Los repositorios de OrinocoDev, GLG y el Colegio son privados; no hay URLs públicas.
 - Retrato provisional en `public/img/portrait-placeholder.jpg`.
 - Ausencias que ninguna propuesta debe inventar: métricas de resultados, testimonios, logotipos de clientes, cifras de rendimiento.
 

@@ -12,7 +12,7 @@ cp .env.example .env   # necesario para el build de producción
 npm run dev            # http://localhost:4321
 ```
 
-Abre `/es/` o `/en/`. La raíz `/` redirige a `/es/`.
+Abre `/` (español) o `/en/` (inglés). `/es/` redirige a `/`.
 
 ## Comandos
 
@@ -48,15 +48,17 @@ src/
 ├── i18n/                    # chrome compartido (t()) y helpers de URL
 ├── infra/                   # componentes, layout, scripts y estilos
 └── pages/
-    ├── index.astro          # / → /es/
-    ├── es/, en/             # cableado de rutas por locale
+    ├── index.astro          # / (landing en español)
+    ├── en/                  # cableado de rutas en inglés
+    ├── es/index.astro       # /es/ → / (alias 301 / fallback)
     └── _contexts/           # slices de página, fuera del router
         └── home/index/      # Page.astro, sections/ e i18n.ts
 ```
 
 Los slices de página viven bajo `src/pages/_contexts/`. Los archivos de
-`src/pages/{es,en}/` solo importan el slice y le pasan el locale. `src/infra/` no
-importa páginas; un componente usado por un solo slice vive en ese slice.
+`src/pages/` (raíz) y `src/pages/en/` solo importan el slice y le pasan el locale.
+`src/infra/` no importa páginas; un componente usado por un solo slice vive en ese
+slice.
 
 ## Arquitectura
 
@@ -72,6 +74,7 @@ Las decisiones y sus alternativas están en
 - [0003 — Rutas con prefijo de locale](docs/decisions/0003-rutas-con-prefijo-de-locale.md)
 - [0004 — Mejora progresiva y cero hidratación](docs/decisions/0004-progressive-enhancement.md)
 - [0005 — Tailwind 4 CSS-first con tokens](docs/decisions/0005-tokens-css-first.md)
+- [0006 — Landing en la raíz y apex canónico](docs/decisions/0006-landing-en-la-raiz-y-apex-canonico.md)
 
 La referencia visual medida está en
 [`docs/visual-reference.md`](docs/visual-reference.md).
@@ -83,21 +86,23 @@ Todas las variables son públicas y se resuelven en el build:
 | Variable | Uso |
 |---|---|
 | `PUBLIC_SITE_URL` | URL absoluta para canonical, hreflang, sitemap y OG. Obligatoria en el build y `https://` en producción |
-| `PUBLIC_SITE_NAME` | Nombre mostrado en cabecera, pie y títulos |
+| `PUBLIC_SITE_NAME` | Marca mostrada en cabecera, pie, `og:site_name` y `WebSite` |
 | `PUBLIC_CONTACT_EMAIL` | Enlaces `mailto:` y formulario; sin ella, los CTAs van a `#contacto` |
 
 Se declaran en `astro.config.mjs`, se documentan en `.env.example` y se consumen
-desde `@/config`; nunca directamente desde `import.meta.env`.
+desde `@/config`; nunca directamente desde `import.meta.env`. El nombre de la
+persona (`site.author`) vive en `src/config/site.ts`.
 
 ## Verificación
 
 ```sh
-PUBLIC_SITE_URL=https://tu-dominio.com npm run build
+PUBLIC_SITE_URL=https://trebor-dev.com npm run build
 ```
 
-En PowerShell: `$env:PUBLIC_SITE_URL='https://tu-dominio.com'; npm run build`.
+En PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`.
 
-Después revisa `/es/` y `/en/` en el servidor de desarrollo. Comprueba también que
+Después revisa `/`, `/en/` y el fallback `/es/` en el servidor de desarrollo.
+Comprueba también que
 `dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html` y `dist/og/{es,en}.jpg`
 existen, y que el JSON-LD del HTML parsea. No hay CI, tests, linter ni
 `astro check`; el build es la validación. El HTML construido no debe contener
@@ -106,5 +111,6 @@ scripts de hidratación de Vue.
 ## Despliegue
 
 - `public/_headers` y `public/_redirects` cubren Netlify y Cloudflare Pages.
-- `vercel.json` cubre Vercel (redirect raíz, cabeceras y cache).
-- En nginx hay que replicar esas cabeceras y el 302 de `/` a `/es/`.
+- `vercel.json` cubre Vercel (redirects de `/es/`, cabeceras y cache).
+- En nginx hay que replicar esas cabeceras y el 301 de `/es/` a `/`; el salto de
+  `www` al apex es una Redirect Rule de Cloudflare.
