@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceptado
+Reemplazado por ADR-0006 (2026-11-30).
 
 ## Fecha
 

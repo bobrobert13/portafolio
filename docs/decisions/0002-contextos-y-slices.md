@@ -27,7 +27,8 @@ Organizar las páginas como **contextos delimitados** y **slices verticales**:
   mantiene fuera del router de Astro.
 - Un slice es `<contexto>/<página>/` y contiene todo lo que solo esa página usa:
   `Page.astro`, `sections/` y su `i18n.ts`.
-- Los archivos de ruta en `src/pages/{es,en}/` son cableado: importan el slice y le
+- Los archivos de ruta en `src/pages/` (raíz) y `src/pages/en/` son cableado:
+  importan el slice y le
   pasan el locale.
 - `src/infra/` contiene solo lo compartido y no puede importar slices.
 

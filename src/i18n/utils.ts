@@ -13,12 +13,18 @@ export function getLocaleFromPath(pathname: string): Locale {
  * Builds the localized URL for a route path. Pure on purpose: it runs in Astro
  * components and inside Vue islands, where `astro:i18n` helpers are unavailable.
  *
- * `localePath('es')` -> `/es/`
+ * The default locale lives at the root; the other locales keep a prefix.
+ *
+ * `localePath('es')` -> `/`
+ * `localePath('es', 'projects')` -> `/projects/`
+ * `localePath('en')` -> `/en/`
  * `localePath('en', 'projects')` -> `/en/projects/`
  */
 export function localePath(locale: Locale, path = ''): string {
   const clean = path.replace(/^\/+|\/+$/g, '');
-  return clean ? `/${locale}/${clean}/` : `/${locale}/`;
+  const base = locale === defaultLocale ? '' : `/${locale}`;
+  if (!clean) return base ? `${base}/` : '/';
+  return `${base}/${clean}/`;
 }
 
 export function alternateLocale(locale: Locale): Locale {

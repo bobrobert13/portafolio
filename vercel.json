@@ -1,6 +1,7 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/es/", "statusCode": 302 }
+    { "source": "/es", "destination": "/", "statusCode": 301 },
+    { "source": "/es/:path*", "destination": "/:path*", "statusCode": 301 }
   ],
   "headers": [
     {

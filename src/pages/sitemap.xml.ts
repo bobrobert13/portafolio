@@ -11,6 +11,8 @@ const escapeXml = (value: string) =>
     .replace(/'/g, '&apos;');
 
 export const GET: APIRoute = () => {
+  const lastmod = new Date().toISOString();
+
   const alternate = (locale: string, href: string) =>
     `    <xhtml:link rel="alternate" hreflang="${locale}" href="${escapeXml(href)}" />`;
 
@@ -27,6 +29,7 @@ export const GET: APIRoute = () => {
 
         return `  <url>
     <loc>${escapeXml(href)}</loc>
+    <lastmod>${lastmod}</lastmod>
 ${alternates}
   </url>`;
       }),

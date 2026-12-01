@@ -13,7 +13,10 @@ export const defaultLocale: Locale = 'es';
  * `src/i18n/ui.ts` (shared chrome) or in each page slice's `i18n.ts`.
  */
 export const site = {
+  /** Brand shown in the header, footer, og:site_name and WebSite schema. */
   name: env.siteName,
+  /** Person behind the brand. Used in titles, Person schema and copyright. */
+  author: 'Robert Caraballo',
   url: env.siteUrl,
   contactEmail: env.contactEmail,
   socials: {

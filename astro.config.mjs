@@ -27,6 +27,12 @@ if (isBuild && PUBLIC_SITE_URL) {
   if (parsedSiteUrl.protocol !== 'https:') {
     throw new Error('PUBLIC_SITE_URL must use https:// in production builds.');
   }
+  if (parsedSiteUrl.hostname.startsWith('www.')) {
+    throw new Error('PUBLIC_SITE_URL must use the apex host, without www.');
+  }
+  if (parsedSiteUrl.pathname !== '/') {
+    throw new Error('PUBLIC_SITE_URL must be the site origin, without a path.');
+  }
 }
 
 export default defineConfig({
@@ -40,9 +46,10 @@ export default defineConfig({
     locales: ['es', 'en'],
     defaultLocale: 'es',
     routing: {
-      // /es/… and /en/… for every page. `src/pages/index.astro` owns the
-      // `/` -> `/es/` redirect, so Astro must not also inject one.
-      prefixDefaultLocale: true,
+      // Spanish lives at `/` and English at `/en/`. `/es/` is a 301 alias
+      // owned by the host (`_redirects`/`vercel.json`), with a meta-refresh
+      // fallback in `src/pages/es/index.astro`.
+      prefixDefaultLocale: false,
       redirectToDefaultLocale: false,
     },
   },

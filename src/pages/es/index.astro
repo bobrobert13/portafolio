@@ -1,5 +1,21 @@
 ---
-import HomePage from '@/pages/_contexts/home/index/Page.astro';
+import { defaultLocale, site } from '@/config';
+
+const path = '/';
+const canonical = new URL(path, `${site.url}/`).href;
 ---
 
-<HomePage lang="es" />
+<!doctype html>
+<html lang={defaultLocale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta http-equiv="refresh" content={`0;url=${path}`} />
+		<meta name="robots" content="noindex" />
+		<link rel="canonical" href={canonical} />
+		<title>Trebor · Redirigiendo…</title>
+	</head>
+	<body>
+		<p><a href={path}>Continuar a la versión en español</a></p>
+	</body>
+</html>

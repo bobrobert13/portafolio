@@ -4,6 +4,7 @@ import { site } from '@/config';
 export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: ${site.url}/sitemap.xml
 `;

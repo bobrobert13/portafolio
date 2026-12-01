@@ -15,9 +15,18 @@ interface Props {
 	path?: string;
 	/** Keeps error pages out of the index and drops their canonical metadata. */
 	noindex?: boolean;
+	/** Page entity for JSON-LD. The home is a profile page. */
+	schemaType?: 'WebPage' | 'ProfilePage';
 }
 
-const { locale, title, description, path = '', noindex = false } = Astro.props;
+const {
+	locale,
+	title,
+	description,
+	path = '',
+	noindex = false,
+	schemaType = 'WebPage',
+} = Astro.props;
 
 const absoluteUrl = (localeCode: Locale) =>
 	new URL(localePath(localeCode, path), `${site.url}/`).href;
@@ -27,6 +36,12 @@ const ogLocales: Record<Locale, string> = { es: 'es_ES', en: 'en_US' };
 const ogImage = new URL(`/og/${locale}.jpg`, `${site.url}/`).href;
 const ogLocale = ogLocales[locale];
 const alternateOgLocale = ogLocales[alternateLocale(locale)];
+const ogImageObject = {
+	'@type': 'ImageObject',
+	url: ogImage,
+	width: 1200,
+	height: 630,
+};
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -35,6 +50,7 @@ const jsonLd = {
 			'@id': `${site.url}/#website`,
 			url: `${site.url}/`,
 			name: site.name,
+			alternateName: site.author,
 			description,
 			inLanguage: locale,
 			publisher: { '@id': `${site.url}/#person` },
@@ -42,11 +58,12 @@ const jsonLd = {
 		{
 			'@type': 'Person',
 			'@id': `${site.url}/#person`,
-			name: site.name,
-			alternateName: 'Robert Caraballo',
-			jobTitle: 'Web developer',
+			name: site.author,
+			alternateName: site.name,
+			jobTitle: locale === 'es' ? 'Desarrollador web' : 'Web developer',
 			url: `${site.url}/`,
-			image: ogImage,
+			image: ogImageObject,
+			...(site.contactEmail ? { email: site.contactEmail } : {}),
 			knowsAbout: [
 				'Astro',
 				'Vue',
@@ -55,6 +72,22 @@ const jsonLd = {
 				'Static site generation',
 			],
 			sameAs: [site.socials.linkedin, site.socials.github],
+		},
+		{
+			'@type': schemaType,
+			'@id': `${canonical}#webpage`,
+			url: canonical,
+			name: title,
+			description,
+			inLanguage: locale,
+			isPartOf: { '@id': `${site.url}/#website` },
+			primaryImageOfPage: ogImageObject,
+			...(schemaType === 'ProfilePage'
+				? {
+						mainEntity: { '@id': `${site.url}/#person` },
+						about: { '@id': `${site.url}/#person` },
+					}
+				: {}),
 		},
 	],
 };
@@ -102,7 +135,17 @@ const footerSections = [
 		<meta name="theme-color" content="#241708" media="(prefers-color-scheme: dark)" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="author" content={site.author} />
+		{
+			noindex ? (
+				<meta name="robots" content="noindex" />
+			) : (
+				<meta
+					name="robots"
+					content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+				/>
+			)
+		}
 		{!noindex && <link rel="canonical" href={canonical} />}
 		{
 			!noindex &&
@@ -128,6 +171,7 @@ const footerSections = [
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={title} />
 		{
 			!noindex && (
 				<script
@@ -260,7 +304,7 @@ const footerSections = [
 					<div
 						class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle md:flex-row md:items-center md:justify-between md:pb-6"
 					>
-						<p>© {year} {site.name}. {t(locale, 'footer.rights')}</p>
+						<p>© {year} {site.author}. {t(locale, 'footer.rights')}</p>
 						<p>{t(locale, 'footer.builtWith')}</p>
 					</div>
 				</div>

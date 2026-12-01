@@ -22,6 +22,14 @@ if (!import.meta.env.DEV && parsedSiteUrl.protocol !== 'https:') {
   throw new Error('PUBLIC_SITE_URL must use https:// in production builds.');
 }
 
+if (parsedSiteUrl.hostname.startsWith('www.')) {
+  throw new Error('PUBLIC_SITE_URL must use the apex host, without www.');
+}
+
+if (parsedSiteUrl.pathname !== '/') {
+  throw new Error('PUBLIC_SITE_URL must be the site origin, without a path.');
+}
+
 /**
  * Single entry point for environment values.
  *
