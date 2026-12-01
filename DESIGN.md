@@ -268,9 +268,9 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 
 Marco a sangre completa, sin borde exterior ni tope de 1440 px. El contenido respira con el gutter, no con un contenedor centrado: 18 px en móvil, 24 px desde 768, 44 px desde 1024.
 
-Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en nueve pantallas apiladas de `100dvh` con `position: sticky`; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
+Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en ocho pantallas apiladas de `100dvh` con `position: sticky` y el capítulo de proyectos a altura natural, que no se fija ni recorta; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
 
-Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos `minmax(14.5rem, 18rem) / 1fr`; kit en mosaico absoluto de tres columnas; servicios y manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
+Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos `24 rem + 1fr` desde 900 px y `40 rem + 52 rem` desde 1600; kit en mosaico absoluto de tres columnas; servicios y manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
 
 Textos largos se limitan a 42–54 rem. Ninguna columna de lectura pasa de 672 px.
 
@@ -314,18 +314,23 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 - **Internal Padding:** 16 px en móvil, 20–24 px en escritorio.
 - **Shadow:** ninguna.
 
-### Company Index Row
-- **Shape:** fila de cuatro columnas (número, logo, nombre y metadato, conteo), borde izquierdo de 2 px transparente.
-- **Default:** fondo transparente, borde invisible.
-- **Selected:** fondo `paper-low`, borde izquierdo naranja, nombre en peso 600.
-- **Hover:** fondo `paper-low` al 55 %.
-- El cambio es un grupo de radios nativos; el panel activo se muestra con `:has()`. Sin JavaScript.
+### Experience Chapter
+- **Shape:** cabecera de capítulo con folio mono, placa de logo de 48 px, nombre en `panel-title-lg`, metadato mono y una frase de contexto.
+- **Count:** número de proyectos en mono a la derecha; el folio del capítulo y el conteo global son decorativos.
+- **Height:** el capítulo crece con su contenido; nunca fija alto ni scrollea por dentro.
+- **Separation:** hairline de 1 px sobre cada empresa y 40 px de aire arriba.
 
-### Company Panel
-- **Shape:** ficha de 10 px con cabecera fija y cuerpo con scroll propio.
-- **Header:** logo de 48 px sobre placa clara, nombre, rubro, periodo y una frase de contexto.
-- **Body:** dos bloques de proyecto separados por hairline; cada uno con participación, soluciones y stack.
-- **Scroll:** fino y tonal; solo aparece cuando la pantalla no puede crecer más.
+### Project Case
+- **Shape:** rejilla imagen/texto de 24 rem + `1fr` desde 900 px, 20–34 rem desde 1200 y 40 rem + 52 rem desde 1600.
+- **Reading:** descripción a 15 px/1.7 (máx. 42 rem), participación 13 px/1.6 y soluciones con hairline neutra de 1 px.
+- **Columns:** participación y soluciones lado a lado desde 1400 px; antes, una columna.
+- **Badges:** mono de 10 px, borde `rule`, radio 5 px (`xs`); el repo público es el único enlace.
+
+### Project Cover Plate
+- **Shape:** marco 16:10 con borde `rule` y radio 10 px.
+- **Image:** `<Picture>` avif/webp con `object-fit: cover` y medidas reservadas; sin entrada se dibuja la placa.
+- **Plate:** lavado de oliva al 14 % sobre papel, monograma mono sobre placa clara, folio arriba a la izquierda y empresa abajo a la derecha.
+- **Rule:** una imagen sin `coverAlt` no se muestra; la placa es el estado por defecto.
 
 ### Navigation
 - **Header:** 62 px de alto, fijo sobre las pantallas, fondo de papel al 85 % con desenfoque.
@@ -371,7 +376,7 @@ Mono de 11 px, mayúsculas, tracking `0.1em`, color sutil. Es la única mayúscu
 - **Do** apretar el tracking a medida que crece el titular.
 - **Do** cambiar al naranja profundo cuando el acento sea texto pequeño.
 - **Do** reservar la monoespaciada para etiquetas, cifras y metadatos.
-- **Do** dejar que la ficha de proyecto scrollee por dentro antes que romper la pantalla.
+- **Do** usar 15 px/1.7 en la descripción del caso y 13 px/1.6 en la participación.
 
 ### Don't:
 - **Don't** añadir sombras difusas ni tarjetas flotantes.

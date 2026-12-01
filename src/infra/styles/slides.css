@@ -54,6 +54,22 @@
 		height: 100%;
 	}
 
+	/* The projects chapter is the one sheet that grows: it reads as a document
+	   instead of a screen, so it never scrolls inside itself and never clips. */
+	.slide--tall {
+		position: relative;
+		height: auto;
+		overflow: visible;
+	}
+
+	.slide--tall > section {
+		height: auto;
+	}
+
+	.slide--tall .projects-head {
+		padding-top: 5.5rem;
+	}
+
 	/* Keep every desktop layout inside one sheet. */
 	.slide #manifiesto {
 		align-content: center;
@@ -99,45 +115,6 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: safe center;
-	}
-
-	/*
-	 * Projects fills the sheet: header on top, master–detail in the rest. The
-	 * panel body scrolls inside the card on short viewports instead of letting
-	 * the sheet clip its content.
-	 */
-	.slide #proyectos {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
-	}
-
-	.slide #proyectos > div:first-child {
-		padding-top: 4rem;
-		padding-bottom: 1.25rem;
-	}
-
-	.slide #proyectos > div:last-child {
-		display: flex;
-		flex-direction: column;
-		min-height: 0;
-		padding-bottom: 1.25rem;
-	}
-
-	.slide #proyectos .projects-md {
-		flex: 1;
-		min-height: 0;
-		grid-template-rows: minmax(0, 1fr);
-		align-items: start;
-	}
-
-	.slide #proyectos .company-detail {
-		height: 100%;
-		min-height: 0;
-		align-self: stretch;
-	}
-
-	.slide #proyectos .company-panel {
-		height: 100%;
 	}
 
 	.slide #herramientas > div:first-child {
@@ -189,11 +166,6 @@
 
 		.slide #servicios > div:last-child {
 			padding-bottom: 1rem;
-		}
-
-		.slide #proyectos > div:first-child {
-			padding-top: 3.25rem;
-			padding-bottom: 0.75rem;
 		}
 
 		.slide #herramientas > div:first-child {

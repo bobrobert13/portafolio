@@ -140,7 +140,7 @@ tema previo al pintado.
 |---|---|---|---|---|
 | Tema inicial | `BaseLayout.astro` (`is:inline`) | Antes del primer pintado | Aplicar `data-theme` guardado | Usa `prefers-color-scheme` |
 | Toggle de tema | `ThemeToggle.astro` | Al hacer clic | Alternar y persistir tema | El botón no cambia nada |
-| Scroll y pantallas | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar | Glide por tiempo, blur de vista, `--drift`/`--fade`, anclas y hash | Las pantallas siguen apiladas por CSS |
+| Scroll y pantallas | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar | Glide por tiempo, blur de vista, `--drift`/`--fade`, alturas medidas por hoja, anclas y hash | Ocho pantallas siguen apiladas por CSS; el capítulo de proyectos fluye |
 | Cascada del proceso | `BuildProcess.astro` | Al entrar en viewport | Dibujar las reglas y revelar las cuatro conversaciones | El proceso queda visible |
 | Cascada del manifiesto | `Manifesto.astro` | Al entrar en viewport | Dibujar el eje y revelar las seis estaciones en orden | El manifiesto queda visible |
 | Entrada del kit | `Tools.astro` | Al entrar en viewport | Animación escalonada | Las tarjetas quedan visibles |
@@ -192,7 +192,9 @@ archivo de ruta.
   `utilities.css` como `@utility`. Un valor de un solo uso usa sintaxis arbitraria.
 - Las secciones del home forman pantallas apiladas con `position: sticky` y
   `100dvh` en `slides.css`, solo desde `1024 × 720`. Por debajo, el flujo vuelve a
-  ser vertical. El cubrimiento no necesita JavaScript.
+  ser vertical. Salvo el capítulo de proyectos (`slide--tall`), que crece con su
+  contenido y no se fija; sus alturas se miden para el contador, el drift y el
+  salto. El cubrimiento no necesita JavaScript.
 
 ## 9. Entorno y configuración
 
@@ -241,7 +243,7 @@ npm run preview   # sirve el build localmente
 
 | Escenario | Comportamiento |
 |---|---|
-| Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el detalle de proyectos se cambia con radios nativos; el manifiesto aparece completo; el formulario no compone el correo y queda el enlace `mailto:`; falta el botón flotante de secciones, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
+| Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el capítulo de proyectos se lee completo, sin controles de detalle; el manifiesto aparece completo; el formulario no compone el correo y queda el enlace `mailto:`; falta el botón flotante de secciones, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
 | Formulario inválido | Cada campo expone `aria-invalid` y un error inline asociado; el foco va al primer campo inválido |
 | Ruta desconocida | `dist/404.html` sirve una página bilingüe `noindex` con enlaces a `/` y `/en/` |
 | Viewport menor de `1024 × 720` | El home vuelve al flujo vertical normal; el modo apilado no se activa |

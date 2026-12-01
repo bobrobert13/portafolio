@@ -165,11 +165,11 @@ const syncScroll = () => {
 	written = current;
 };
 
-/* A panel that scrolls itself (the project dialog body) keeps the wheel. */
+/* A panel that scrolls itself keeps the wheel; the page only takes the
+   gesture when nothing else owns it. */
 const scrollableUnder = (node: EventTarget | null) => {
 	for (let el = node instanceof Element ? node : null; el; el = el.parentElement) {
 		if (el === document.body || el === document.documentElement) return false;
-		if (el.closest('dialog[open]')) return true;
 		if (el.scrollHeight > el.clientHeight + 1) {
 			const overflowY = getComputedStyle(el).overflowY;
 			if (overflowY === 'auto' || overflowY === 'scroll') return true;

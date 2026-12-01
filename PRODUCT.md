@@ -29,11 +29,11 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 
 ## Capabilities and Constraints
 
-- Astro estático con prefijo de locale; nueve secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px.
+- Astro estático con prefijo de locale; ocho secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural.
 - Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, formulario de contacto, entrada del kit); el navegador de empresas no usa JavaScript.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
-- La sección de proyectos debe caber en una pantalla de escritorio y volver al flujo vertical por debajo de 1024 × 720 px.
+- La sección de proyectos es el único tramo de altura natural: se lee de corrido, sin scroll interno, y cada proyecto reserva una portada 16:10.
 - Todo texto y toda ruta existen en `es` y en `en`.
 
 ## Brand Commitments
@@ -48,6 +48,7 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 - Copy bilingüe de OrinocoDev con sus siete clientes documentados (descripción, participación y soluciones), GLG (Global Logistic Group) y Colegio Simón Bolívar.
 - Los repositorios de OrinocoDev, GLG y el Colegio son privados; no hay URLs públicas.
 - Retrato provisional en `public/img/portrait-placeholder.jpg`.
+- No hay capturas de producto todavía; cada proyecto reserva una portada 16:10 con respaldo tipográfico.
 - Ausencias que ninguna propuesta debe inventar: métricas de resultados, testimonios, logotipos de clientes, cifras de rendimiento.
 
 ## Product Principles
@@ -60,4 +61,4 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 
 ## Accessibility & Inclusion
 
-HTML semántico, navegación por teclado y contraste comprobado. El diálogo de proyectos gestiona foco y cierre. `prefers-reduced-motion` desactiva el suavizado de rueda y reduce el desplazamiento del perfil; las animaciones ambientales se mantienen por decisión explícita.
+HTML semántico, navegación por teclado y contraste comprobado. La sección de proyectos no oculta contenido tras controles: todo el texto existe en el flujo. `prefers-reduced-motion` desactiva el suavizado de rueda y reduce el desplazamiento del perfil; las animaciones ambientales se mantienen por decisión explícita.

@@ -8,7 +8,9 @@ interface ProjectSolution {
 }
 
 interface ProjectCopy {
+	slug: string;
 	name: string;
+	coverAlt?: string;
 	detail?: string;
 	participation?: string[];
 	solutions?: ProjectSolution[];
@@ -42,8 +44,6 @@ interface ProjectsCopy {
 	repoPrivateLabel: string;
 	repoPublicLabel: string;
 	teamLabel: string;
-	keyboardHint: string;
-	groupLabel: string;
 	cta: string;
 	items: CompanyCopy[];
 }
@@ -367,8 +367,6 @@ const es = {
 		repoPrivateLabel: 'Repo privado',
 		repoPublicLabel: 'Repo público',
 		teamLabel: 'En equipo',
-		keyboardHint: '← → para cambiar',
-		groupLabel: 'Empresas',
 		cta: 'Hablemos',
 		items: [
 			{
@@ -381,7 +379,9 @@ const es = {
 				context: 'Estudio de desarrollo: los clientes a los que di servicio.',
 				projects: [
 					{
+						slug: 'cuantia',
 						name: 'Cuantia',
+						logo: '/img/logos/cuantia.png',
 						detail:
 							'E-commerce regional de productos para el hogar, con una aplicación presencial para gestionar órdenes y comprobaciones de pago automatizadas.',
 						participation: [
@@ -405,6 +405,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'orinocoio',
 						name: 'OrinocoIO',
 						logo: '/img/logos/orinocoio.png',
 						detail:
@@ -441,6 +442,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'forochats',
 						name: 'ForoChats',
 						detail: 'Plataforma didáctica de cursos online.',
 						participation: [
@@ -461,6 +463,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'mundo-oriental',
 						name: 'Mundo Oriental',
 						logo: '/img/logos/mundo-oriental.png',
 						detail:
@@ -484,6 +487,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'enviosmb',
 						name: 'EnviosMB',
 						logo: '/img/logos/enviosmb.png',
 						detail:
@@ -507,6 +511,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'orinococrm',
 						name: 'OrinocoCRM',
 						logo: '/img/logos/orinocodev.png',
 						detail:
@@ -533,6 +538,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'api-pagos',
 						name: 'API de pagos centralizada',
 						detail:
 							'API gateway en whitelist de las APIs financieras de los bancos nacionales, que centraliza las peticiones desde un solo servidor; EnviosMB y Cuantia lo consumen antes de recibir sus respuestas de comprobación.',
@@ -561,6 +567,7 @@ const es = {
 					'Correduría de carga con base en Stafford, Virginia; empresa de propiedad femenina y minoritaria certificada por NMSDC. Más de 11 años moviendo carga de todo tipo —incluida sobredimensionada y transfronteriza— por Norteamérica, con 99 % de entregas a tiempo y más de 100 000 cargas.',
 				projects: [
 					{
+						slug: 'backoffice-legacy',
 						name: 'Backoffice y landing legacy',
 						team: true,
 						detail:
@@ -583,6 +590,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'nueva-landing',
 						name: 'Nueva landing page',
 						team: true,
 						detail:
@@ -617,6 +625,7 @@ const es = {
 					'Institución educativa que necesitaba centralizar la gestión de estudiantes, representantes y finanzas. El sistema reemplaza procesos manuales y hojas de cálculo por flujos auditables.',
 				projects: [
 					{
+						slug: 'sge',
 						name: 'SGE — Sistema de Gestión Escolar',
 						team: true,
 						detail:
@@ -652,6 +661,7 @@ const es = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'cobros-facturacion',
 						name: 'Cobros, adelantos y facturación',
 						team: true,
 						detail:
@@ -1089,8 +1099,6 @@ const en: HomeCopy = {
 		repoPrivateLabel: 'Private repo',
 		repoPublicLabel: 'Public repo',
 		teamLabel: 'Team project',
-		keyboardHint: '← → to switch',
-		groupLabel: 'Companies',
 		cta: "Let's talk",
 		items: [
 			{
@@ -1103,7 +1111,9 @@ const en: HomeCopy = {
 				context: 'A development studio: the clients I served.',
 				projects: [
 					{
+						slug: 'cuantia',
 						name: 'Cuantia',
+						logo: '/img/logos/cuantia.png',
 						detail:
 							'Regional e-commerce for home products, with an in-person app for managing orders and automated payment verification.',
 						participation: [
@@ -1127,6 +1137,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'orinocoio',
 						name: 'OrinocoIO',
 						logo: '/img/logos/orinocoio.png',
 						detail:
@@ -1163,6 +1174,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'forochats',
 						name: 'ForoChats',
 						detail: 'An educational platform for online courses.',
 						participation: [
@@ -1183,6 +1195,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'mundo-oriental',
 						name: 'Mundo Oriental',
 						logo: '/img/logos/mundo-oriental.png',
 						detail:
@@ -1206,6 +1219,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'enviosmb',
 						name: 'EnviosMB',
 						logo: '/img/logos/enviosmb.png',
 						detail:
@@ -1229,6 +1243,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'orinococrm',
 						name: 'OrinocoCRM',
 						logo: '/img/logos/orinocodev.png',
 						detail:
@@ -1255,6 +1270,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'api-pagos',
 						name: 'Centralized payments API',
 						detail:
 							'An API gateway whitelisted with the financial APIs of the national banks, centralizing requests on a single server; EnviosMB and Cuantia consume it before receiving their verification responses.',
@@ -1283,6 +1299,7 @@ const en: HomeCopy = {
 					'Freight brokerage based in Stafford, VA; woman-owned and NMSDC-certified minority-owned. 11+ years moving freight of all kinds — including over-dimension and cross-border — across North America, with 99% on-time delivery and 100K+ loads moved.',
 				projects: [
 					{
+						slug: 'backoffice-legacy',
 						name: 'Backoffice and legacy landing',
 						team: true,
 						detail:
@@ -1305,6 +1322,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'nueva-landing',
 						name: 'New landing page',
 						team: true,
 						detail:
@@ -1339,6 +1357,7 @@ const en: HomeCopy = {
 					'A school that needed to centralize student, guardian and financial management. The system replaces manual processes and spreadsheets with auditable flows.',
 				projects: [
 					{
+						slug: 'sge',
 						name: 'SGE — School Management System',
 						team: true,
 						detail:
@@ -1375,6 +1394,7 @@ const en: HomeCopy = {
 						repo: { visibility: 'private' },
 					},
 					{
+						slug: 'cobros-facturacion',
 						name: 'Charges, advances and invoicing',
 						team: true,
 						detail:
