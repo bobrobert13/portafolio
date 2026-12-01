@@ -10,6 +10,7 @@ import Projects from './sections/Projects.astro';
 import Tools from './sections/Tools.astro';
 import Manifesto from './sections/Manifesto.astro';
 import Services from './sections/Services.astro';
+import Quotes from './sections/Quotes.astro';
 import Contact from './sections/Contact.astro';
 import { homeCopy } from './i18n';
 
@@ -21,7 +22,12 @@ const { lang } = Astro.props;
 const copy = homeCopy[lang];
 ---
 
-<BaseLayout locale={lang} title={`${copy.meta.title} · ${site.name}`} description={copy.meta.description}>
+<BaseLayout
+	locale={lang}
+	title={`${copy.meta.title} · ${site.author}`}
+	description={copy.meta.description}
+	schemaType="ProfilePage"
+>
 	<div class="slide-stack">
 		<div class="slide"><Hero lang={lang} /></div>
 		<div class="slide"><Profile lang={lang} /></div>
@@ -30,6 +36,7 @@ const copy = homeCopy[lang];
 		<div class="slide"><Tools lang={lang} /></div>
 		<div class="slide"><Manifesto lang={lang} /></div>
 		<div class="slide"><Services lang={lang} /></div>
+		<div class="slide"><Quotes lang={lang} /></div>
 		<div class="slide"><Contact lang={lang} /></div>
 	</div>
 	<button
@@ -49,7 +56,7 @@ const copy = homeCopy[lang];
 		>
 			<span data-section-nav-current class="text-ink">01</span>
 			<span class="mx-1 text-subtle">/</span>
-			<span data-section-nav-total>08</span>
+			<span data-section-nav-total>09</span>
 		</span>
 		<span
 			class="grid size-9 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105"
@@ -179,9 +186,10 @@ const copy = homeCopy[lang];
 			if (sheet) goTo(sheet, behavior);
 		};
 
-		/* Header links carry the locale prefix (`/es/#perfil`), so matching only
-		   `#…` let the browser handle them and land on the inner element instead
-		   of the sheet top. Resolve the URL and match the same document. */
+		/* Header links carry the locale path (`/#perfil` or `/en/#perfil`), so
+		   matching only `#…` let the browser handle them and land on the inner
+		   element instead of the sheet top. Resolve the URL and match the same
+		   document. */
 		const sameDocument = (url: URL) =>
 			url.pathname.replace(/\/+$/, '') ===
 			window.location.pathname.replace(/\/+$/, '');

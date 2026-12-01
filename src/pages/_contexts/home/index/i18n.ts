@@ -1,30 +1,77 @@
 import type { Locale } from '@/config';
 
+/** Project entries render only the fields they carry, so real data can land
+ *  client by client without placeholder copy. */
+interface ProjectSolution {
+	title: string;
+	detail: string;
+}
+
+interface ProjectCopy {
+	name: string;
+	detail?: string;
+	participation?: string[];
+	solutions?: ProjectSolution[];
+	repo?: {
+		visibility: 'private' | 'public';
+		url?: string;
+	};
+	team?: boolean;
+	logo?: string;
+}
+
+interface CompanyCopy {
+	slug: string;
+	name: string;
+	meta: string;
+	period?: string;
+	mark: string;
+	logo?: string;
+	context?: string;
+	projects: ProjectCopy[];
+}
+
+interface ProjectsCopy {
+	eyebrow: string;
+	title: string;
+	description: string;
+	experienceLabel: string;
+	projectsLabel: string;
+	participationLabel: string;
+	solutionsLabel: string;
+	repoPrivateLabel: string;
+	repoPublicLabel: string;
+	teamLabel: string;
+	keyboardHint: string;
+	groupLabel: string;
+	cta: string;
+	items: CompanyCopy[];
+}
+
 /**
  * Home copy. Every user-visible string lives here, in both locales.
  * Laid out to mirror the reference composition in `docs/visual-reference.md`.
  */
 const es = {
 	meta: {
-		title: 'Sitios estáticos, bilingües y accesibles',
+		title: 'Desarrollo de producto web',
 		description:
-			'Portafolio de Trebor: sitios estáticos, bilingües y accesibles con Astro y Vue. Diseño, rendimiento y HTML semántico sin dependencias innecesarias.',
+			'Portafolio de Robert Caraballo: cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción, con foco en entrega, claridad y resultados.',
 	},
 	hero: {
-		eyebrow: 'Desarrollo web · Sitios estáticos',
-		title: ['Sitios rápidos.', 'Sin ruido.', 'Para durar.'],
-		lead: 'Diseño y construyo sitios que se generan en el build y se sirven como HTML. Sin dependencias innecesarias, con el foco en la velocidad y el contenido.',
+		eyebrow: 'Desarrollo de producto · Entrega',
+		title: ['Ideas claras.', 'Producto real.', 'Sin fricción.'],
+		lead: 'Cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción. Ordeno el alcance, priorizo lo que importa y cuido que la entrega llegue clara y a tiempo, y que el esfuerzo rinda.',
 		primaryCta: 'Hablemos',
 		secondaryCta: 'Ver proyectos',
 		portraitAlt: 'Retrato provisional del autor',
 		stats: [
-			{ label: 'Una persona', value: '1' },
-			{ label: 'Estático', value: '100%' },
-			{ label: 'De idea a sitio', value: '0 → 1' },
+			{ label: 'Años de experiencia', value: '4' },
+			{ label: 'Clientes y empresas', value: '9' },
+			{ label: 'Foco', value: 'Entrega' },
 		],
 	},
 	manifesto: {
-		eyebrow: 'Manifiesto',
 		title: 'La velocidad empieza en el diseño.',
 		lead: 'Arquitectura, tolerancia, trazabilidad, servidores, sostenibilidad y costo. Decisiones que se toman antes de la primera línea y se notan en el coste de cada cambio.',
 		cards: [
@@ -65,11 +112,12 @@ const es = {
 				label: 'Salida del build',
 				lines: [
 					'$ npm run build',
+					'├─ /index.html',
 					'├─ /en/index.html',
 					'├─ /es/index.html',
-					'└─ /index.html',
+					'└─ /404.html',
 					'',
-					'3 páginas · 0 scripts de hidratación',
+					'4 páginas · 0 scripts de hidratación',
 				],
 				note: 'El artefacto es dist/. No hay proceso en ejecución.',
 			},
@@ -94,7 +142,7 @@ const es = {
 			payload: {
 				label: 'Lo que envía esta página',
 				stats: [
-					{ value: '03', label: 'rutas de HTML escritas en el build' },
+					{ value: '04', label: 'rutas de HTML escritas en el build' },
 					{ value: '01', label: 'script de página: scroll y pantallas' },
 					{ value: '00', label: 'fuentes o peticiones a terceros' },
 				],
@@ -104,13 +152,13 @@ const es = {
 				label: 'Cabecera real, sin resumir',
 				lines: [
 					'<link rel="canonical"',
-					'      href="https://trebor.dev/es/">',
+					'      href="{origin}/">',
 					'<link rel="alternate" hreflang="en"',
-					'      href="https://trebor.dev/en/">',
+					'      href="{origin}/en/">',
 					'<link rel="alternate" hreflang="es"',
-					'      href="https://trebor.dev/es/">',
+					'      href="{origin}/">',
 					'<link rel="alternate" hreflang="x-default"',
-					'      href="https://trebor.dev/es/">',
+					'      href="{origin}/">',
 				],
 			},
 			docs: {
@@ -181,41 +229,79 @@ const es = {
 		],
 	},
 
+	quotes: {
+		title: 'Arte y oficio, no sobreingeniería.',
+		items: [
+			{
+				reflection: 'Quitar también es una forma de cuidar lo que queda.',
+				quote:
+					'La perfección se alcanza no cuando no hay nada que añadir, sino cuando no hay nada que quitar.',
+				author: 'Antoine de Saint-Exupéry',
+				work: 'Terre des hommes, 1939',
+			},
+			{
+				reflection: 'Lo obvio se copia; lo significativo se decide.',
+				quote: 'La simplicidad consiste en sustraer lo obvio y añadir lo significativo.',
+				author: 'John Maeda',
+				work: 'The Laws of Simplicity, 2006',
+			},
+			{
+				reflection: 'La forma no compite con el uso: lo hace visible.',
+				quote: 'La forma siempre sigue a la función.',
+				author: 'Louis Sullivan',
+				work: 'The Tall Office Building Artistically Considered, 1896',
+			},
+			{
+				reflection: 'Lo que no sirve ni conmueve solo ocupa sitio.',
+				quote:
+					'No tengas en casa nada que no sepas que es útil o que no creas que es bello.',
+				author: 'William Morris',
+				work: 'The Beauty of Life, 1880',
+			},
+			{
+				reflection: 'El arte no decora lo que ya se ve: revela lo que estaba ahí.',
+				quote: 'El arte no reproduce lo visible; hace visible.',
+				author: 'Paul Klee',
+				work: 'Schöpferische Konfession, 1920',
+			},
+		],
+	},
+
 	process: {
 		title: '¿Cómo trabajo?',
 		description:
-			'Cuatro conversaciones, no cuatro entregas. En cada una revisamos algo concreto: tú decides lo que te toca y yo te devuelvo una pieza para mirar juntos.',
+			'Cuatro momentos para llevar una idea a producción sin perder el rumbo: entender el negocio, acordar el alcance, construir por partes y medir lo que se entrega.',
 		cta: 'Cuéntame tu proyecto',
 		youLabel: 'Tú',
 		meLabel: 'Yo',
 		closing: {
-			lead: 'Escucho antes de proponer.',
-			tail: 'Todo lo demás sale de ahí.',
+			lead: 'Primero el problema.',
+			tail: 'Después el producto.',
 		},
 		rows: [
 			{
-				title: 'Escucho y ordeno',
-				give: 'Te llevas: un alcance claro',
-				you: 'Me cuentas qué necesitas, qué no y con qué cuentas.',
-				me: 'Te devuelvo qué entra en la primera versión y qué espera.',
+				title: 'Entiendo el negocio',
+				give: 'Te llevas: el problema claro',
+				you: 'Me cuentas el objetivo, quién lo usa y qué no puede fallar.',
+				me: 'Pregunto, ordeno y te devuelvo el problema en una frase que todos compartan.',
 			},
 			{
-				title: 'Diseño contigo',
-				give: 'Te llevas: una primera versión',
-				you: 'Decides jerarquía, tono y referencias.',
-				me: 'Pongo la estructura, la tipografía y el sistema en una versión navegable.',
+				title: 'Acordamos el alcance',
+				give: 'Te llevas: prioridades y plan',
+				you: 'Decides qué es urgente, qué espera y cuánto se puede invertir.',
+				me: 'Te propongo una primera entrega, los riesgos y una fecha realista.',
 			},
 			{
-				title: 'Construyo y reviso',
-				give: 'Te llevas: el sitio funcionando',
-				you: 'Revisas lo que ves y lo que falta.',
-				me: 'Construyo, corrijo y dejo el sitio en los dos idiomas.',
+				title: 'Construimos por partes',
+				give: 'Te llevas: producto funcionando',
+				you: 'Revisas cada avance y das feedback a tiempo.',
+				me: 'Construyo con el equipo, muestro antes de cerrar y ajusto lo que haga falta.',
 			},
 			{
-				title: 'Entrego y te dejo listo',
-				give: 'Te llevas: el traspaso',
-				you: 'Recibes el sitio y sabes cómo editarlo.',
-				me: 'Despliego, reviso y te dejo la documentación.',
+				title: 'Medimos y sostenemos',
+				give: 'Te llevas: producto en producción',
+				you: 'Ves qué mejoró y decides el siguiente paso.',
+				me: 'Despliego, mido, documento y dejo al equipo listo para seguir.',
 			},
 		],
 	},
@@ -257,8 +343,8 @@ const es = {
 	about: {
 		greeting: 'Hola, soy',
 		paragraphs: [
-			'Construyo sitios estáticos con Astro y Vue. Me interesa el punto donde el diseño y el rendimiento se tocan: tipografía, tokens y HTML que carga rápido.',
-			'Este espacio reúne el trabajo, las decisiones técnicas y las cosas que aprendo mientras construyo. Si tienes un proyecto en marcha, escríbeme.',
+			'Llevo cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción: pagos, gestión escolar, logística y comercio. Ordeno el alcance y las prioridades, y cuido que todos entiendan qué se construye y por qué.',
+			'Planifico antes de construir, comunico sin tecnicismos y dejo el trabajo listo para seguir sin depender de mí. Me importa que el producto rinda y que la inversión valga la pena. Si buscas a alguien que ordene, acompañe y sostenga la entrega, escríbeme.',
 		],
 		cta: 'Escríbeme',
 	},
@@ -273,361 +359,418 @@ const es = {
 		eyebrow: 'Proyectos · Soluciones',
 		title: 'Experiencia y soluciones.',
 		description:
-			'Cinco empresas y diez proyectos. Qué construí en cada uno y qué soluciones quedaron.',
+			'Tres empresas: OrinocoDev y sus clientes, GLG y Colegio Simón Bolívar.',
 		experienceLabel: 'Empresas',
 		projectsLabel: 'Proyectos',
 		participationLabel: 'Mi participación',
 		solutionsLabel: 'Soluciones',
-		stackLabel: 'Tecnologías',
+		repoPrivateLabel: 'Repo privado',
+		repoPublicLabel: 'Repo público',
+		teamLabel: 'En equipo',
 		keyboardHint: '← → para cambiar',
 		groupLabel: 'Empresas',
 		cta: 'Hablemos',
 		items: [
 			{
-				slug: 'cuantia',
-				name: 'Cuantia',
-				meta: 'Fintech · Frontend',
-				period: '2024 — 2025',
-				mark: 'CU',
-				logo: '',
-				context:
-					'Plataforma financiera donde el equipo gestiona cuentas, movimientos y conciliación, y los clientes consultan saldos y documentos desde su propio acceso.',
-				tags: ['Vue 3', 'TypeScript', 'Vite'],
-				projects: [
-					{
-						name: 'Panel de tesorería',
-						detail: 'Vista operativa para cuentas, movimientos y conciliación.',
-						participation: [
-							'Modelé los estados de carga y error del panel.',
-							'Implementé filtros y tablas con columnas configurables.',
-							'Ajusté el flujo de conciliación con el equipo financiero.',
-						],
-						solutions: [
-							{
-								title: 'Tabla operativa',
-								detail: 'Filtros, paginación y estados sin recargas.',
-							},
-							{
-								title: 'Componentes de tabla',
-								detail: 'Vue + TypeScript para vistas densas.',
-							},
-						],
-						stack: ['Vue 3', 'TypeScript', 'Vite', 'REST APIs'],
-					},
-					{
-						name: 'Portal de clientes',
-						detail: 'Acceso de clientes a saldos, documentos y soporte.',
-						participation: [
-							'Construí el flujo de acceso y recuperación.',
-							'Integré documentos y descargas firmadas.',
-							'Revisé accesibilidad y mensajes de error.',
-						],
-						solutions: [
-							{
-								title: 'Acceso y recuperación',
-								detail: 'Sesiones, recuperación y mensajes de error claros.',
-							},
-							{
-								title: 'Documentos',
-								detail: 'Descargas y estados de disponibilidad.',
-							},
-						],
-						stack: ['Vue 3', 'TypeScript', 'REST APIs', 'Tailwind CSS'],
-					},
-				],
-			},
-			{
 				slug: 'orinocodev',
 				name: 'OrinocoDev',
-				meta: 'Estudio digital · Full stack',
-				period: '2023 — 2024',
+				meta: 'Estudio de desarrollo · Clientes',
+				period: '2022 — 2026',
 				mark: 'OD',
-				logo: '',
-				context:
-					'Estudio de desarrollo que construye sitios y productos para sus clientes; el trabajo iba desde la web pública hasta los bloques de interfaz reutilizados en proyectos nuevos.',
-				tags: ['Astro', 'Vue 3', 'Node.js'],
+				logo: '/img/logos/orinocodev.png',
+				context: 'Estudio de desarrollo: los clientes a los que di servicio.',
 				projects: [
 					{
-						name: 'Sitio del estudio',
-						detail: 'Sitio bilingüe con casos y servicios.',
+						name: 'Cuantia',
+						detail:
+							'E-commerce regional de productos para el hogar, con una aplicación presencial para gestionar órdenes y comprobaciones de pago automatizadas.',
 						participation: [
-							'Definí rutas estáticas y contenido bilingüe.',
-							'Construí secciones y componentes reutilizables.',
-							'Dejé el despliegue documentado.',
+							'Optimicé la carga del catálogo y rediseñé su UI/UX dentro de la app.',
+							'Integré la comprobación automática de pagos contra la API de pagos centralizada y el banco nacional.',
+							'Implementé un sistema de meseros para las órdenes presenciales.',
+							'Integré cobros con PayPal.',
+							'Mantuve el catálogo y gestioné la incorporación continua de nuevos productos.',
+							'Gestioné el repositorio y los despliegues en EC2 (AWS).',
 						],
 						solutions: [
 							{
-								title: 'Sitio bilingüe',
-								detail: 'Astro + i18n con rutas y metadatos por idioma.',
+								title: 'Comprobación automática de pagos',
+								detail: 'Integrada con la API de pagos centralizada y el banco nacional.',
 							},
 							{
-								title: 'Kit editorial',
-								detail: 'Bloques de contenido listos para nuevas páginas.',
+								title: 'Sistema de meseros',
+								detail: 'Órdenes presenciales conectadas al flujo de la app.',
 							},
 						],
-						stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'i18n'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Kit de producto',
-						detail: 'Bloques de interfaz para nuevos productos del estudio.',
+						name: 'OrinocoIO',
+						logo: '/img/logos/orinocoio.png',
+						detail:
+							'Pasarela para enviar y recibir criptomonedas y divisas. La segunda versión —frontend y backend nuevos— quedó completa pero no llegó a producción: unificaba cuentas, operaciones, anuncios, auditoría y soporte en una sola plataforma.',
 						participation: [
-							'Extraje patrones de los sitios existentes.',
-							'Construí componentes Vue con estados y variantes.',
-							'Documenté el uso y los tokens.',
+							'Desplegué funcionalidades en producción y monté su monitorización.',
+							'Desarrollé la segunda versión del frontend y del backend: cuentas, operaciones, anuncios, auditoría y soporte.',
+							'Implementé el flujo de operaciones con saldos, comisiones y liquidez de anuncios, cuidando que el dinero no se descuadre.',
+							'Añadí auditoría financiera global y por usuario, con detección de descuadres y corrección guiada.',
+							'Reforcé la seguridad de la sesión y la precisión de los montos: decimales exactos e idempotencia en las órdenes.',
 						],
 						solutions: [
 							{
-								title: 'Sistema de componentes',
-								detail: 'Componentes y tokens para productos nuevos.',
+								title: 'Auditoría con corrección',
+								detail:
+									'Compara apuntes y saldos, detecta descuadres y guía la reparación.',
 							},
 							{
-								title: 'Reglas de uso',
-								detail: 'Ejemplos y reglas junto al componente.',
+								title: 'Órdenes sin duplicados',
+								detail:
+									'Cada operación lleva una clave de idempotencia; reintentar no mueve el dinero dos veces.',
+							},
+							{
+								title: 'Saldos exactos',
+								detail:
+									'Montos y comisiones con precisión decimal, sin errores de redondeo.',
+							},
+							{
+								title: 'Soporte en vivo',
+								detail:
+									'Conversaciones por canales, asignación de casos y actualizaciones en tiempo real.',
 							},
 						],
-						stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Vite'],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'ForoChats',
+						detail: 'Plataforma didáctica de cursos online.',
+						participation: [
+							'Mejoré el rendimiento de las consultas NoSQL en Firebase.',
+							'Implementé por completo la subida de cursos a Bunny.net, con carga múltiple de archivos y visualización en streaming.',
+							'Mantuve los formularios de la plataforma.',
+						],
+						solutions: [
+							{
+								title: 'Streaming de cursos',
+								detail: 'Subida múltiple a Bunny.net y reproducción en streaming.',
+							},
+							{
+								title: 'Rendimiento NoSQL',
+								detail: 'Consultas de Firebase ajustadas para la plataforma.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'Mundo Oriental',
+						logo: '/img/logos/mundo-oriental.png',
+						detail:
+							'Periódico digital con la actualidad de la ciudad, monetizado con artículos de pago.',
+						participation: [
+							'Desarrollé el proyecto completo a partir de los guidelines de UI/UX.',
+							'Construí la vista pública y un CMS dedicado para gestionar todo el contenido.',
+							'Agregué gestión de pagos manuales con los bancos nacionales.',
+							'Implementé gestión de miembros y permisos.',
+						],
+						solutions: [
+							{
+								title: 'CMS a medida',
+								detail: 'Gestión completa del contenido del periódico.',
+							},
+							{
+								title: 'Pagos y permisos',
+								detail: 'Cobros manuales con bancos nacionales y gestión de miembros.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'EnviosMB',
+						logo: '/img/logos/enviosmb.png',
+						detail:
+							'Casillero internacional para gestionar compras en Estados Unidos y China con destino a Venezuela.',
+						participation: [
+							'Migré el sitio de una plantilla WordPress a Quasar v2 y lo desplegué en servidores EC2 propios para construir funcionalidades a medida.',
+							'Implementé un API gateway de comprobación de pagos para Wells Fargo, PayPal y pagos en bolívares.',
+							'Construí la gestión de pagos según el tipo de operación.',
+							'Desarrollé la vista pública donde el cliente consulta la factura de su casillero y la paga para que la operación continúe.',
+						],
+						solutions: [
+							{
+								title: 'Migración a Quasar v2',
+								detail: 'De plantilla WordPress a funcionalidades propias en EC2.',
+							},
+							{
+								title: 'Gateway de pagos',
+								detail: 'Comprobación con Wells Fargo, PayPal y pagos en bolívares.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'OrinocoCRM',
+						logo: '/img/logos/orinocodev.png',
+						detail:
+							'CRM a medida para la pasarela de pagos OrinocoIO, con las funciones base que agilizan la atención al cliente.',
+						participation: [
+							'Desarrollé el CRM desde cero e integré la API oficial de WhatsApp Business de Meta.',
+							'Implementé notificaciones por Telegram y mensajería multicanal por WhatsApp y Telegram.',
+							'Organicé la aplicación por componentes.',
+							'Construí la gestión de usuarios por grupos, con permisos heredados por cada persona.',
+							'Calculé tiempos de respuesta comparando el mensaje del usuario con el del operador.',
+							'Diseñé un sistema de respuestas automatizadas con plantillas de WhatsApp y respuestas dinámicas.',
+							'Implementé eventos por keyword que disparan automatizaciones: autenticación desde WhatsApp en una plataforma externa, consulta de operaciones de OrinocoIO, tasas por moneda y hasta la realización de una operación por WhatsApp.',
+						],
+						solutions: [
+							{
+								title: 'Mensajería multicanal',
+								detail: 'WhatsApp Business y Telegram en una sola bandeja.',
+							},
+							{
+								title: 'Automatizaciones por keyword',
+								detail: 'Eventos que consultan OrinocoIO y operan desde WhatsApp.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'API de pagos centralizada',
+						detail:
+							'API gateway en whitelist de las APIs financieras de los bancos nacionales, que centraliza las peticiones desde un solo servidor; EnviosMB y Cuantia lo consumen antes de recibir sus respuestas de comprobación.',
+						participation: [
+							'Elaboré todos los dashboards para gestionar los métodos de pago y las API keys centralizadas del sistema.',
+							'Mi rol fue exclusivamente de frontend.',
+						],
+						solutions: [
+							{
+								title: 'Dashboards de operación',
+								detail: 'Métodos de pago y API keys centralizadas en una sola vista.',
+							},
+						],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 			{
 				slug: 'glgfreight',
-				name: 'glgfreight',
-				meta: 'Logística · Web app',
-				period: '2023 — 2024',
+				name: 'GLG',
+				meta: 'Global Logistic Group · Logística',
+				period: '2025 — 2026',
 				mark: 'GL',
-				logo: '',
+				logo: '/img/logos/glg.png',
 				context:
-					'Empresa de transporte y carga que coordina viajes y transportistas; operaciones necesitaba seguir la carga, validar evidencias y actuar sobre las incidencias del día.',
-				tags: ['Vue 3', 'Node.js', 'PostgreSQL'],
+					'Correduría de carga con base en Stafford, Virginia; empresa de propiedad femenina y minoritaria certificada por NMSDC. Más de 11 años moviendo carga de todo tipo —incluida sobredimensionada y transfronteriza— por Norteamérica, con 99 % de entregas a tiempo y más de 100 000 cargas.',
 				projects: [
 					{
-						name: 'Torre de control',
-						detail: 'Seguimiento de carga y estado de transportistas.',
+						name: 'Backoffice y landing legacy',
+						team: true,
+						detail:
+							'Backoffice de la correduría y su landing legacy, con el panel de supervisión donde operaciones controla la carga.',
 						participation: [
-							'Construí la vista de seguimiento en tiempo real.',
-							'Integré APIs internas y normalicé estados.',
-							'Añadí filtros y alertas para operaciones.',
+							'Mantuve el backoffice y la landing legacy con mejoras evolutivas continuas.',
+							'Incorporé validaciones, formularios y flujos nuevos.',
+							'Añadí controles al panel de supervisión.',
 						],
 						solutions: [
 							{
-								title: 'Seguimiento en vivo',
-								detail: 'Vue + APIs para carga y transportistas.',
+								title: 'Validaciones y formularios',
+								detail: 'Reglas nuevas en los flujos existentes del backoffice.',
 							},
 							{
-								title: 'Alertas de incidencias',
-								detail: 'Webhooks y estados para el equipo de operaciones.',
+								title: 'Controles de supervisión',
+								detail: 'Panel con controles nuevos para el equipo de operaciones.',
 							},
 						],
-						stack: ['Vue 3', 'TypeScript', 'REST APIs', 'Webhooks'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Portal de transportistas',
-						detail: 'Acceso de transportistas a viajes y documentos.',
+						name: 'Nueva landing page',
+						team: true,
+						detail:
+							'Landing de marketing construida desde las guías de UI/UX, optimizada para SEO, accesibilidad y rendimiento web.',
 						participation: [
-							'Diseñé el flujo de viajes y evidencias.',
-							'Implementé cargas y validaciones.',
-							'Revisé el estado vacío y los errores.',
+							'Desarrollé la landing completa a partir de las guías de UI/UX.',
+							'Optimicé SEO, accesibilidad y rendimiento web.',
+							'Integré Google Tag Manager para medir las acciones del usuario.',
 						],
 						solutions: [
 							{
-								title: 'Viajes y evidencias',
-								detail: 'Vista de viajes, documentos y evidencias.',
+								title: 'Landing optimizada',
+								detail: 'SEO, accesibilidad y rendimiento integrados desde el build.',
 							},
 							{
-								title: 'Cargas validadas',
-								detail: 'Formularios y reglas para documentación.',
+								title: 'Analítica con GTM',
+								detail: 'Acciones del usuario medidas desde Google Tag Manager.',
 							},
 						],
-						stack: ['Vue 3', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 			{
 				slug: 'colegio-simon-bolivar',
 				name: 'Colegio Simón Bolívar',
-				meta: 'Educación · Sitio institucional',
-				period: '2023',
+				meta: 'Educación · Sistema de gestión',
+				period: '2026',
 				mark: 'CS',
-				logo: '',
+				logo: '/img/logos/colegio-simon-bolivar.png',
 				context:
-					'Institución educativa que presenta su propuesta y vida escolar, y abre cada año un proceso de admisiones en línea para nuevas familias.',
-				tags: ['Astro', 'i18n'],
+					'Institución educativa que necesitaba centralizar la gestión de estudiantes, representantes y finanzas. El sistema reemplaza procesos manuales y hojas de cálculo por flujos auditables.',
 				projects: [
 					{
-						name: 'Sitio institucional',
-						detail: 'Presentación, noticias y vida escolar.',
+						name: 'SGE — Sistema de Gestión Escolar',
+						team: true,
+						detail:
+							'La administración del colegio vivía entre hojas de cálculo y tareas manuales. El SGE reúne estudiantes, representantes, mensualidades, cobros, adelantos, tasas y facturas en un solo panel, con permisos según el rol de cada persona.',
 						participation: [
-							'Organicé la arquitectura de contenido.',
-							'Construí las rutas y secciones bilingües.',
-							'Revisé SEO local y metadatos.',
+							'Construí toda la interfaz: acceso, navegación y cada área administrativa del sistema.',
+							'Separé el sistema por áreas para que estudiantes, cobros y facturas se mantengan y evolucionen sin pisarse.',
+							'Conecté las pantallas con los datos del colegio y dejé la aplicación lista para conectarse con el servidor.',
+							'Ajusté lo que cada rol puede ver y hacer: administrador, director, manager y usuario.',
+							'Escribí más de 50 pruebas automáticas con enfoque test-first: primero el comportamiento esperado, después la implementación.',
 						],
 						solutions: [
 							{
-								title: 'Rutas y metadatos',
-								detail: 'Canonical, hreflang y contenido por idioma.',
+								title: 'Áreas independientes',
+								detail: 'Cada módulo se mantiene y amplía sin afectar a los demás.',
 							},
 							{
-								title: 'Contenido institucional',
-								detail: 'Secciones y noticias fáciles de editar.',
+								title: 'Datos siempre al día',
+								detail:
+									'La información se guarda en caché y se refresca sola después de cada cambio.',
+							},
+							{
+								title: 'Navegación ágil',
+								detail:
+									'Cada área carga solo cuando se abre y las búsquedas esperan a que termines de escribir.',
+							},
+							{
+								title: 'Pruebas primero (TDD)',
+								detail:
+									'La suite replica la separación por áreas: respuestas de servicios, caché, validaciones y flujos completos, escritos antes de la implementación.',
 							},
 						],
-						stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'i18n'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Admisiones 2025',
-						detail: 'Flujo de admisiones y formularios.',
+						name: 'Cobros, adelantos y facturación',
+						team: true,
+						detail:
+							'El día a día del colegio pasa por cobrar: mensualidades, pagos parciales, adelantos y facturas. Este módulo convierte esas reglas en un flujo guiado, con el estado de cada cobro y la tasa del día siempre a la vista.',
 						participation: [
-							'Diseñé el flujo de admisiones.',
-							'Construí formularios y validaciones.',
-							'Revisé accesibilidad y mensajes.',
+							'Generé los cobros de cada representante a partir de sus estudiantes y de la mensualidad vigente.',
+							'Programé los estados de un cobro —pendiente, deuda, abonado, pagado y exonerado— y las reglas que evitan cobrar dos veces lo mismo.',
+							'Hice que los adelantos se descuenten solos de los próximos cobros, del más antiguo al más reciente.',
+							'Convertí cada pago y adelanto a bolívares con la tasa del Banco Central del día y dejé registro de cada operación.',
+							'Guié el cierre del año escolar: aviso de que no se puede deshacer, promoción de estudiantes y cobros de inscripción.',
 						],
 						solutions: [
 							{
-								title: 'Admisiones en línea',
-								detail: 'Formularios y contenido estático sin servidor.',
+								title: 'Adelantos que se descuentan solos',
+								detail:
+									'El saldo se aplica a los cobros siguientes en orden, sin cálculo manual.',
 							},
 							{
-								title: 'Formularios accesibles',
-								detail: 'Validaciones y mensajes claros.',
-							},
-						],
-						stack: ['Astro', 'TypeScript', 'Formularios', 'Accesibilidad'],
-					},
-				],
-			},
-			{
-				slug: 'orinocoio',
-				name: 'OrinocoIO',
-				meta: 'Producto · Full stack',
-				period: '2024 — 2025',
-				mark: 'OI',
-				logo: '',
-				context:
-					'Equipo de producto que trabaja con herramientas internas; el objetivo era automatizar la clasificación de solicitudes y ordenar los accesos por rol.',
-				tags: ['Node.js', 'Vue 3', 'PostgreSQL'],
-				projects: [
-					{
-						name: 'Consola interna',
-						detail: 'Herramientas internas para operaciones y soporte.',
-						participation: [
-							'Construí la consola y sus flujos de usuario.',
-							'Modelé APIs y permisos.',
-							'Dejé pruebas y despliegue documentados.',
-						],
-						solutions: [
-							{
-								title: 'Vista de operaciones',
-								detail: 'Node + Vue para operaciones y soporte.',
+								title: 'Bolívares al día',
+								detail: 'Cada operación queda convertida con la tasa del Banco Central del momento.',
 							},
 							{
-								title: 'Permisos por rol',
-								detail: 'Flujos y accesos según el equipo.',
-							},
-						],
-						stack: ['Vue 3', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-					},
-					{
-						name: 'Automatización de soporte',
-						detail: 'Clasificación y respuestas asistidas por IA.',
-						participation: [
-							'Diseñé el flujo de clasificación.',
-							'Integré la API del modelo y reglas de negocio.',
-							'Añadí trazas y revisión humana.',
-						],
-						solutions: [
-							{
-								title: 'Clasificación asistida',
-								detail: 'Solicitudes clasificadas con reglas y modelo.',
+								title: 'Facturas sin errores',
+								detail: 'Solo se factura un cobro que esté completamente pagado.',
 							},
 							{
-								title: 'Revisión humana',
-								detail: 'Trazas y aprobación antes de responder.',
+								title: 'Cierre de año acompañado',
+								detail:
+									'La pantalla explica qué va a pasar antes de confirmar un cierre irreversible.',
 							},
 						],
-						stack: ['Node.js', 'LLM APIs', 'PostgreSQL', 'Webhooks'],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 		],
-	},
+	} as ProjectsCopy,
 
 	tools: {
-		eyebrow: 'Herramientas · Tecnología e IA',
-		title: 'El kit con el que construyo.',
+		eyebrow: 'Herramientas · Stack, método e IA',
+		title: 'Con qué trabajo.',
 		description:
-			'Tecnologías que uso a diario y habilidades de IA que aplico al desarrollo.',
+			'Tecnología, método e IA para llevar un producto de la idea a producción: construir, medir y dejarlo en condiciones de seguir.',
 		countLabel: 'herramientas',
-		detailLabel: 'Para qué la uso',
+		detailLabel: 'Para qué lo uso',
 		tabsLabel: 'Grupos de herramientas',
 		groups: [
 			{
-				slug: 'frontend',
-				title: 'Frontend',
-				note: 'Interfaces, componentes y sistemas de diseño.',
+				slug: 'interface',
+				title: 'Interfaz y diseño',
+				note: 'Producto, componentes y diseño.',
 				items: [
-					{ name: 'Astro', use: 'Rutas, layout y contenido generados en el build.' },
-					{ name: 'Vue 3', use: 'Componentes con estado; aquí se renderizan en el servidor.' },
-					{ name: 'TypeScript', use: 'Tipos estrictos en componentes, copy y configuración.' },
-					{ name: 'Tailwind CSS', use: 'Utilidades en el markup; los tokens viven en CSS.' },
-					{ name: 'HTML y CSS', use: 'La base: semántica, capas y estilos sin framework.' },
-					{ name: 'Vite', use: 'Build y recarga del proyecto mientras se edita.' },
+					{ name: 'Vue 3', use: 'Componentes y estado para productos interactivos.' },
+					{ name: 'Quasar 2', use: 'SPA/PWA con Vue; base del SGE y OrinocoIO.' },
+					{ name: 'Astro', use: 'Sitios y contenido estático; este portafolio.' },
+					{ name: 'React / Next', use: 'Landings y dashboards de GLG.' },
+					{ name: 'TypeScript', use: 'Tipos de extremo a extremo.' },
+					{ name: 'Penpot', use: 'Diseño y prototipos open source, self-hosted.' },
 				],
 			},
 			{
 				slug: 'backend',
-				title: 'Backend',
-				note: 'APIs, lógica de servidor e integraciones.',
+				title: 'Backend y datos',
+				note: 'APIs, persistencia y mensajería.',
 				items: [
-					{ name: 'Node.js', use: 'Scripts de build y utilidades del proyecto.' },
-					{ name: 'APIs REST', use: 'Integración con servicios en los proyectos que las pedían.' },
-					{ name: 'Webhooks', use: 'Avisos entre servicios para estados y alertas.' },
-					{ name: 'Autenticación', use: 'Acceso, sesiones y recuperación en portales de cliente.' },
+					{ name: 'Node.js', use: 'Servicios y APIs.' },
+					{ name: 'NestJS', use: 'APIs modulares con auth, validación y documentación.' },
+					{ name: 'MongoDB', use: 'Base principal de las plataformas (Mongoose).' },
+					{ name: 'MySQL', use: 'Datos relacionales cuando el dominio lo pide.' },
+					{ name: 'Redis', use: 'Caché, colas y bloqueos.' },
+					{ name: 'NATS + Socket.io', use: 'Mensajería entre servicios y tiempo real.' },
 				],
 			},
 			{
-				slug: 'data',
-				title: 'Datos',
-				note: 'Modelado, almacenamiento y consultas.',
+				slug: 'infra',
+				title: 'Infra y open source',
+				note: 'Entornos, despliegue y operación con herramientas abiertas.',
 				items: [
-					{ name: 'PostgreSQL', use: 'Datos relacionales en los proyectos con backend.' },
-					{ name: 'Prisma', use: 'Modelo y consultas tipadas sobre la base de datos.' },
-					{ name: 'Redis', use: 'Caché y datos efímeros cuando el proyecto lo necesita.' },
-					{ name: 'SQL', use: 'Consultas directas para leer y ajustar datos.' },
+					{ name: 'Docker / Compose', use: 'Entornos y servicios self-hosted.' },
+					{ name: 'AWS', use: 'EC2, S3 y SES para desplegar y operar.' },
+					{ name: 'Despliegue', use: 'Vercel para estáticos; Dokploy para servicios.' },
+					{ name: 'Linux', use: 'Servidores y operación.' },
+					{ name: 'Git / GitHub', use: 'Historial, ramas y revisión.' },
+				],
+			},
+			{
+				slug: 'quality',
+				title: 'Calidad y métricas',
+				note: 'Pruebas, carga y latencia.',
+				items: [
+					{ name: 'TDD', use: 'Pruebas primero en dominio, servicios y flujos.' },
+					{ name: 'Vitest / Jest', use: 'Suites automáticas; 54 specs en el SGE.' },
+					{ name: 'Playwright', use: 'Flujos de interfaz y regresión.' },
+					{ name: 'k6', use: 'Carga, estrés, soak, spike y breakpoint.' },
+					{ name: 'Grafana', use: 'Métricas y paneles de servicio.' },
+					{ name: 'p90 / p99', use: 'Latencia de cola, no solo el promedio.' },
+				],
+			},
+			{
+				slug: 'method',
+				title: 'Método y arquitectura',
+				note: 'Decisiones, límites y revisión.',
+				items: [
+					{ name: 'SDD', use: 'Especificación y criterios antes de construir.' },
+					{ name: 'Vertical slicing', use: 'Cortes por capacidad, no por capa.' },
+					{ name: 'Hexagonal', use: 'Dominio aislado; puertos y adaptadores.' },
+					{ name: 'Clean code', use: 'Nombres, límites y funciones pequeñas.' },
+					{ name: 'ADRs / docs', use: 'Decisiones y contexto documentados.' },
+					{ name: 'Code review', use: 'Cambios pequeños y revisables.' },
 				],
 			},
 			{
 				slug: 'ai',
-				title: 'IA',
-				note: 'Agentes, contexto y flujos asistidos.',
+				title: 'IA y automatización',
+				note: 'Agentes, skills y contexto.',
 				items: [
-					{ name: 'Agent skills', use: 'Instrucciones reutilizables para tareas del proyecto.' },
-					{ name: 'Context engineering', use: 'Preparar el contexto que el modelo necesita para acertar.' },
-					{ name: 'Firecrawl', use: 'Extraer contenido de la web para investigación y referencias.' },
-					{ name: 'Graphify', use: 'Convertir código y documentación en grafos consultables.' },
-					{ name: 'LLM APIs', use: 'Clasificación y respuestas asistidas con reglas de negocio.' },
-				],
-			},
-			{
-				slug: 'devops',
-				title: 'DevOps',
-				note: 'Entrega, entornos y automatización.',
-				items: [
-					{ name: 'Git y GitHub', use: 'Historial, ramas y revisión de cambios.' },
-					{ name: 'Docker', use: 'Entornos reproducibles para probar y desplegar.' },
-					{ name: 'CI/CD', use: 'Build y verificación automáticos antes de publicar.' },
-					{ name: 'Linux', use: 'Servidores y terminal donde corren los despliegues.' },
-					{ name: 'Vercel', use: 'Publicación del build estático con dominio y CDN.' },
-				],
-			},
-			{
-				slug: 'design',
-				title: 'Diseño',
-				note: 'Tipografía, tokens y accesibilidad.',
-				items: [
-					{ name: 'Figma', use: 'Composición y revisión visual antes del código.' },
-					{ name: 'Design tokens', use: 'Color, tipografía y radios en un solo lugar.' },
-					{ name: 'Accesibilidad', use: 'Teclado, foco, contraste y HTML semántico.' },
-					{ name: 'Tipografía', use: 'Escala, ritmo y tracking del sistema.' },
+					{ name: 'Oh My Pi (OMP)', use: 'Agente con LSP/DAP, subagentes y skills.' },
+					{ name: 'Agent skills', use: 'Accesibilidad, rendimiento, SEO, seguridad y documentación.' },
+					{ name: 'Context engineering', use: 'Contexto curado para que el modelo acierte.' },
 				],
 			},
 		],
@@ -638,25 +781,24 @@ export type HomeCopy = typeof es;
 
 const en: HomeCopy = {
 	meta: {
-		title: 'Fast, bilingual, accessible static sites',
+		title: 'Web product development',
 		description:
-			"Trebor's portfolio: static, bilingual, accessible sites built with Astro and Vue. Design, performance and semantic HTML without unnecessary dependencies.",
+			'Robert Caraballo’s portfolio: four years working with teams and clients to take products from idea to production, focused on delivery, clarity and results.',
 	},
 	hero: {
-		eyebrow: 'Web development · Static sites',
-		title: ['Fast sites.', 'No noise.', 'Built to last.'],
-		lead: 'I design and build sites that render at build time and ship as HTML. No unnecessary dependencies, with speed and content as the focus.',
+		eyebrow: 'Product development · Delivery',
+		title: ['Clear ideas.', 'Real products.', 'No friction.'],
+		lead: 'Four years working with teams and clients to take products from idea to production. I shape scope, prioritise what matters and make sure delivery is clear, on time and worth the effort.',
 		primaryCta: "Let's talk",
 		secondaryCta: 'See projects',
 		portraitAlt: 'Temporary author portrait',
 		stats: [
-			{ label: 'One person', value: '1' },
-			{ label: 'Static', value: '100%' },
-			{ label: 'Idea to site', value: '0 → 1' },
+			{ label: 'Years of experience', value: '4' },
+			{ label: 'Clients and companies', value: '9' },
+			{ label: 'Focus', value: 'Delivery' },
 		],
 	},
 	manifesto: {
-		eyebrow: 'Manifesto',
 		title: 'Speed starts in the design.',
 		lead: 'Architecture, tolerance, traceability, servers, sustainability and cost. Decisions made before the first line and felt in the cost of every change.',
 		cards: [
@@ -697,11 +839,12 @@ const en: HomeCopy = {
 				label: 'Build output',
 				lines: [
 					'$ npm run build',
+					'├─ /index.html',
 					'├─ /en/index.html',
 					'├─ /es/index.html',
-					'└─ /index.html',
+					'└─ /404.html',
 					'',
-					'3 pages · 0 hydration scripts',
+					'4 pages · 0 hydration scripts',
 				],
 				note: 'The artifact is dist/. No process keeps running.',
 			},
@@ -726,7 +869,7 @@ const en: HomeCopy = {
 			payload: {
 				label: 'What this page ships',
 				stats: [
-					{ value: '03', label: 'routes of HTML written at build' },
+					{ value: '04', label: 'routes of HTML written at build' },
 					{ value: '01', label: 'page script: scroll and sheets' },
 					{ value: '00', label: 'remote fonts or third-party requests' },
 				],
@@ -736,13 +879,13 @@ const en: HomeCopy = {
 				label: 'The real head, not a summary',
 				lines: [
 					'<link rel="canonical"',
-					'      href="https://trebor.dev/en/">',
+					'      href="{origin}/en/">',
 					'<link rel="alternate" hreflang="en"',
-					'      href="https://trebor.dev/en/">',
+					'      href="{origin}/en/">',
 					'<link rel="alternate" hreflang="es"',
-					'      href="https://trebor.dev/es/">',
+					'      href="{origin}/">',
 					'<link rel="alternate" hreflang="x-default"',
-					'      href="https://trebor.dev/es/">',
+					'      href="{origin}/">',
 				],
 			},
 			docs: {
@@ -808,41 +951,79 @@ const en: HomeCopy = {
 		],
 	},
 
+	quotes: {
+		title: 'Art and craft, not overengineering.',
+		items: [
+			{
+				reflection: 'Taking away is also a way of caring for what remains.',
+				quote:
+					'Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.',
+				author: 'Antoine de Saint-Exupéry',
+				work: 'Terre des hommes, 1939',
+			},
+			{
+				reflection: 'The obvious is copied; the meaningful is decided.',
+				quote: 'Simplicity is about subtracting the obvious and adding the meaningful.',
+				author: 'John Maeda',
+				work: 'The Laws of Simplicity, 2006',
+			},
+			{
+				reflection: 'Form does not compete with use: it makes it visible.',
+				quote: 'Form ever follows function.',
+				author: 'Louis Sullivan',
+				work: 'The Tall Office Building Artistically Considered, 1896',
+			},
+			{
+				reflection: 'What neither serves nor moves only takes up space.',
+				quote:
+					'Have nothing in your houses that you do not know to be useful or believe to be beautiful.',
+				author: 'William Morris',
+				work: 'The Beauty of Life, 1880',
+			},
+			{
+				reflection: 'Art does not decorate what is already visible: it reveals what was there.',
+				quote: 'Art does not reproduce the visible; rather, it makes it visible.',
+				author: 'Paul Klee',
+				work: 'Schöpferische Konfession, 1920',
+			},
+		],
+	},
+
 	process: {
 		title: 'How do I work?',
 		description:
-			'Four conversations, not four handovers. In each one we review something concrete: you decide your part and I hand back a piece to look at together.',
+			'Four moments to take an idea to production without losing the thread: understand the business, agree on scope, build in parts and measure what ships.',
 		cta: 'Tell me about your project',
 		youLabel: 'You',
 		meLabel: 'Me',
 		closing: {
-			lead: 'I listen before I propose.',
-			tail: 'Everything else follows from there.',
+			lead: 'The problem first.',
+			tail: 'Then the product.',
 		},
 		rows: [
 			{
-				title: 'I listen and organize',
-				give: 'You get: a clear scope',
-				you: 'You tell me what you need, what you don’t and what you have.',
-				me: 'I hand back what ships in the first version and what waits.',
+				title: 'I understand the business',
+				give: 'You get: the clear problem',
+				you: 'You tell me the goal, who uses it and what cannot fail.',
+				me: 'I ask, organise and hand the problem back in one sentence we all share.',
 			},
 			{
-				title: 'I design with you',
-				give: 'You get: a first version',
-				you: 'You decide hierarchy, tone and references.',
-				me: 'I put structure, typography and the system into a navigable version.',
+				title: 'We agree on scope',
+				give: 'You get: priorities and a plan',
+				you: 'You decide what is urgent, what waits and how much can be invested.',
+				me: 'I propose a first delivery, the risks and a realistic date.',
 			},
 			{
-				title: 'I build and review',
-				give: 'You get: the site working',
-				you: 'You review what you see and what is missing.',
-				me: 'I build, fix and leave the site in both languages.',
+				title: 'We build in parts',
+				give: 'You get: a working product',
+				you: 'You review each step and give feedback on time.',
+				me: 'I build with the team, show before closing and adjust what is needed.',
 			},
 			{
-				title: 'I deliver and leave you ready',
-				give: 'You get: the handover',
-				you: 'You receive the site and know how to edit it.',
-				me: 'I deploy, review and leave the documentation.',
+				title: 'We measure and sustain',
+				give: 'You get: the product in production',
+				you: 'You see what improved and decide the next step.',
+				me: 'I deploy, measure, document and leave the team ready to keep going.',
 			},
 		],
 	},
@@ -884,8 +1065,8 @@ const en: HomeCopy = {
 	about: {
 		greeting: "Hi, I'm",
 		paragraphs: [
-			'I build static sites with Astro and Vue. I care about the point where design and performance meet: typography, tokens and HTML that loads fast.',
-			'This space collects the work, the technical decisions and what I learn while building. If you have a project in motion, write to me.',
+			'I’ve spent four years working with teams and clients to take products from idea to production: payments, school management, logistics and commerce. I shape scope and priorities, and make sure everyone understands what is being built and why.',
+			'I plan before building, communicate without jargon and leave the work ready to keep going without me. I care that the product performs and that the investment is worth it. If you need someone to organise, support the client and hold delivery together, write to me.',
 		],
 		cta: 'Email me',
 	},
@@ -900,361 +1081,419 @@ const en: HomeCopy = {
 		eyebrow: 'Projects · Solutions',
 		title: 'Experience and solutions.',
 		description:
-			'Five companies and ten projects. What I built in each and what stayed.',
+			'Three companies: OrinocoDev and its clients, GLG and Colegio Simón Bolívar.',
 		experienceLabel: 'Companies',
 		projectsLabel: 'Projects',
 		participationLabel: 'My participation',
 		solutionsLabel: 'Solutions',
-		stackLabel: 'Technologies',
+		repoPrivateLabel: 'Private repo',
+		repoPublicLabel: 'Public repo',
+		teamLabel: 'Team project',
 		keyboardHint: '← → to switch',
 		groupLabel: 'Companies',
 		cta: "Let's talk",
 		items: [
 			{
-				slug: 'cuantia',
-				name: 'Cuantia',
-				meta: 'Fintech · Frontend',
-				period: '2024 — 2025',
-				mark: 'CU',
-				logo: '',
-				context:
-					'A financial platform where the team manages accounts, movements and reconciliation, and clients check balances and documents from their own login.',
-				tags: ['Vue 3', 'TypeScript', 'Vite'],
-				projects: [
-					{
-						name: 'Treasury dashboard',
-						detail: 'Operations view for accounts, movements and reconciliation.',
-						participation: [
-							'I modeled the dashboard loading and error states.',
-							'I implemented filters and tables with configurable columns.',
-							'I adjusted the reconciliation flow with the finance team.',
-						],
-						solutions: [
-							{
-								title: 'Operational table',
-								detail: 'Filters, pagination and states without reloads.',
-							},
-							{
-								title: 'Table components',
-								detail: 'Vue + TypeScript for dense views.',
-							},
-						],
-						stack: ['Vue 3', 'TypeScript', 'Vite', 'REST APIs'],
-					},
-					{
-						name: 'Client portal',
-						detail: 'Client access to balances, documents and support.',
-						participation: [
-							'I built the access and recovery flow.',
-							'I integrated documents and signed downloads.',
-							'I reviewed accessibility and error messages.',
-						],
-						solutions: [
-							{
-								title: 'Access and recovery',
-								detail: 'Sessions, recovery and clear error messages.',
-							},
-							{
-								title: 'Documents',
-								detail: 'Downloads and availability states.',
-							},
-						],
-						stack: ['Vue 3', 'TypeScript', 'REST APIs', 'Tailwind CSS'],
-					},
-				],
-			},
-			{
 				slug: 'orinocodev',
 				name: 'OrinocoDev',
-				meta: 'Digital studio · Full stack',
-				period: '2023 — 2024',
+				meta: 'Development studio · Clients',
+				period: '2022 — 2026',
 				mark: 'OD',
-				logo: '',
-				context:
-					'A development studio that builds sites and products for its clients; the work ran from the public site to the interface blocks reused in new projects.',
-				tags: ['Astro', 'Vue 3', 'Node.js'],
+				logo: '/img/logos/orinocodev.png',
+				context: 'A development studio: the clients I served.',
 				projects: [
 					{
-						name: 'Studio site',
-						detail: 'Bilingual site with case studies and services.',
+						name: 'Cuantia',
+						detail:
+							'Regional e-commerce for home products, with an in-person app for managing orders and automated payment verification.',
 						participation: [
-							'I defined static routes and bilingual content.',
-							'I built reusable sections and components.',
-							'I handed over deployment and docs so the site could be edited without me.',
+							'Optimized catalog loading and redesigned its UI/UX inside the app.',
+							'Integrated automated payment verification against the centralized payments API and the national bank.',
+							'Built a waiter ordering system for in-person orders.',
+							'Integrated PayPal payments.',
+							'Maintained the catalog and handled the continuous addition of new products.',
+							'Managed the repository and deployments on AWS EC2.',
 						],
 						solutions: [
 							{
-								title: 'Bilingual site',
-								detail: 'Astro + i18n with per-language routes and metadata.',
+								title: 'Automated payment verification',
+								detail: 'Connected to the centralized payments API and the national bank.',
 							},
 							{
-								title: 'Editorial kit',
-								detail: 'Content blocks ready for new pages.',
+								title: 'Waiter ordering system',
+								detail: 'In-person orders wired into the app flow.',
 							},
 						],
-						stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'i18n'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Product kit',
-						detail: 'Interface blocks for the studio’s new products.',
+						name: 'OrinocoIO',
+						logo: '/img/logos/orinocoio.png',
+						detail:
+							'A gateway for sending and receiving cryptocurrencies and currencies. Its second version — new frontend and backend — was completed but never reached production: it unified accounts, operations, ads, auditing and support in one platform.',
 						participation: [
-							'I extracted patterns from the existing sites.',
-							'I built Vue components with states and variants.',
-							'I documented usage and tokens.',
+							'Shipped features to production and set up their monitoring.',
+							'Built the second version of the frontend and backend: accounts, operations, ads, auditing and support.',
+							'Implemented the operations flow with balances, fees and ad liquidity, keeping the money from drifting out of balance.',
+							'Added financial auditing across the platform and per user, with imbalance detection and guided correction.',
+							'Hardened session security and amount precision: exact decimals and idempotent orders.',
 						],
 						solutions: [
 							{
-								title: 'Component system',
-								detail: 'Components and tokens for new products.',
+								title: 'Auditing with correction',
+								detail:
+									'Compares entries and balances, detects imbalances and guides the repair.',
 							},
 							{
-								title: 'Usage rules',
-								detail: 'Examples and rules next to the component.',
+								title: 'Orders without duplicates',
+								detail:
+									'Every operation carries an idempotency key; retrying never moves money twice.',
+							},
+							{
+								title: 'Exact balances',
+								detail:
+									'Amounts and fees use decimal precision, without rounding errors.',
+							},
+							{
+								title: 'Live support',
+								detail:
+									'Channel-based conversations, case assignment and real-time updates.',
 							},
 						],
-						stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Vite'],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'ForoChats',
+						detail: 'An educational platform for online courses.',
+						participation: [
+							'Improved NoSQL query performance in Firebase.',
+							'Implemented the complete course upload pipeline to Bunny.net, including multi-file upload and streaming playback.',
+							'Maintained the platform’s forms.',
+						],
+						solutions: [
+							{
+								title: 'Course streaming',
+								detail: 'Multi-file upload to Bunny.net with streaming playback.',
+							},
+							{
+								title: 'NoSQL performance',
+								detail: 'Firebase queries tuned for the platform.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'Mundo Oriental',
+						logo: '/img/logos/mundo-oriental.png',
+						detail:
+							'A digital newspaper with the city’s current affairs, monetized through paid articles.',
+						participation: [
+							'Built the whole project from the UI/UX guidelines.',
+							'Developed the public site and a dedicated CMS to manage all content.',
+							'Added manual payment handling with the national banks.',
+							'Implemented member management and permissions.',
+						],
+						solutions: [
+							{
+								title: 'Custom CMS',
+								detail: 'Full control over the newspaper’s content.',
+							},
+							{
+								title: 'Payments and permissions',
+								detail: 'Manual national-bank payments and member management.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'EnviosMB',
+						logo: '/img/logos/enviosmb.png',
+						detail:
+							'An international mailbox for managing purchases from the United States and China shipped to Venezuela.',
+						participation: [
+							'Migrated the site from a WordPress template to Quasar v2 and deployed it on dedicated EC2 servers to build custom features.',
+							'Implemented a payment verification API gateway for Wells Fargo, PayPal and bolívar payments.',
+							'Built payment handling by operation type.',
+							'Developed the public view where a customer checks their mailbox invoice and pays it so the operation can proceed.',
+						],
+						solutions: [
+							{
+								title: 'Quasar v2 migration',
+								detail: 'From a WordPress template to custom features on EC2.',
+							},
+							{
+								title: 'Payments gateway',
+								detail: 'Verification with Wells Fargo, PayPal and bolívar payments.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'OrinocoCRM',
+						logo: '/img/logos/orinocodev.png',
+						detail:
+							'A custom CRM for the OrinocoIO payment gateway, covering the core functions that speed up customer support.',
+						participation: [
+							'Built the CRM from scratch and integrated Meta’s official WhatsApp Business API.',
+							'Implemented Telegram notifications and multichannel messaging over WhatsApp and Telegram.',
+							'Organized the application by components.',
+							'Built user management by groups, with permissions inherited by each member.',
+							'Measured response times by comparing the customer’s message with the operator’s.',
+							'Designed an automated reply system with WhatsApp templates and dynamic responses.',
+							'Implemented keyword events that trigger automations: signing in from WhatsApp to an external platform, checking OrinocoIO operations, current currency rates and even placing an operation over WhatsApp.',
+						],
+						solutions: [
+							{
+								title: 'Multichannel messaging',
+								detail: 'WhatsApp Business and Telegram in one inbox.',
+							},
+							{
+								title: 'Keyword automations',
+								detail: 'Events that query OrinocoIO and operate from WhatsApp.',
+							},
+						],
+						repo: { visibility: 'private' },
+					},
+					{
+						name: 'Centralized payments API',
+						detail:
+							'An API gateway whitelisted with the financial APIs of the national banks, centralizing requests on a single server; EnviosMB and Cuantia consume it before receiving their verification responses.',
+						participation: [
+							'Built every dashboard for managing the payment methods and the system’s centralized API keys.',
+							'My role was frontend only.',
+						],
+						solutions: [
+							{
+								title: 'Operations dashboards',
+								detail: 'Payment methods and centralized API keys in one view.',
+							},
+						],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 			{
 				slug: 'glgfreight',
-				name: 'glgfreight',
-				meta: 'Logistics · Web app',
-				period: '2023 — 2024',
+				name: 'GLG',
+				meta: 'Global Logistic Group · Logistics',
+				period: '2025 — 2026',
 				mark: 'GL',
-				logo: '',
+				logo: '/img/logos/glg.png',
 				context:
-					'A freight and transport company coordinating trips and carriers; operations needed to track loads, validate evidence and act on the day’s incidents.',
-				tags: ['Vue 3', 'Node.js', 'PostgreSQL'],
+					'Freight brokerage based in Stafford, VA; woman-owned and NMSDC-certified minority-owned. 11+ years moving freight of all kinds — including over-dimension and cross-border — across North America, with 99% on-time delivery and 100K+ loads moved.',
 				projects: [
 					{
-						name: 'Control tower',
-						detail: 'Freight tracking and carrier status.',
+						name: 'Backoffice and legacy landing',
+						team: true,
+						detail:
+							'The brokerage’s backoffice and its legacy landing page, including the supervision panel operations uses to control freight.',
 						participation: [
-							'I built the real-time tracking view.',
-							'I integrated internal APIs and normalized states.',
-							'I added filters and alerts for operations.',
+							'Maintained the backoffice and legacy landing with continuous evolutionary improvements.',
+							'Added new validations, forms and workflows.',
+							'Extended the supervision panel with new controls.',
 						],
 						solutions: [
 							{
-								title: 'Live tracking',
-								detail: 'Vue + APIs for loads and carriers.',
+								title: 'Validations and forms',
+								detail: 'New rules across the backoffice’s existing flows.',
 							},
 							{
-								title: 'Incident alerts',
-								detail: 'Webhooks and status views for the operations team.',
+								title: 'Supervision controls',
+								detail: 'New controls for the operations team panel.',
 							},
 						],
-						stack: ['Vue 3', 'TypeScript', 'REST APIs', 'Webhooks'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Carrier portal',
-						detail: 'Carrier access to trips and documents.',
+						name: 'New landing page',
+						team: true,
+						detail:
+							'A marketing landing built from the UI/UX guidelines and optimized for SEO, accessibility and web performance.',
 						participation: [
-							'I designed the trip and evidence flow.',
-							'I implemented uploads and validations.',
-							'I reviewed the empty state and errors.',
+							'Built the entire landing from the UI/UX guidelines.',
+							'Optimized SEO, accessibility and web performance.',
+							'Integrated Google Tag Manager to track user actions.',
 						],
 						solutions: [
 							{
-								title: 'Trips and evidence',
-								detail: 'Trips, documents and evidence in one view.',
+								title: 'Optimized landing',
+								detail: 'SEO, accessibility and performance built in from the start.',
 							},
 							{
-								title: 'Validated uploads',
-								detail: 'Forms and rules for documentation.',
+								title: 'GTM analytics',
+								detail: 'User actions tracked from Google Tag Manager.',
 							},
 						],
-						stack: ['Vue 3', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 			{
 				slug: 'colegio-simon-bolivar',
 				name: 'Colegio Simón Bolívar',
-				meta: 'Education · Institutional site',
-				period: '2023',
+				meta: 'Education · Management system',
+				period: '2026',
 				mark: 'CS',
-				logo: '',
+				logo: '/img/logos/colegio-simon-bolivar.png',
 				context:
-					'A school that presents its programme and school life, and opens an online admissions process every year.',
-				tags: ['Astro', 'i18n'],
+					'A school that needed to centralize student, guardian and financial management. The system replaces manual processes and spreadsheets with auditable flows.',
 				projects: [
 					{
-						name: 'Institutional site',
-						detail: 'Presentation, news and school life.',
+						name: 'SGE — School Management System',
+						team: true,
+						detail:
+							'The school’s administration ran on spreadsheets and manual work. SGE brings students, guardians, tuition, charges, advances, rates and invoices into one dashboard, with permissions for each role.',
 						participation: [
-							'I organized the content architecture.',
-							'I built the bilingual routes and sections.',
-							'I reviewed local SEO and metadata.',
+							'Built the entire interface: sign-in, navigation and every administrative area of the system.',
+							'Split the system by area so students, charges and invoices can be maintained and grow without stepping on each other.',
+							'Connected the screens to the school’s data and left the app ready to connect to the server.',
+							'Adjusted what each role can see and do: admin, director, manager and user.',
+							'Wrote more than 50 automated tests with a test-first approach: the expected behaviour first, then the implementation.',
 						],
 						solutions: [
 							{
-								title: 'Routes and metadata',
-								detail: 'Canonical, hreflang and per-language content.',
+								title: 'Independent areas',
+								detail:
+									'Each module is maintained and extended without affecting the others.',
 							},
 							{
-								title: 'Institutional content',
-								detail: 'Sections and news that are easy to edit.',
+								title: 'Data always up to date',
+								detail:
+									'Information is cached and refreshes itself after every change.',
+							},
+							{
+								title: 'Fast navigation',
+								detail:
+									'Each area loads only when opened, and searches wait until you stop typing.',
+							},
+							{
+								title: 'Tests first (TDD)',
+								detail:
+									'The suite mirrors the system’s separation by area: service responses, cache, validations and full flows, written before the implementation.',
 							},
 						],
-						stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'i18n'],
+						repo: { visibility: 'private' },
 					},
 					{
-						name: 'Admissions 2025',
-						detail: 'Admissions flow and forms.',
+						name: 'Charges, advances and invoicing',
+						team: true,
+						detail:
+							'The school’s daily work runs on billing: tuition, partial payments, advances and invoices. This module turns those rules into a guided flow, with each charge’s status and the day’s rate always in sight.',
 						participation: [
-							'I designed the admissions flow.',
-							'I built forms and validations.',
-							'I reviewed accessibility and messages.',
+							'Generated each guardian’s charges from their students and the current tuition amount.',
+							'Implemented the charge states — pending, debt, partially paid, paid and exempt — and the rules that prevent charging twice for the same thing.',
+							'Made advances deduct automatically from the next charges, oldest first.',
+							'Converted every payment and advance to bolívares at the day’s Central Bank rate and kept a record of each operation.',
+							'Guided the school-year close: a warning that it cannot be undone, student promotion and enrolment charges.',
 						],
 						solutions: [
 							{
-								title: 'Online admissions',
-								detail: 'Forms and static content without a server.',
+								title: 'Advances that settle themselves',
+								detail:
+									'The balance applies to the next charges in order, with no manual math.',
 							},
 							{
-								title: 'Accessible forms',
-								detail: 'Validations and clear messages.',
-							},
-						],
-						stack: ['Astro', 'TypeScript', 'Forms', 'Accessibility'],
-					},
-				],
-			},
-			{
-				slug: 'orinocoio',
-				name: 'OrinocoIO',
-				meta: 'Product · Full stack',
-				period: '2024 — 2025',
-				mark: 'OI',
-				logo: '',
-				context:
-					'A product team working with internal tools; the goal was to automate request classification and organize access by role.',
-				tags: ['Node.js', 'Vue 3', 'PostgreSQL'],
-				projects: [
-					{
-						name: 'Internal console',
-						detail: 'Internal tools for operations and support.',
-						participation: [
-							'I built the console and its user flows.',
-							'I modeled APIs and permissions.',
-							'I documented tests and deployment so the team could keep iterating.',
-						],
-						solutions: [
-							{
-								title: 'Operations view',
-								detail: 'Node + Vue for operations and support.',
+								title: 'Bolívares up to date',
+								detail: 'Every operation is converted at the Central Bank rate of the moment.',
 							},
 							{
-								title: 'Role permissions',
-								detail: 'Flows and access per team.',
-							},
-						],
-						stack: ['Vue 3', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-					},
-					{
-						name: 'Support automation',
-						detail: 'AI-assisted classification and replies.',
-						participation: [
-							'I designed the classification flow.',
-							'I integrated the model API and business rules.',
-							'I added traces and human review.',
-						],
-						solutions: [
-							{
-								title: 'Assisted classification',
-								detail: 'Requests classified with rules and a model.',
+								title: 'Invoices without mistakes',
+								detail: 'Only a fully paid charge can be invoiced.',
 							},
 							{
-								title: 'Human review',
-								detail: 'Traces and approval before replying.',
+								title: 'A guided year close',
+								detail:
+									'The screen explains what will happen before confirming an irreversible close.',
 							},
 						],
-						stack: ['Node.js', 'LLM APIs', 'PostgreSQL', 'Webhooks'],
+						repo: { visibility: 'private' },
 					},
 				],
 			},
 		],
-	},
+	} as ProjectsCopy,
 
 	tools: {
-		eyebrow: 'Tools · Technology and AI',
-		title: 'The kit I build with.',
+		eyebrow: 'Tools · Stack, method and AI',
+		title: 'What I work with.',
 		description:
-			'Technologies I use every day and AI skills I apply to development.',
+			'Technology, method and AI to take a product from idea to production: build, measure and leave it ready to keep going.',
 		countLabel: 'tools',
 		detailLabel: 'What I use it for',
 		tabsLabel: 'Tool groups',
 		groups: [
 			{
-				slug: 'frontend',
-				title: 'Frontend',
-				note: 'Interfaces, components and design systems.',
+				slug: 'interface',
+				title: 'Interface and design',
+				note: 'Product, components and design.',
 				items: [
-					{ name: 'Astro', use: 'Routes, layout and content generated at build time.' },
-					{ name: 'Vue 3', use: 'Components with state; here they render on the server.' },
-					{ name: 'TypeScript', use: 'Strict types across components, copy and config.' },
-					{ name: 'Tailwind CSS', use: 'Utilities in the markup; tokens live in CSS.' },
-					{ name: 'HTML and CSS', use: 'The base: semantics, layers and styles without a framework.' },
-					{ name: 'Vite', use: 'Build and reload while the project is edited.' },
+					{ name: 'Vue 3', use: 'Components and state for interactive products.' },
+					{ name: 'Quasar 2', use: 'Vue SPA/PWA; the base of SGE and OrinocoIO.' },
+					{ name: 'Astro', use: 'Static sites and content; this portfolio.' },
+					{ name: 'React / Next', use: 'GLG landings and dashboards.' },
+					{ name: 'TypeScript', use: 'End-to-end types.' },
+					{ name: 'Penpot', use: 'Open-source design and prototypes, self-hosted.' },
 				],
 			},
 			{
 				slug: 'backend',
-				title: 'Backend',
-				note: 'APIs, server logic and integrations.',
+				title: 'Backend and data',
+				note: 'APIs, persistence and messaging.',
 				items: [
-					{ name: 'Node.js', use: 'Build scripts and project utilities.' },
-					{ name: 'REST APIs', use: 'Integration with services in projects that needed them.' },
-					{ name: 'Webhooks', use: 'Service-to-service events for states and alerts.' },
-					{ name: 'Authentication', use: 'Access, sessions and recovery in client portals.' },
+					{ name: 'Node.js', use: 'Services and APIs.' },
+					{ name: 'NestJS', use: 'Modular APIs with auth, validation and docs.' },
+					{ name: 'MongoDB', use: 'Main database of the platforms (Mongoose).' },
+					{ name: 'MySQL', use: 'Relational data when the domain asks for it.' },
+					{ name: 'Redis', use: 'Cache, queues and locks.' },
+					{ name: 'NATS + Socket.io', use: 'Service messaging and real time.' },
 				],
 			},
 			{
-				slug: 'data',
-				title: 'Data',
-				note: 'Modeling, storage and queries.',
+				slug: 'infra',
+				title: 'Infra and open source',
+				note: 'Environments, deployment and operations with open tools.',
 				items: [
-					{ name: 'PostgreSQL', use: 'Relational data in projects with a backend.' },
-					{ name: 'Prisma', use: 'Model and typed queries over the database.' },
-					{ name: 'Redis', use: 'Cache and ephemeral data when the project needs it.' },
-					{ name: 'SQL', use: 'Direct queries to read and adjust data.' },
+					{ name: 'Docker / Compose', use: 'Environments and self-hosted services.' },
+					{ name: 'AWS', use: 'EC2, S3 and SES to deploy and operate.' },
+					{ name: 'Deployment', use: 'Vercel for static; Dokploy for services.' },
+					{ name: 'Linux', use: 'Servers and operations.' },
+					{ name: 'Git / GitHub', use: 'History, branches and review.' },
+				],
+			},
+			{
+				slug: 'quality',
+				title: 'Quality and metrics',
+				note: 'Tests, load and latency.',
+				items: [
+					{ name: 'TDD', use: 'Tests first in domain, services and flows.' },
+					{ name: 'Vitest / Jest', use: 'Automated suites; 54 specs in SGE.' },
+					{ name: 'Playwright', use: 'UI flows and regression.' },
+					{ name: 'k6', use: 'Load, stress, soak, spike and breakpoint.' },
+					{ name: 'Grafana', use: 'Service metrics and dashboards.' },
+					{ name: 'p90 / p99', use: 'Tail latency, not just the average.' },
+				],
+			},
+			{
+				slug: 'method',
+				title: 'Method and architecture',
+				note: 'Decisions, boundaries and review.',
+				items: [
+					{ name: 'SDD', use: 'Specification and criteria before building.' },
+					{ name: 'Vertical slicing', use: 'Slices by capability, not layer.' },
+					{ name: 'Hexagonal', use: 'Isolated domain; ports and adapters.' },
+					{ name: 'Clean code', use: 'Names, boundaries and small functions.' },
+					{ name: 'ADRs / docs', use: 'Documented decisions and context.' },
+					{ name: 'Code review', use: 'Small, reviewable changes.' },
 				],
 			},
 			{
 				slug: 'ai',
-				title: 'AI',
-				note: 'Agents, context and assisted workflows.',
+				title: 'AI and automation',
+				note: 'Agents, skills and context.',
 				items: [
-					{ name: 'Agent skills', use: 'Reusable instructions for project tasks.' },
-					{ name: 'Context engineering', use: 'Preparing the context a model needs to get it right.' },
-					{ name: 'Firecrawl', use: 'Extracting web content for research and references.' },
-					{ name: 'Graphify', use: 'Turning code and docs into queryable graphs.' },
-					{ name: 'LLM APIs', use: 'Assisted classification and replies with business rules.' },
-				],
-			},
-			{
-				slug: 'devops',
-				title: 'DevOps',
-				note: 'Delivery, environments and automation.',
-				items: [
-					{ name: 'Git and GitHub', use: 'History, branches and change review.' },
-					{ name: 'Docker', use: 'Reproducible environments to test and deploy.' },
-					{ name: 'CI/CD', use: 'Automated build and checks before publishing.' },
-					{ name: 'Linux', use: 'Servers and terminal where deployments run.' },
-					{ name: 'Vercel', use: 'Publishing the static build with domain and CDN.' },
-				],
-			},
-			{
-				slug: 'design',
-				title: 'Design',
-				note: 'Typography, tokens and accessibility.',
-				items: [
-					{ name: 'Figma', use: 'Composition and visual review before code.' },
-					{ name: 'Design tokens', use: 'Color, type and radii in one place.' },
-					{ name: 'Accessibility', use: 'Keyboard, focus, contrast and semantic HTML.' },
-					{ name: 'Typography', use: 'Scale, rhythm and tracking for the system.' },
+					{ name: 'Oh My Pi (OMP)', use: 'Agent with LSP/DAP, subagents and skills.' },
+					{ name: 'Agent skills', use: 'Accessibility, performance, SEO, security and documentation.' },
+					{ name: 'Context engineering', use: 'Curated context so the model gets it right.' },
 				],
 			},
 		],

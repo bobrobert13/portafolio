@@ -59,8 +59,7 @@ const contactHref = '#contacto';
 			</ol>
 
 			<p class="conv-closing">
-				<strong>{copy.closing.lead}</strong>
-				{copy.closing.tail}
+				<strong>{copy.closing.lead}</strong>{' '}{copy.closing.tail}
 			</p>
 		</div>
 	</div>
@@ -231,8 +230,14 @@ const contactHref = '#contacto';
 		}
 
 		.conv-top {
-			flex-wrap: wrap;
-			gap: 0.35rem 1rem;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.25rem;
+		}
+
+		.conv-give {
+			max-width: 100%;
+			white-space: normal;
 		}
 	}
 

@@ -1,7 +1,7 @@
 ---
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import BaseButton from '@/infra/components/BaseButton.vue';
-import type { Locale } from '@/config';
+import { site, type Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
 interface Props {
@@ -11,6 +11,9 @@ interface Props {
 const { lang } = Astro.props;
 const copy = homeCopy[lang].services;
 const specimens = copy.specimens;
+const seoLines = specimens.seo.lines.map((line) =>
+	line.split('{origin}').join(site.url),
+);
 ---
 
 <section id="servicios" class="relative isolate bg-band border-b border-line">
@@ -160,7 +163,7 @@ const specimens = copy.specimens;
 							{item.specimen === 'seo' && (
 								<>
 									<p class="service-art-label">{specimens.seo.label}</p>
-									<pre class="service-code">{specimens.seo.lines.join('\n')}</pre>
+									<pre class="service-code">{seoLines.join('\n')}</pre>
 								</>
 							)}
 

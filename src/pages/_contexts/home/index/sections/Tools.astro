@@ -206,12 +206,12 @@ const copy = homeCopy[lang].tools;
 	}
 
 	/* One rule per group: adding a group means adding its slug here. */
-	#herramientas:has(#tool-frontend:checked) #tool-panel-frontend,
+	#herramientas:has(#tool-interface:checked) #tool-panel-interface,
 	#herramientas:has(#tool-backend:checked) #tool-panel-backend,
-	#herramientas:has(#tool-data:checked) #tool-panel-data,
-	#herramientas:has(#tool-ai:checked) #tool-panel-ai,
-	#herramientas:has(#tool-devops:checked) #tool-panel-devops,
-	#herramientas:has(#tool-design:checked) #tool-panel-design {
+	#herramientas:has(#tool-infra:checked) #tool-panel-infra,
+	#herramientas:has(#tool-quality:checked) #tool-panel-quality,
+	#herramientas:has(#tool-method:checked) #tool-panel-method,
+	#herramientas:has(#tool-ai:checked) #tool-panel-ai {
 		display: block;
 		animation: tool-in 180ms ease;
 	}
