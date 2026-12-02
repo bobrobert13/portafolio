@@ -115,7 +115,7 @@ flowchart TB
 2. Astro resuelve cada archivo de `src/pages/` y `src/pages/en/` como una ruta.
 3. `index.astro` (español) y `en/index.astro` (inglés) importan
    `home/index/Page.astro` y le pasan `lang`; `es/index.astro` es un alias 301.
-4. `Page.astro` selecciona `homeCopy[lang]`, monta `BaseLayout` y ordena las nueve
+4. `Page.astro` selecciona `homeCopy[lang]`, monta `BaseLayout` y ordena las ocho
    secciones dentro de `.slide-stack`.
 5. `BaseLayout` importa `global.css` una sola vez, escribe todo el metadata del
    documento (canonical, `hreflang`, `x-default`, Open Graph, Twitter y JSON-LD) y
@@ -140,7 +140,7 @@ tema previo al pintado.
 |---|---|---|---|---|
 | Tema inicial | `BaseLayout.astro` (`is:inline`) | Antes del primer pintado | Aplicar `data-theme` guardado | Usa `prefers-color-scheme` |
 | Toggle de tema | `ThemeToggle.astro` | Al hacer clic | Alternar y persistir tema | El botón no cambia nada |
-| Scroll y pantallas | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar | Glide por tiempo, blur de vista, `--drift`/`--fade`, alturas medidas por hoja, anclas y hash | Ocho pantallas siguen apiladas por CSS; el capítulo de proyectos fluye |
+| Scroll y pantallas | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar | Glide por tiempo, blur de vista, `--drift`/`--fade`, alturas medidas por hoja, anclas y hash | Siete pantallas siguen apiladas por CSS; el capítulo de proyectos fluye |
 | Cascada del proceso | `BuildProcess.astro` | Al entrar en viewport | Dibujar las reglas y revelar las cuatro conversaciones | El proceso queda visible |
 | Cascada del manifiesto | `Manifesto.astro` | Al entrar en viewport | Dibujar el eje y revelar las seis estaciones en orden | El manifiesto queda visible |
 | Entrada del kit | `Tools.astro` | Al entrar en viewport | Animación escalonada | Las tarjetas quedan visibles |

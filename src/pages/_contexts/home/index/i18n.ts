@@ -101,134 +101,6 @@ const es = {
 			},
 		],
 	},
-	services: {
-		title: 'Qué construyo y cómo puedo ayudarte.',
-		description:
-			'Servicios de desarrollo web para proyectos que necesitan una base ligera, bilingüe y fácil de mantener.',
-		cta: 'Ver proceso',
-		tabsLabel: 'Servicios',
-		specimens: {
-			build: {
-				label: 'Salida del build',
-				lines: [
-					'$ npm run build',
-					'├─ /index.html',
-					'├─ /en/index.html',
-					'├─ /es/index.html',
-					'└─ /404.html',
-					'',
-					'4 páginas · 0 scripts de hidratación',
-				],
-				note: 'El artefacto es dist/. No hay proceso en ejecución.',
-			},
-			scale: {
-				label: 'Escala real del sitio',
-				rows: [
-					{ meta: 'Display · 112 / 1.00 / −0.04', sample: 'Sitios rápidos.' },
-					{ meta: 'Headline · 56 / 1.05 / −0.032', sample: 'Experiencia y soluciones.' },
-					{ meta: 'Label · 11 / 0.10 em', sample: 'Proyectos · Soluciones' },
-				],
-				note: 'Muestras reducidas; los valores son los reales.',
-			},
-			focus: {
-				label: 'Pruébalo: pulsa Tab',
-				action: 'Hablemos',
-				hint: 'El anillo es el foco real del sistema.',
-				swatches: [
-					{ tone: 'accent', label: 'acento vivo · solo relleno' },
-					{ tone: 'accent-text', label: 'acento profundo · texto pequeño' },
-				],
-			},
-			payload: {
-				label: 'Lo que envía esta página',
-				stats: [
-					{ value: '04', label: 'rutas de HTML escritas en el build' },
-					{ value: '01', label: 'script de página: scroll y pantallas' },
-					{ value: '00', label: 'fuentes o peticiones a terceros' },
-				],
-				note: 'Sin imágenes en esta sección. El CSS es una sola hoja.',
-			},
-			seo: {
-				label: 'Cabecera real, sin resumir',
-				lines: [
-					'<link rel="canonical"',
-					'      href="{origin}/">',
-					'<link rel="alternate" hreflang="en"',
-					'      href="{origin}/en/">',
-					'<link rel="alternate" hreflang="es"',
-					'      href="{origin}/">',
-					'<link rel="alternate" hreflang="x-default"',
-					'      href="{origin}/">',
-				],
-			},
-			docs: {
-				label: 'Lo que queda al entregar',
-				files: [
-					{ name: 'AGENTS.md', role: 'reglas y límites' },
-					{ name: 'DESIGN.md', role: 'tokens y componentes' },
-					{ name: 'docs/system-design.md', role: 'cómo está construido' },
-					{ name: 'docs/decisions/', role: 'por qué se decidió así' },
-				],
-			},
-		},
-		items: [
-			{
-				number: '01',
-				slug: 'static',
-				specimen: 'build',
-				title: 'Sitios estáticos',
-				description:
-					'Astro genera el HTML en el build. El despliegue es un directorio de archivos, sin servidor.',
-				tags: ['Astro', 'SSG'],
-			},
-			{
-				number: '02',
-				slug: 'interface',
-				specimen: 'scale',
-				title: 'Diseño de interfaz',
-				description:
-					'Jerarquía, tipografía y tokens antes de escribir componentes.',
-				tags: ['Sistema visual', 'Tokens'],
-			},
-			{
-				number: '03',
-				slug: 'a11y',
-				specimen: 'focus',
-				title: 'Accesibilidad',
-				description:
-					'HTML semántico, navegación por teclado y contraste comprobado.',
-				tags: ['WCAG', 'Teclado'],
-			},
-			{
-				number: '04',
-				slug: 'performance',
-				specimen: 'payload',
-				title: 'Rendimiento',
-				description:
-					'Presupuesto de carga, imágenes dimensionadas y cero JavaScript por defecto.',
-				tags: ['Core Web Vitals', 'Imágenes'],
-			},
-			{
-				number: '05',
-				slug: 'seo',
-				specimen: 'seo',
-				title: 'SEO técnico',
-				description:
-					'Canonical, hreflang y metadatos por idioma en cada ruta.',
-				tags: ['i18n', 'Metadatos'],
-			},
-			{
-				number: '06',
-				slug: 'maintenance',
-				specimen: 'docs',
-				title: 'Mantenimiento',
-				description:
-					'Dependencias mínimas y documentación para que el sitio siga en pie.',
-				tags: ['Docs', 'Refactor'],
-			},
-		],
-	},
-
 	quotes: {
 		title: 'Arte y oficio, no sobreingeniería.',
 		items: [
@@ -316,7 +188,7 @@ const es = {
 		detail:
 			'Cuéntame qué estás construyendo y dónde necesitas una mano. Respondo por correo.',
 		meta: [
-			{ label: 'Enfoque', value: 'Sitios estáticos y bilingües' },
+			{ label: 'Enfoque', value: 'Sitios y aplicaciones bilingües' },
 			{ label: 'Método', value: 'Diseño y código en el mismo proceso' },
 		],
 		form: {
@@ -838,129 +710,6 @@ const en: HomeCopy = {
 			},
 		],
 	},
-	services: {
-		title: 'What I build and how I can help.',
-		description:
-			'Web development services for projects that need a light, bilingual and maintainable foundation.',
-		cta: 'See process',
-		tabsLabel: 'Services',
-		specimens: {
-			build: {
-				label: 'Build output',
-				lines: [
-					'$ npm run build',
-					'├─ /index.html',
-					'├─ /en/index.html',
-					'├─ /es/index.html',
-					'└─ /404.html',
-					'',
-					'4 pages · 0 hydration scripts',
-				],
-				note: 'The artifact is dist/. No process keeps running.',
-			},
-			scale: {
-				label: 'The site’s real scale',
-				rows: [
-					{ meta: 'Display · 112 / 1.00 / −0.04', sample: 'Fast sites.' },
-					{ meta: 'Headline · 56 / 1.05 / −0.032', sample: 'Experience and solutions.' },
-					{ meta: 'Label · 11 / 0.10 em', sample: 'Projects · Solutions' },
-				],
-				note: 'Reduced samples; the values are the real ones.',
-			},
-			focus: {
-				label: 'Try it: press Tab',
-				action: "Let's talk",
-				hint: 'The ring is the system’s real focus state.',
-				swatches: [
-					{ tone: 'accent', label: 'live accent · fill only' },
-					{ tone: 'accent-text', label: 'deep accent · small text' },
-				],
-			},
-			payload: {
-				label: 'What this page ships',
-				stats: [
-					{ value: '04', label: 'routes of HTML written at build' },
-					{ value: '01', label: 'page script: scroll and sheets' },
-					{ value: '00', label: 'remote fonts or third-party requests' },
-				],
-				note: 'No images in this section. The CSS is a single sheet.',
-			},
-			seo: {
-				label: 'The real head, not a summary',
-				lines: [
-					'<link rel="canonical"',
-					'      href="{origin}/en/">',
-					'<link rel="alternate" hreflang="en"',
-					'      href="{origin}/en/">',
-					'<link rel="alternate" hreflang="es"',
-					'      href="{origin}/">',
-					'<link rel="alternate" hreflang="x-default"',
-					'      href="{origin}/">',
-				],
-			},
-			docs: {
-				label: 'What you get at handover',
-				files: [
-					{ name: 'AGENTS.md', role: 'rules and limits' },
-					{ name: 'DESIGN.md', role: 'tokens and components' },
-					{ name: 'docs/system-design.md', role: 'how it is built' },
-					{ name: 'docs/decisions/', role: 'why it was decided that way' },
-				],
-			},
-		},
-		items: [
-			{
-				number: '01',
-				slug: 'static',
-				specimen: 'build',
-				title: 'Static sites',
-				description:
-					'Astro generates the HTML at build time. Deployment is a directory of files, no server.',
-				tags: ['Astro', 'SSG'],
-			},
-			{
-				number: '02',
-				slug: 'interface',
-				specimen: 'scale',
-				title: 'Interface design',
-				description: 'Hierarchy, typography and tokens before writing components.',
-				tags: ['Visual system', 'Tokens'],
-			},
-			{
-				number: '03',
-				slug: 'a11y',
-				specimen: 'focus',
-				title: 'Accessibility',
-				description: 'Semantic HTML, keyboard navigation and checked contrast.',
-				tags: ['WCAG', 'Keyboard'],
-			},
-			{
-				number: '04',
-				slug: 'performance',
-				specimen: 'payload',
-				title: 'Performance',
-				description: 'Load budget, sized images and zero JavaScript by default.',
-				tags: ['Core Web Vitals', 'Images'],
-			},
-			{
-				number: '05',
-				slug: 'seo',
-				specimen: 'seo',
-				title: 'Technical SEO',
-				description: 'Canonical, hreflang and per-language metadata on every route.',
-				tags: ['i18n', 'Metadata'],
-			},
-			{
-				number: '06',
-				slug: 'maintenance',
-				specimen: 'docs',
-				title: 'Maintenance',
-				description: 'Minimal dependencies and documentation so the site keeps standing.',
-				tags: ['Docs', 'Refactor'],
-			},
-		],
-	},
-
 	quotes: {
 		title: 'Art and craft, not overengineering.',
 		items: [
@@ -1048,7 +797,7 @@ const en: HomeCopy = {
 		detail:
 			"Tell me what you're building and where you need a hand. I reply by email.",
 		meta: [
-			{ label: 'Focus', value: 'Static and bilingual sites' },
+			{ label: 'Focus', value: 'Bilingual sites and applications' },
 			{ label: 'Method', value: 'Design and code in the same process' },
 		],
 		form: {

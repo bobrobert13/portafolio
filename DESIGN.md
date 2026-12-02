@@ -268,9 +268,9 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 
 Marco a sangre completa, sin borde exterior ni tope de 1440 px. El contenido respira con el gutter, no con un contenedor centrado: 18 px en móvil, 24 px desde 768, 44 px desde 1024.
 
-Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en ocho pantallas apiladas de `100dvh` con `position: sticky` y el capítulo de proyectos a altura natural, que no se fija ni recorta; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
+Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home se convierte en siete pantallas apiladas de `100dvh` con `position: sticky` y el capítulo de proyectos a altura natural, que no se fija ni recorta; por debajo recupera el flujo vertical. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
 
-Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos `24 rem + 1fr` desde 900 px y `40 rem + 52 rem` desde 1600; kit en mosaico absoluto de tres columnas; servicios y manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
+Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos `24 rem + 1fr` desde 900 px y `40 rem + 52 rem` desde 1600; kit en mosaico absoluto de tres columnas; manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
 
 Textos largos se limitan a 42–54 rem. Ninguna columna de lectura pasa de 672 px.
 

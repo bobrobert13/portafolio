@@ -80,16 +80,6 @@
 		padding-bottom: 2rem;
 	}
 
-	.slide #servicios {
-		display: flex;
-		flex-direction: column;
-		justify-content: safe center;
-	}
-
-	.slide #servicios > div:last-child {
-		padding-bottom: 2.5rem;
-	}
-
 	.slide #construccion {
 		display: flex;
 		flex-direction: column;
@@ -157,14 +147,6 @@
 		}
 
 		.slide #construccion .process-body {
-			padding-bottom: 1rem;
-		}
-
-		.slide #servicios > div:first-child {
-			padding-bottom: 1rem;
-		}
-
-		.slide #servicios > div:last-child {
 			padding-bottom: 1rem;
 		}
 

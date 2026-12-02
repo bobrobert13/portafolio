@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- Personas y negocios que necesitan un sitio estático, bilingüe y mantenible, y buscan a alguien que resuelva diseño y código en un solo proceso.
+- Personas y negocios que necesitan un sitio o una aplicación web bilingüe y mantenible, y buscan a alguien que resuelva diseño y código en un solo proceso.
 - Reclutadores técnicos y equipos de producto que revisan el portafolio para evaluar experiencia, stack y criterio.
 - Ambos llegan al mismo sitio, en español por defecto o en inglés. La sección «Experiencia y soluciones» debe servir a los dos sin optimizar para uno solo.
 
@@ -18,7 +18,7 @@ Portafolio personal bilingüe que reúne el trabajo, las decisiones técnicas y 
 
 ## Positioning
 
-Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue, sin hidratación: el despliegue es un directorio de archivos, el rendimiento es una restricción de diseño y la documentación es parte del entregable. El stack se puede copiar; lo que no se copia es el criterio para elegir los límites, la degradación sin JavaScript y el hábito de dejar el proyecto editable sin el autor.
+Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones web, PWA y apps Android con Capacitor, con el mismo estándar de arquitectura, backend, interfaz, rendimiento, accesibilidad, SEO, pruebas y coste. El sitio se genera en el build con Astro y Vue, sin hidratación: el despliegue es un directorio de archivos, el rendimiento es una restricción de diseño y la documentación es parte del entregable. El stack se puede copiar; lo que no se copia es el criterio para elegir los límites, la degradación sin JavaScript y el hábito de dejar el proyecto editable sin el autor.
 
 ## Operating Context
 
@@ -29,7 +29,8 @@ Sitios estáticos, bilingües y accesibles generados en el build con Astro y Vue
 
 ## Capabilities and Constraints
 
-- Astro estático con prefijo de locale; ocho secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural.
+- Astro estático con prefijo de locale; siete secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural.
+- La oferta cubre el producto completo: interfaz, API, datos, pruebas y despliegue.
 - Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, formulario de contacto, entrada del kit); el navegador de empresas no usa JavaScript.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
