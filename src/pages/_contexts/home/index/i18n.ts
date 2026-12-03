@@ -428,6 +428,7 @@ const es = {
 					{
 						slug: 'api-pagos',
 						name: 'API de pagos centralizada',
+						logo: apiPagosLogo,
 						detail:
 							'API gateway en whitelist de las APIs financieras de los bancos nacionales, que centraliza las peticiones desde un solo servidor; EnviosMB y Cuantia lo consumen antes de recibir sus respuestas de comprobación.',
 						participation: [
@@ -1032,6 +1033,7 @@ const en: HomeCopy = {
 					{
 						slug: 'api-pagos',
 						name: 'Centralized payments API',
+						logo: apiPagosLogo,
 						detail:
 							'An API gateway whitelisted with the financial APIs of the national banks, centralizing requests on a single server; EnviosMB and Cuantia consume it before receiving their verification responses.',
 						participation: [
