@@ -1,4 +1,6 @@
+import type { ImageMetadata } from 'astro';
 import type { Locale } from '@/config';
+import sincronisaLogo from '@/assets/logos/sincronisa.webp';
 import orinocodevLogo from '@/assets/logos/orinocodev.png';
 import cuantiaLogo from '@/assets/logos/cuantia.png';
 import orinocoioLogo from '@/assets/logos/orinocoio.png';
@@ -18,25 +20,23 @@ interface ProjectSolution {
 interface ProjectCopy {
 	slug: string;
 	name: string;
-	coverAlt?: string;
+	url?: string;
+	instagram?: string[];
 	detail?: string;
 	participation?: string[];
 	solutions?: ProjectSolution[];
-	repo?: {
-		visibility: 'private' | 'public';
-		url?: string;
-	};
-	team?: boolean;
-	logo?: string;
+	logo?: string | ImageMetadata;
 }
 
 interface CompanyCopy {
 	slug: string;
 	name: string;
+	url?: string;
 	meta: string;
 	period?: string;
 	mark: string;
-	logo?: string;
+	logo?: string | ImageMetadata;
+	instagram?: string[];
 	context?: string;
 	projects: ProjectCopy[];
 }
@@ -45,13 +45,13 @@ interface ProjectsCopy {
 	eyebrow: string;
 	title: string;
 	description: string;
+	privacyNote: string;
+	siteLabel: string;
 	experienceLabel: string;
 	projectsLabel: string;
+	projectLabel: string;
 	participationLabel: string;
 	solutionsLabel: string;
-	repoPrivateLabel: string;
-	repoPublicLabel: string;
-	teamLabel: string;
 	cta: string;
 	items: CompanyCopy[];
 }
@@ -111,6 +111,8 @@ const es = {
 	},
 	quotes: {
 		title: 'Arte y oficio, no sobreingeniería.',
+		pauseLabel: 'Pausar citas',
+		resumeLabel: 'Reanudar citas',
 		items: [
 			{
 				reflection: 'Quitar también es una forma de cuidar lo que queda.',
@@ -240,13 +242,14 @@ const es = {
 		title: 'Experiencia y soluciones.',
 		description:
 			'Tres empresas: OrinocoDev y sus clientes, GLG y Colegio Simón Bolívar.',
+		privacyNote:
+			'Repositorios privados de cada empresa · Equipos de 2 personas como máximo.',
+		siteLabel: 'Sitio web',
 		experienceLabel: 'Empresas',
 		projectsLabel: 'Proyectos',
+		projectLabel: 'Proyecto',
 		participationLabel: 'Mi participación',
 		solutionsLabel: 'Soluciones',
-		repoPrivateLabel: 'Repo privado',
-		repoPublicLabel: 'Repo público',
-		teamLabel: 'En equipo',
 		cta: 'Hablemos',
 		items: [
 			{
@@ -256,12 +259,18 @@ const es = {
 				period: '2022 — 2026',
 				mark: 'OD',
 				logo: orinocodevLogo,
+				instagram: ['https://www.instagram.com/orinoco_dev/'],
 				context: 'Estudio de desarrollo: los clientes a los que di servicio.',
 				projects: [
 					{
 						slug: 'cuantia',
 						name: 'Cuantia',
+						url: 'https://mobile.cuantia.io/',
 						logo: cuantiaLogo,
+						instagram: [
+							'https://www.instagram.com/cuantia.io/',
+							'https://www.instagram.com/cuantiaexpress/',
+						],
 						detail:
 							'E-commerce regional de productos para el hogar, con una aplicación presencial para gestionar órdenes y comprobaciones de pago automatizadas.',
 						participation: [
@@ -282,12 +291,12 @@ const es = {
 								detail: 'Órdenes presenciales conectadas al flujo de la app.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'orinocoio',
 						name: 'OrinocoIO',
 						logo: orinocoioLogo,
+						instagram: ['https://www.instagram.com/orinoco.io/'],
 						detail:
 							'Pasarela para enviar y recibir criptomonedas y divisas. La segunda versión —frontend y backend nuevos— quedó completa pero no llegó a producción: unificaba cuentas, operaciones, anuncios, auditoría y soporte en una sola plataforma.',
 						participation: [
@@ -319,11 +328,12 @@ const es = {
 									'Conversaciones por canales, asignación de casos y actualizaciones en tiempo real.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'forochats',
 						name: 'ForoChats',
+						logo: '/img/logos/forochats.svg',
+						instagram: ['https://www.instagram.com/forochats/'],
 						detail: 'Plataforma didáctica de cursos online.',
 						participation: [
 							'Mejoré el rendimiento de las consultas NoSQL en Firebase.',
@@ -340,7 +350,6 @@ const es = {
 								detail: 'Consultas de Firebase ajustadas para la plataforma.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'mundo-oriental',
@@ -364,12 +373,13 @@ const es = {
 								detail: 'Cobros manuales con bancos nacionales y gestión de miembros.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'enviosmb',
 						name: 'EnviosMB',
+						url: 'https://enviosmb.com/',
 						logo: enviosmbLogo,
+						instagram: ['https://www.instagram.com/enviosmb_/'],
 						detail:
 							'Casillero internacional para gestionar compras en Estados Unidos y China con destino a Venezuela.',
 						participation: [
@@ -388,7 +398,6 @@ const es = {
 								detail: 'Comprobación con Wells Fargo, PayPal y pagos en bolívares.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'orinococrm',
@@ -415,7 +424,6 @@ const es = {
 								detail: 'Eventos que consultan OrinocoIO y operan desde WhatsApp.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'api-pagos',
@@ -432,30 +440,40 @@ const es = {
 								detail: 'Métodos de pago y API keys centralizadas en una sola vista.',
 							},
 						],
-						repo: { visibility: 'private' },
+					},
+					{
+						slug: 'sincronisa',
+						name: 'SincronISA - API Valery',
+						logo: sincronisaLogo,
+						detail:
+							'Proyecto de OrinocoDev. El alcance, la participación y las soluciones están pendientes de documentar.',
 					},
 				],
 			},
 			{
 				slug: 'glgfreight',
 				name: 'GLG',
+				url: 'https://www.glgfreight.com/',
 				meta: 'Global Logistic Group · Logística',
 				period: '2025 — 2026',
 				mark: 'GL',
 				logo: glgLogo,
+				instagram: ['https://www.instagram.com/globallogisticsgroupllc/'],
 				context:
 					'Correduría de carga con base en Stafford, Virginia; empresa de propiedad femenina y minoritaria certificada por NMSDC. Más de 11 años moviendo carga de todo tipo —incluida sobredimensionada y transfronteriza— por Norteamérica, con 99 % de entregas a tiempo y más de 100 000 cargas.',
 				projects: [
 					{
-						slug: 'backoffice-legacy',
-						name: 'Backoffice y landing legacy',
-						team: true,
+						slug: 'backoffice-landing',
+						name: 'Backoffice y landing',
 						detail:
-							'Backoffice de la correduría y su landing legacy, con el panel de supervisión donde operaciones controla la carga.',
+							'Backoffice de la correduría y su landing, con el panel de supervisión donde operaciones controla la carga. La landing pasó de su versión legacy a una nueva construida desde las guías de UI/UX y optimizada para SEO, accesibilidad y rendimiento web.',
 						participation: [
 							'Mantuve el backoffice y la landing legacy con mejoras evolutivas continuas.',
 							'Incorporé validaciones, formularios y flujos nuevos.',
 							'Añadí controles al panel de supervisión.',
+							'Desarrollé la nueva landing completa a partir de las guías de UI/UX.',
+							'Optimicé SEO, accesibilidad y rendimiento web.',
+							'Integré Google Tag Manager para medir las acciones del usuario.',
 						],
 						solutions: [
 							{
@@ -466,21 +484,6 @@ const es = {
 								title: 'Controles de supervisión',
 								detail: 'Panel con controles nuevos para el equipo de operaciones.',
 							},
-						],
-						repo: { visibility: 'private' },
-					},
-					{
-						slug: 'nueva-landing',
-						name: 'Nueva landing page',
-						team: true,
-						detail:
-							'Landing de marketing construida desde las guías de UI/UX, optimizada para SEO, accesibilidad y rendimiento web.',
-						participation: [
-							'Desarrollé la landing completa a partir de las guías de UI/UX.',
-							'Optimicé SEO, accesibilidad y rendimiento web.',
-							'Integré Google Tag Manager para medir las acciones del usuario.',
-						],
-						solutions: [
 							{
 								title: 'Landing optimizada',
 								detail: 'SEO, accesibilidad y rendimiento integrados desde el build.',
@@ -490,7 +493,6 @@ const es = {
 								detail: 'Acciones del usuario medidas desde Google Tag Manager.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 				],
 			},
@@ -501,21 +503,26 @@ const es = {
 				period: '2026',
 				mark: 'CS',
 				logo: colegioSimonBolivarLogo,
+				instagram: ['https://www.instagram.com/ueip.simonbolivar/'],
 				context:
 					'Institución educativa que necesitaba centralizar la gestión de estudiantes, representantes y finanzas. El sistema reemplaza procesos manuales y hojas de cálculo por flujos auditables.',
 				projects: [
 					{
 						slug: 'sge',
 						name: 'SGE — Sistema de Gestión Escolar',
-						team: true,
 						detail:
-							'La administración del colegio vivía entre hojas de cálculo y tareas manuales. El SGE reúne estudiantes, representantes, mensualidades, cobros, adelantos, tasas y facturas en un solo panel, con permisos según el rol de cada persona.',
+							'La administración del colegio vivía entre hojas de cálculo y tareas manuales. El SGE reúne estudiantes, representantes, mensualidades, cobros, adelantos, tasas y facturas en un solo panel, con permisos según el rol de cada persona. La gestión de cobros convierte esas reglas en un flujo guiado, con el estado de cada cobro y la tasa del día a la vista.',
 						participation: [
 							'Construí toda la interfaz: acceso, navegación y cada área administrativa del sistema.',
 							'Separé el sistema por áreas para que estudiantes, cobros y facturas se mantengan y evolucionen sin pisarse.',
 							'Conecté las pantallas con los datos del colegio y dejé la aplicación lista para conectarse con el servidor.',
 							'Ajusté lo que cada rol puede ver y hacer: administrador, director, manager y usuario.',
 							'Escribí más de 50 pruebas automáticas con enfoque test-first: primero el comportamiento esperado, después la implementación.',
+							'Generé los cobros de cada representante a partir de sus estudiantes y de la mensualidad vigente.',
+							'Programé los estados de un cobro —pendiente, deuda, abonado, pagado y exonerado— y las reglas que evitan cobrar dos veces lo mismo.',
+							'Hice que los adelantos se descuenten solos de los próximos cobros, del más antiguo al más reciente.',
+							'Convertí cada pago y adelanto a bolívares con la tasa del Banco Central del día y dejé registro de cada operación.',
+							'Guié el cierre del año escolar: aviso de que no se puede deshacer, promoción de estudiantes y cobros de inscripción.',
 						],
 						solutions: [
 							{
@@ -537,23 +544,6 @@ const es = {
 								detail:
 									'La suite replica la separación por áreas: respuestas de servicios, caché, validaciones y flujos completos, escritos antes de la implementación.',
 							},
-						],
-						repo: { visibility: 'private' },
-					},
-					{
-						slug: 'cobros-facturacion',
-						name: 'Cobros, adelantos y facturación',
-						team: true,
-						detail:
-							'El día a día del colegio pasa por cobrar: mensualidades, pagos parciales, adelantos y facturas. Este módulo convierte esas reglas en un flujo guiado, con el estado de cada cobro y la tasa del día siempre a la vista.',
-						participation: [
-							'Generé los cobros de cada representante a partir de sus estudiantes y de la mensualidad vigente.',
-							'Programé los estados de un cobro —pendiente, deuda, abonado, pagado y exonerado— y las reglas que evitan cobrar dos veces lo mismo.',
-							'Hice que los adelantos se descuenten solos de los próximos cobros, del más antiguo al más reciente.',
-							'Convertí cada pago y adelanto a bolívares con la tasa del Banco Central del día y dejé registro de cada operación.',
-							'Guié el cierre del año escolar: aviso de que no se puede deshacer, promoción de estudiantes y cobros de inscripción.',
-						],
-						solutions: [
 							{
 								title: 'Adelantos que se descuentan solos',
 								detail:
@@ -573,7 +563,6 @@ const es = {
 									'La pantalla explica qué va a pasar antes de confirmar un cierre irreversible.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 				],
 			},
@@ -592,6 +581,7 @@ const es = {
 			{
 				slug: 'interface',
 				title: 'Interfaz y diseño',
+				lead: 'Llevo un producto de la pantalla a producción en un solo stack: Vue/Quasar para la app, Astro para el contenido.',
 				note: 'Producto, componentes y diseño.',
 				items: [
 					{ name: 'Vue 3', use: 'Componentes y estado para productos interactivos.' },
@@ -605,6 +595,7 @@ const es = {
 			{
 				slug: 'backend',
 				title: 'Backend y datos',
+				lead: 'Miro el dominio antes que el CRUD: APIs modulares con auth, validación y mensajería en tiempo real.',
 				note: 'APIs, persistencia y mensajería.',
 				items: [
 					{ name: 'Node.js', use: 'Servicios y APIs.' },
@@ -618,6 +609,7 @@ const es = {
 			{
 				slug: 'infra',
 				title: 'Infra y open source',
+				lead: 'Despliego en Vercel lo estático y en Dokploy o AWS lo que necesita servidor.',
 				note: 'Entornos, despliegue y operación con herramientas abiertas.',
 				items: [
 					{ name: 'Docker / Compose', use: 'Entornos y servicios self-hosted.' },
@@ -630,6 +622,7 @@ const es = {
 			{
 				slug: 'quality',
 				title: 'Calidad y métricas',
+				lead: 'Pruebas primero y carga antes de dar por terminado: 54 specs en el SGE, k6 para el estrés.',
 				note: 'Pruebas, carga y latencia.',
 				items: [
 					{ name: 'TDD', use: 'Pruebas primero en dominio, servicios y flujos.' },
@@ -643,6 +636,7 @@ const es = {
 			{
 				slug: 'method',
 				title: 'Método y arquitectura',
+				lead: 'Corto por capacidad, no por capa: SDD antes de codificar y ADRs para que la decisión sobreviva.',
 				note: 'Decisiones, límites y revisión.',
 				items: [
 					{ name: 'SDD', use: 'Especificación y criterios antes de construir.' },
@@ -656,6 +650,7 @@ const es = {
 			{
 				slug: 'ai',
 				title: 'IA y automatización',
+				lead: 'Agentes con contexto curado: skills para a11y, rendimiento, SEO y seguridad, revisando con LSP antes de cerrar.',
 				note: 'Agentes, skills y contexto.',
 				items: [
 					{ name: 'Oh My Pi (OMP)', use: 'Agente con LSP/DAP, subagentes y skills.' },
@@ -679,7 +674,7 @@ const en: HomeCopy = {
 		eyebrow: 'Product development · Delivery',
 		title: ['Clear ideas.', 'Real products.', 'No friction.'],
 		lead: 'Four years working with teams and clients to take products from idea to production. I shape scope, prioritise what matters and make sure delivery is clear, on time and worth the effort.',
-		primaryCta: "Let's talk",
+		primaryCta: 'Let’s talk',
 		secondaryCta: 'See projects',
 		portraitAlt: 'Temporary author portrait',
 		stats: [
@@ -720,6 +715,8 @@ const en: HomeCopy = {
 	},
 	quotes: {
 		title: 'Art and craft, not overengineering.',
+		pauseLabel: 'Pause quotes',
+		resumeLabel: 'Resume quotes',
 		items: [
 			{
 				reflection: 'Taking away is also a way of caring for what remains.',
@@ -796,14 +793,14 @@ const en: HomeCopy = {
 	},
 
 	contact: {
-		eyebrow: "Let's build together",
+		eyebrow: 'Let’s build together',
 		title: 'Your next site starts with a conversation.',
 		description:
 			'From a first version to a foundation that can grow. I work with businesses and people who need clarity on the problem before choosing the technology.',
 		badge: 'Availability',
 		subheading: 'Make room for the next step.',
 		detail:
-			"Tell me what you're building and where you need a hand. I reply by email.",
+			"Tell me what you’re building and where you need a hand. I reply by email.",
 		meta: [
 			{ label: 'Focus', value: 'Bilingual sites and applications' },
 			{ label: 'Method', value: 'Design and code in the same process' },
@@ -830,7 +827,7 @@ const en: HomeCopy = {
 		},
 	},
 	about: {
-		greeting: "Hi, I'm",
+		greeting: 'Hi, I’m',
 		paragraphs: [
 			'I’ve spent four years working with teams and clients to take products from idea to production: payments, school management, logistics and commerce. I shape scope and priorities, and make sure everyone understands what is being built and why.',
 			'I plan before building, communicate without jargon and leave the work ready to keep going without me. I care that the product performs and that the investment is worth it. If you need someone to organise, support the client and hold delivery together, write to me.',
@@ -839,7 +836,7 @@ const en: HomeCopy = {
 	},
 	profile: {
 		contactEyebrow: 'Contact',
-		contactLead: "Have a project in mind? Let's talk on the networks.",
+		contactLead: 'Have a project in mind? Let’s talk on the networks.',
 		emailLabel: 'Email me',
 		linkedin: 'LinkedIn',
 		github: 'GitHub',
@@ -849,13 +846,14 @@ const en: HomeCopy = {
 		title: 'Experience and solutions.',
 		description:
 			'Three companies: OrinocoDev and its clients, GLG and Colegio Simón Bolívar.',
+		privacyNote:
+			'Repositories private to each company · Teams of up to 2 people.',
+		siteLabel: 'Website',
 		experienceLabel: 'Companies',
 		projectsLabel: 'Projects',
+		projectLabel: 'Project',
 		participationLabel: 'My participation',
 		solutionsLabel: 'Solutions',
-		repoPrivateLabel: 'Private repo',
-		repoPublicLabel: 'Public repo',
-		teamLabel: 'Team project',
 		cta: "Let's talk",
 		items: [
 			{
@@ -865,12 +863,18 @@ const en: HomeCopy = {
 				period: '2022 — 2026',
 				mark: 'OD',
 				logo: orinocodevLogo,
+				instagram: ['https://www.instagram.com/orinoco_dev/'],
 				context: 'A development studio: the clients I served.',
 				projects: [
 					{
 						slug: 'cuantia',
 						name: 'Cuantia',
+						url: 'https://mobile.cuantia.io/',
 						logo: cuantiaLogo,
+						instagram: [
+							'https://www.instagram.com/cuantia.io/',
+							'https://www.instagram.com/cuantiaexpress/',
+						],
 						detail:
 							'Regional e-commerce for home products, with an in-person app for managing orders and automated payment verification.',
 						participation: [
@@ -891,12 +895,12 @@ const en: HomeCopy = {
 								detail: 'In-person orders wired into the app flow.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'orinocoio',
 						name: 'OrinocoIO',
 						logo: orinocoioLogo,
+						instagram: ['https://www.instagram.com/orinoco.io/'],
 						detail:
 							'A gateway for sending and receiving cryptocurrencies and currencies. Its second version — new frontend and backend — was completed but never reached production: it unified accounts, operations, ads, auditing and support in one platform.',
 						participation: [
@@ -928,11 +932,12 @@ const en: HomeCopy = {
 									'Channel-based conversations, case assignment and real-time updates.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'forochats',
 						name: 'ForoChats',
+						logo: '/img/logos/forochats.svg',
+						instagram: ['https://www.instagram.com/forochats/'],
 						detail: 'An educational platform for online courses.',
 						participation: [
 							'Improved NoSQL query performance in Firebase.',
@@ -949,7 +954,6 @@ const en: HomeCopy = {
 								detail: 'Firebase queries tuned for the platform.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'mundo-oriental',
@@ -973,12 +977,13 @@ const en: HomeCopy = {
 								detail: 'Manual national-bank payments and member management.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'enviosmb',
 						name: 'EnviosMB',
+						url: 'https://enviosmb.com/',
 						logo: enviosmbLogo,
+						instagram: ['https://www.instagram.com/enviosmb_/'],
 						detail:
 							'An international mailbox for managing purchases from the United States and China shipped to Venezuela.',
 						participation: [
@@ -997,7 +1002,6 @@ const en: HomeCopy = {
 								detail: 'Verification with Wells Fargo, PayPal and bolívar payments.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'orinococrm',
@@ -1024,7 +1028,6 @@ const en: HomeCopy = {
 								detail: 'Events that query OrinocoIO and operate from WhatsApp.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 					{
 						slug: 'api-pagos',
@@ -1041,30 +1044,40 @@ const en: HomeCopy = {
 								detail: 'Payment methods and centralized API keys in one view.',
 							},
 						],
-						repo: { visibility: 'private' },
+					},
+					{
+						slug: 'sincronisa',
+						name: 'SincronISA - API Valery',
+						logo: sincronisaLogo,
+						detail:
+							'An OrinocoDev project. Scope, participation and solutions are still to be documented.',
 					},
 				],
 			},
 			{
 				slug: 'glgfreight',
 				name: 'GLG',
+				url: 'https://www.glgfreight.com/',
 				meta: 'Global Logistic Group · Logistics',
 				period: '2025 — 2026',
 				mark: 'GL',
 				logo: glgLogo,
+				instagram: ['https://www.instagram.com/globallogisticsgroupllc/'],
 				context:
 					'Freight brokerage based in Stafford, VA; woman-owned and NMSDC-certified minority-owned. 11+ years moving freight of all kinds — including over-dimension and cross-border — across North America, with 99% on-time delivery and 100K+ loads moved.',
 				projects: [
 					{
-						slug: 'backoffice-legacy',
-						name: 'Backoffice and legacy landing',
-						team: true,
+						slug: 'backoffice-landing',
+						name: 'Backoffice and landing',
 						detail:
-							'The brokerage’s backoffice and its legacy landing page, including the supervision panel operations uses to control freight.',
+							'The brokerage’s backoffice and its landing, including the supervision panel operations uses to control freight. The landing moved from its legacy version to a new one built from the UI/UX guidelines and optimized for SEO, accessibility and web performance.',
 						participation: [
 							'Maintained the backoffice and legacy landing with continuous evolutionary improvements.',
 							'Added new validations, forms and workflows.',
 							'Extended the supervision panel with new controls.',
+							'Built the entire new landing from the UI/UX guidelines.',
+							'Optimized SEO, accessibility and web performance.',
+							'Integrated Google Tag Manager to track user actions.',
 						],
 						solutions: [
 							{
@@ -1075,21 +1088,6 @@ const en: HomeCopy = {
 								title: 'Supervision controls',
 								detail: 'New controls for the operations team panel.',
 							},
-						],
-						repo: { visibility: 'private' },
-					},
-					{
-						slug: 'nueva-landing',
-						name: 'New landing page',
-						team: true,
-						detail:
-							'A marketing landing built from the UI/UX guidelines and optimized for SEO, accessibility and web performance.',
-						participation: [
-							'Built the entire landing from the UI/UX guidelines.',
-							'Optimized SEO, accessibility and web performance.',
-							'Integrated Google Tag Manager to track user actions.',
-						],
-						solutions: [
 							{
 								title: 'Optimized landing',
 								detail: 'SEO, accessibility and performance built in from the start.',
@@ -1099,7 +1097,6 @@ const en: HomeCopy = {
 								detail: 'User actions tracked from Google Tag Manager.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 				],
 			},
@@ -1110,21 +1107,26 @@ const en: HomeCopy = {
 				period: '2026',
 				mark: 'CS',
 				logo: colegioSimonBolivarLogo,
+				instagram: ['https://www.instagram.com/ueip.simonbolivar/'],
 				context:
 					'A school that needed to centralize student, guardian and financial management. The system replaces manual processes and spreadsheets with auditable flows.',
 				projects: [
 					{
 						slug: 'sge',
 						name: 'SGE — School Management System',
-						team: true,
 						detail:
-							'The school’s administration ran on spreadsheets and manual work. SGE brings students, guardians, tuition, charges, advances, rates and invoices into one dashboard, with permissions for each role.',
+							'The school’s administration ran on spreadsheets and manual work. SGE brings students, guardians, tuition, charges, advances, rates and invoices into one dashboard, with permissions for each role. Charges run as a guided flow, with each charge’s status and the day’s rate always in sight.',
 						participation: [
 							'Built the entire interface: sign-in, navigation and every administrative area of the system.',
 							'Split the system by area so students, charges and invoices can be maintained and grow without stepping on each other.',
 							'Connected the screens to the school’s data and left the app ready to connect to the server.',
 							'Adjusted what each role can see and do: admin, director, manager and user.',
 							'Wrote more than 50 automated tests with a test-first approach: the expected behaviour first, then the implementation.',
+							'Generated each guardian’s charges from their students and the current tuition amount.',
+							'Implemented the charge states — pending, debt, partially paid, paid and exempt — and the rules that prevent charging twice for the same thing.',
+							'Made advances deduct automatically from the next charges, oldest first.',
+							'Converted every payment and advance to bolívares at the day’s Central Bank rate and kept a record of each operation.',
+							'Guided the school-year close: a warning that it cannot be undone, student promotion and enrolment charges.',
 						],
 						solutions: [
 							{
@@ -1147,23 +1149,6 @@ const en: HomeCopy = {
 								detail:
 									'The suite mirrors the system’s separation by area: service responses, cache, validations and full flows, written before the implementation.',
 							},
-						],
-						repo: { visibility: 'private' },
-					},
-					{
-						slug: 'cobros-facturacion',
-						name: 'Charges, advances and invoicing',
-						team: true,
-						detail:
-							'The school’s daily work runs on billing: tuition, partial payments, advances and invoices. This module turns those rules into a guided flow, with each charge’s status and the day’s rate always in sight.',
-						participation: [
-							'Generated each guardian’s charges from their students and the current tuition amount.',
-							'Implemented the charge states — pending, debt, partially paid, paid and exempt — and the rules that prevent charging twice for the same thing.',
-							'Made advances deduct automatically from the next charges, oldest first.',
-							'Converted every payment and advance to bolívares at the day’s Central Bank rate and kept a record of each operation.',
-							'Guided the school-year close: a warning that it cannot be undone, student promotion and enrolment charges.',
-						],
-						solutions: [
 							{
 								title: 'Advances that settle themselves',
 								detail:
@@ -1183,7 +1168,6 @@ const en: HomeCopy = {
 									'The screen explains what will happen before confirming an irreversible close.',
 							},
 						],
-						repo: { visibility: 'private' },
 					},
 				],
 			},
@@ -1202,6 +1186,7 @@ const en: HomeCopy = {
 			{
 				slug: 'interface',
 				title: 'Interface and design',
+				lead: 'I take a product from screen to production in one stack: Vue/Quasar for the app, Astro for content.',
 				note: 'Product, components and design.',
 				items: [
 					{ name: 'Vue 3', use: 'Components and state for interactive products.' },
@@ -1215,6 +1200,7 @@ const en: HomeCopy = {
 			{
 				slug: 'backend',
 				title: 'Backend and data',
+				lead: 'I look at the domain before the CRUD: modular APIs with auth, validation and realtime messaging.',
 				note: 'APIs, persistence and messaging.',
 				items: [
 					{ name: 'Node.js', use: 'Services and APIs.' },
@@ -1228,6 +1214,7 @@ const en: HomeCopy = {
 			{
 				slug: 'infra',
 				title: 'Infra and open source',
+				lead: 'I deploy static on Vercel and whatever needs a server on Dokploy or AWS.',
 				note: 'Environments, deployment and operations with open tools.',
 				items: [
 					{ name: 'Docker / Compose', use: 'Environments and self-hosted services.' },
@@ -1240,6 +1227,7 @@ const en: HomeCopy = {
 			{
 				slug: 'quality',
 				title: 'Quality and metrics',
+				lead: 'Tests first and load before calling it done: 54 specs in SGE, k6 for stress.',
 				note: 'Tests, load and latency.',
 				items: [
 					{ name: 'TDD', use: 'Tests first in domain, services and flows.' },
@@ -1253,6 +1241,7 @@ const en: HomeCopy = {
 			{
 				slug: 'method',
 				title: 'Method and architecture',
+				lead: 'I slice by capability, not layer: SDD before coding and ADRs so the decision outlives me.',
 				note: 'Decisions, boundaries and review.',
 				items: [
 					{ name: 'SDD', use: 'Specification and criteria before building.' },
@@ -1266,6 +1255,7 @@ const en: HomeCopy = {
 			{
 				slug: 'ai',
 				title: 'AI and automation',
+				lead: 'Agents with curated context: skills for a11y, performance, SEO and security, reviewing with LSP before closing.',
 				note: 'Agents, skills and context.',
 				items: [
 					{ name: 'Oh My Pi (OMP)', use: 'Agent with LSP/DAP, subagents and skills.' },

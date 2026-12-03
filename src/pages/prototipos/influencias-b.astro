@@ -1,1 +1,162 @@
+---
+import BaseLayout from '@/infra/layouts/BaseLayout.astro';
 import { references, sampleNote } from './data';
+---
+
+<BaseLayout
+	locale="es"
+	title="Prototipo B · Referentes"
+	description="Lecciones de referentes técnicos."
+	path="prototipos/influencias-b"
+	noindex
+>
+	<section class="proto" aria-labelledby="refs-title">
+		<header class="refs-head">
+			<h1 id="refs-title" class="refs-title">Lo que me llevo.</h1>
+			<p class="refs-lead">
+				Me llevo frases que se convierten en método. Estas son las que sigo
+				usando.
+			</p>
+		</header>
+
+		<p class="refs-note">{sampleNote}</p>
+
+		<ul class="lesson-grid" role="list">
+			{
+				references.map((ref) => (
+					<li class="lesson">
+						<p class="lesson-take">{ref.take}</p>
+						<div class="lesson-meta">
+							<span class="lesson-name">{ref.name}</span>
+							<span class="lesson-field">{ref.field}</span>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.proto {
+		min-height: 100dvh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 4.5rem 1.125rem 2.5rem;
+	}
+
+	.refs-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: end;
+		gap: clamp(1.5rem, 3vw, 3rem);
+	}
+
+	.refs-title {
+		margin: 0;
+		max-width: 16ch;
+		font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: -0.038em;
+		text-wrap: balance;
+	}
+
+	.refs-lead {
+		margin: 0;
+		max-width: 40ch;
+		font-size: 0.9375rem;
+		line-height: 1.7;
+		color: var(--color-muted);
+	}
+
+	.refs-note {
+		margin: 1rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.5625rem;
+		line-height: 1.4;
+		letter-spacing: 0.04em;
+		color: var(--color-subtle);
+	}
+
+	.lesson-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1px;
+		margin: 1.5rem 0 0;
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-line);
+	}
+
+	.lesson {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.25rem;
+		min-height: 9.5rem;
+		padding: 1rem;
+		background: var(--color-page);
+	}
+
+	.lesson-take {
+		margin: 0;
+		font-size: 1.0625rem;
+		line-height: 1.35;
+		letter-spacing: -0.02em;
+		text-wrap: pretty;
+	}
+
+	.lesson-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.lesson-name {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	.lesson-field {
+		font-family: var(--font-mono);
+		font-size: 0.5625rem;
+		line-height: 1.4;
+		letter-spacing: 0.04em;
+		color: var(--color-subtle);
+	}
+
+	@media (min-width: 768px) {
+		.proto {
+			padding-inline: 1.5rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.proto {
+			padding: 5rem 2.75rem 2rem;
+		}
+	}
+
+	@media (max-width: 1023px) {
+		.lesson-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 899px) {
+		.refs-head {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 639px) {
+		.lesson-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
