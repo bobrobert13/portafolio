@@ -316,21 +316,16 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 
 ### Experience Chapter
 - **Shape:** cabecera de capítulo con folio mono, placa de logo de 48 px, nombre en `panel-title-lg`, metadato mono y una frase de contexto.
-- **Count:** número de proyectos en mono a la derecha; el folio del capítulo y el conteo global son decorativos.
+- **Count:** número de proyectos en mono a la derecha, en singular (`Proyecto`/`Project`) cuando el capítulo tiene uno; el folio del capítulo y el conteo global son decorativos.
+- **Privacy:** una sola nota mono de 11 px bajo la descripción: repositorios privados y equipos de hasta dos personas. No se repite por proyecto.
 - **Height:** el capítulo crece con su contenido; nunca fija alto ni scrollea por dentro.
 - **Separation:** hairline de 1 px sobre cada empresa y 40 px de aire arriba.
 
 ### Project Case
-- **Shape:** rejilla imagen/texto de 24 rem + `1fr` desde 900 px, 20–34 rem desde 1200 y 40 rem + 52 rem desde 1600.
+- **Shape:** ficha de texto a todo el ancho, sin imagen ni marco. El folio en mono abre el encabezado y el proyecto se lee como entrada de archivo.
 - **Reading:** descripción a 15 px/1.7 (máx. 42 rem), participación 13 px/1.6 y soluciones con hairline neutra de 1 px.
-- **Columns:** participación y soluciones lado a lado desde 1400 px; antes, una columna.
-- **Badges:** mono de 10 px, borde `rule`, radio 5 px (`xs`); el repo público es el único enlace.
-
-### Project Cover Plate
-- **Shape:** marco 16:10 con borde `rule` y radio 10 px.
-- **Image:** `<Picture>` avif/webp con `object-fit: cover` y medidas reservadas; sin entrada se dibuja la placa.
-- **Plate:** lavado de oliva al 14 % sobre papel, monograma mono sobre placa clara, folio arriba a la izquierda y empresa abajo a la derecha.
-- **Rule:** una imagen sin `coverAlt` no se muestra; la placa es el estado por defecto.
+- **Columns:** participación y soluciones lado a lado desde 900 px; antes, una columna.
+- **Social:** enlaces de Instagram y de sitio web de 28 px con borde `rule`, radio 6 y glifo inline de 16 px; solo aparecen cuando la cuenta o el sitio existen. Abren en pestaña nueva.
 
 ### Navigation
 - **Header:** 62 px de alto, fijo sobre las pantallas, fondo de papel al 85 % con desenfoque.
@@ -384,4 +379,4 @@ Mono de 11 px, mayúsculas, tracking `0.1em`, color sutil. Es la única mayúscu
 - **Don't** poner el naranja vivo como texto sobre crema por debajo de 18 px.
 - **Don't** abrir el tracking de un titular ni poner un titular en mayúsculas.
 - **Don't** usar radios mayores de 10 px ni convertir tarjetas en píldoras.
-- **Don't** introducir iconos fuera de las flechas y los dos iconos de tema.
+- **Don't** introducir iconos fuera de las flechas, los dos iconos de tema, el glifo de Instagram y el de navegador de los enlaces externos.

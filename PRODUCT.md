@@ -34,7 +34,7 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 - Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, formulario de contacto, entrada del kit); el navegador de empresas no usa JavaScript.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
-- La sección de proyectos es el único tramo de altura natural: se lee de corrido, sin scroll interno, y cada proyecto reserva una portada 16:10.
+- La sección de proyectos es el único tramo de altura natural: se lee de corrido, sin scroll interno. Cada proyecto es una ficha de texto, sin imagen ni portada.
 - Todo texto y toda ruta existen en `es` y en `en`.
 
 ## Brand Commitments
@@ -47,9 +47,10 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 ## Evidence on Hand
 
 - Copy bilingüe de OrinocoDev con sus siete clientes documentados (descripción, participación y soluciones), GLG (Global Logistic Group) y Colegio Simón Bolívar.
-- Los repositorios de OrinocoDev, GLG y el Colegio son privados; no hay URLs públicas.
+- Los repositorios de OrinocoDev, GLG y el Colegio son privados. Sitios públicos enlazados desde el portafolio: Cuantia (mobile.cuantia.io), EnviosMB (enviosmb.com) y GLG (glgfreight.com).
+- Cuentas públicas de Instagram: OrinocoDev, ForoChats, Cuantia (dos), EnviosMB, OrinocoIO, GLG y Colegio Simón Bolívar; el resto de proyectos no tiene.
 - Retrato provisional en `public/img/portrait-placeholder.jpg`.
-- No hay capturas de producto todavía; cada proyecto reserva una portada 16:10 con respaldo tipográfico.
+- No se publican imágenes de producto: se descartó la galería y cada proyecto se muestra solo con su texto. Las capturas disponibles no se usan en el sitio.
 - Ausencias que ninguna propuesta debe inventar: métricas de resultados, testimonios, logotipos de clientes, cifras de rendimiento.
 
 ## Product Principles
