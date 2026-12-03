@@ -62,7 +62,7 @@ interface ProjectsCopy {
  */
 const es = {
 	meta: {
-		title: 'Desarrollo de producto web',
+		title: 'Producto web de la idea a producción',
 		description:
 			'Portafolio de Robert Caraballo: cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción, con foco en entrega, claridad y resultados.',
 	},
@@ -664,10 +664,9 @@ const es = {
 };
 
 export type HomeCopy = typeof es;
-
 const en: HomeCopy = {
 	meta: {
-		title: 'Web product development',
+		title: 'Web products from idea to production',
 		description:
 			'Robert Caraballo’s portfolio: four years working with teams and clients to take products from idea to production, focused on delivery, clarity and results.',
 	},
