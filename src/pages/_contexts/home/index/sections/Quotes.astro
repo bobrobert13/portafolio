@@ -44,11 +44,22 @@ const total = String(copy.items.length).padStart(2, '0');
 				}
 			</ul>
 
-			<div class="quote-controls" data-quote-controls hidden>
-				<span class="quote-counter" data-quote-counter aria-hidden="true">
-					01 / {total}
-				</span>
-			</div>
+		<div class="quote-controls" data-quote-controls hidden>
+			<button
+				type="button"
+				class="quote-pause"
+				data-quote-pause
+				aria-pressed="false"
+				aria-label={copy.pauseLabel}
+				data-pause-label={copy.pauseLabel}
+				data-resume-label={copy.resumeLabel}
+			>
+				<span class="quote-pause-icon" aria-hidden="true"></span>
+			</button>
+			<span class="quote-counter" data-quote-counter aria-hidden="true">
+				01 / {total}
+			</span>
+		</div>
 		</div>
 	</div>
 </section>
@@ -64,9 +75,11 @@ const total = String(copy.items.length).padStart(2, '0');
 
 		if (slides.length > 1 && controls && counter && !reducedMotion.matches) {
 			const total = String(slides.length).padStart(2, '0');
+			const pause = rotator.querySelector<HTMLButtonElement>('[data-quote-pause]');
 			let index = 0;
 			let timer = 0;
 			let visible = false;
+			let paused = false;
 
 			const show = (next: number) => {
 				index = next;
@@ -80,7 +93,7 @@ const total = String(copy.items.length).padStart(2, '0');
 
 			const start = () => {
 				window.clearInterval(timer);
-				if (!visible) return;
+				if (!visible || paused) return;
 				timer = window.setInterval(() => show((index + 1) % slides.length), 7000);
 			};
 
@@ -88,6 +101,19 @@ const total = String(copy.items.length).padStart(2, '0');
 				window.clearInterval(timer);
 				timer = 0;
 			};
+
+			pause?.addEventListener('click', () => {
+				paused = !paused;
+				pause.setAttribute('aria-pressed', String(paused));
+				pause.setAttribute(
+					'aria-label',
+					paused
+						? (pause.dataset.resumeLabel ?? 'Resume')
+						: (pause.dataset.pauseLabel ?? 'Pause'),
+				);
+				if (paused) stop();
+				else start();
+			});
 
 			rotator.dataset.rotating = 'true';
 			controls.hidden = false;
@@ -259,6 +285,44 @@ const total = String(copy.items.length).padStart(2, '0');
 		line-height: 1;
 		letter-spacing: 0.08em;
 		color: var(--color-subtle);
+	}
+
+	.quote-pause {
+		display: inline-grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border: 1px solid var(--color-line);
+		border-radius: 50%;
+		background: transparent;
+		color: var(--color-muted);
+		cursor: pointer;
+		transition:
+			color 160ms ease,
+			border-color 160ms ease,
+			background-color 160ms ease;
+	}
+
+	.quote-pause:hover {
+		border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
+		background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+		color: var(--color-ink);
+	}
+
+	.quote-pause-icon {
+		width: 0.5rem;
+		height: 0.625rem;
+		border-left: 2px solid currentColor;
+		border-right: 2px solid currentColor;
+	}
+
+	.quote-pause[aria-pressed='true'] .quote-pause-icon {
+		width: 0;
+		height: 0;
+		border-left: 0.5625rem solid currentColor;
+		border-top: 0.3125rem solid transparent;
+		border-bottom: 0.3125rem solid transparent;
+		border-right: 0;
 	}
 
 	@media (min-width: 1024px) {

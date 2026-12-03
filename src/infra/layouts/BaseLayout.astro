@@ -15,6 +15,8 @@ interface Props {
 	path?: string;
 	/** Keeps error pages out of the index and drops their canonical metadata. */
 	noindex?: boolean;
+	/** Hides the language switcher on pages with no translation. */
+	hideLocaleSwitcher?: boolean;
 	/** Page entity for JSON-LD. The home is a profile page. */
 	schemaType?: 'WebPage' | 'ProfilePage';
 }
@@ -26,6 +28,7 @@ const {
 	path = '',
 	noindex = false,
 	schemaType = 'WebPage',
+	hideLocaleSwitcher = false,
 } = Astro.props;
 
 const absoluteUrl = (localeCode: Locale) =>
@@ -212,7 +215,7 @@ const footerSections = [
 					</nav>
 
 					<div class="ml-auto flex items-center gap-4">
-						<LocaleSwitcher current={locale} path={path} />
+						{!hideLocaleSwitcher && <LocaleSwitcher current={locale} path={path} />}
 						<ThemeToggle label={t(locale, 'theme.toggle')} />
 						<a
 							class="hidden min-h-8 items-center gap-2 rounded-cta bg-accent px-3.5 py-[7px] text-xs font-bold text-accent-ink shadow-btn transition-[filter] duration-150 hover:brightness-105 sm:inline-flex"

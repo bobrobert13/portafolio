@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	/** A public path for legacy logos or an imported asset for the pipeline. */
+	src: string | ImageMetadata;
+	/** Rendered size in CSS px; the pipeline file is twice that for retina. */
+	size: number;
+}
+
+const { src, size } = Astro.props;
+const asset = typeof src === 'string' ? null : src;
+---
+
+{
+	asset ? (
+		<Image
+			src={asset}
+			alt=""
+			width={size * 2}
+			format="webp"
+			loading="lazy"
+			decoding="async"
+			quality={90}
+		/>
+	) : (
+		<img src={src as string} alt="" width={size} height={size} loading="lazy" decoding="async" />
+	)
+}

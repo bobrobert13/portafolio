@@ -86,6 +86,7 @@ const copy = homeCopy[lang].tools;
 								{group.title}
 							</h3>
 						</div>
+						<p class="tool-panel-lead">{group.lead}</p>
 						<dl class="tool-list">
 							{group.items.map((item) => (
 								<div class="tool-row">
@@ -236,6 +237,15 @@ const copy = homeCopy[lang].tools;
 		border-bottom: 1px solid var(--color-line);
 	}
 
+	.tool-panel-lead {
+		margin: 0;
+		padding: 0.55rem 1.15rem 0;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--color-ink);
+		text-wrap: pretty;
+	}
+
 	.tool-list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -287,7 +297,8 @@ const copy = homeCopy[lang].tools;
 		}
 	}
 
-	/* Shorter laptops: tighten the shelf and the band before they overflow. */
+	/* Shorter laptops: tighten the shelf and the band before they overflow.
+	   The capability lead costs one line; the settled sheet still fits. */
 	@media (min-width: 1024px) and (max-height: 820px) {
 		.tools-shell {
 			gap: 0.75rem;
@@ -301,16 +312,16 @@ const copy = homeCopy[lang].tools;
 			padding: 0.45rem 0.9rem;
 		}
 
+		.tool-panel-lead {
+			padding: 0.4rem 0.9rem 0;
+		}
+
 		.tool-list {
-			padding: 0.25rem 0.9rem 0.4rem;
+			padding: 0.25rem 0.9rem 0.35rem;
 		}
 
 		.tool-row {
 			padding-block: 0.2rem;
-		}
-
-		.tool-list {
-			padding-bottom: 0.35rem;
 		}
 	}
 

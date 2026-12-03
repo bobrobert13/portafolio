@@ -59,10 +59,11 @@ const copy = homeCopy[lang].manifesto;
 
 <script>
 	const manifesto = document.querySelector<HTMLElement>('[data-manifesto]');
+	const manifestoReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-	if (manifesto && 'IntersectionObserver' in window) {
+	if (manifesto && 'IntersectionObserver' in window && !manifestoReduced.matches) {
 		/* `is-animated` hides the pieces; `is-visible` releases the cascade.
-		   Without the observer the manifesto is simply there. */
+		   With reduced motion the manifesto is simply there. */
 		manifesto.classList.add('is-animated');
 
 		const observer = new IntersectionObserver(
@@ -281,8 +282,14 @@ const copy = homeCopy[lang].manifesto;
 			align-items: start;
 		}
 
+		/* One spine x: axis, pulse and dot all center on 0.55rem, the middle
+		   of the 1.1rem dot column. The desktop pulse stays at 50% otherwise. */
 		.manifesto-axis {
-			left: 0.3rem;
+			left: 0.55rem;
+		}
+
+		.manifesto-pulse {
+			left: 0.55rem;
 		}
 
 		.manifesto-station {
@@ -304,7 +311,7 @@ const copy = homeCopy[lang].manifesto;
 		.manifesto-dot {
 			grid-column: 1;
 			grid-row: 1;
-			justify-self: start;
+			justify-self: center;
 			margin-top: 0.45rem;
 		}
 	}

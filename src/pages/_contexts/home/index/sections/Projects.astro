@@ -1,10 +1,10 @@
 ---
-import { Picture } from 'astro:assets';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import BaseButton from '@/infra/components/BaseButton.vue';
 import type { Locale } from '@/config';
 import { homeCopy } from '../i18n';
-import { projectCovers, projectMarks } from '../projects-media';
+import SocialLink from '../components/SocialLink.astro';
+import Logo from '../components/Logo.astro';
 
 interface Props {
 	lang: Locale;
@@ -14,8 +14,20 @@ const { lang } = Astro.props;
 const copy = homeCopy[lang].projects;
 const contactHref = '#contacto';
 const folio = (value: number) => String(value).padStart(2, '0');
-const mark = (slug: string, name: string) =>
-	projectMarks[slug] ?? name.slice(0, 2).toUpperCase();
+const handleOf = (url: string) => {
+	try {
+		return new URL(url).pathname.split('/').filter(Boolean)[0] ?? 'instagram';
+	} catch {
+		return 'instagram';
+	}
+};
+const hostOf = (url: string) => {
+	try {
+		return new URL(url).hostname.replace(/^www\./, '');
+	} catch {
+		return '';
+	}
+};
 ---
 
 <section id="proyectos" class="border-b border-line">
@@ -31,6 +43,9 @@ const mark = (slug: string, name: string) =>
 			</h2>
 			<p class="mt-4 max-w-[600px] text-base leading-[1.7] text-muted md:mt-5 md:text-[17px]">
 				{copy.description}
+			</p>
+			<p class="mt-3 max-w-[600px] font-mono text-[0.6875rem] leading-[1.5] text-muted">
+				{copy.privacyNote}
 			</p>
 		</div>
 		<BaseButton href={contactHref} variant="ghost">
@@ -52,99 +67,86 @@ const mark = (slug: string, name: string) =>
 						<span class="chapter-folio" aria-hidden="true">{folio(companyIndex + 1)}</span>
 						<span class="chapter-mark" aria-hidden="true">
 							{company.logo ? (
-								<img
-									src={company.logo}
-									alt=""
-									width="48"
-									height="48"
-									loading="lazy"
-									decoding="async"
-								/>
+								<Logo src={company.logo} size={48} />
 							) : (
 								company.mark
 							)}
 						</span>
 						<div class="chapter-title">
-							<h3
-								id={`company-${company.slug}`}
-								class="text-[1.5rem] font-semibold leading-[1.1] tracking-[-0.028em] md:text-[1.75rem]"
-							>
-								{company.name}
-							</h3>
+							<div class="chapter-title-row">
+								<h3
+									id={`company-${company.slug}`}
+									class="text-[1.5rem] font-semibold leading-[1.1] tracking-[-0.028em] md:text-[1.75rem]"
+								>
+									{company.name}
+								</h3>
+								{(company.instagram?.length || company.url) && (
+									<span class="social-links">
+										{company.instagram?.map((url) => (
+											<SocialLink
+												href={url}
+												label={`Instagram · @${handleOf(url)}`}
+												icon="instagram"
+											/>
+										))}
+										{company.url && (
+											<SocialLink
+												href={company.url}
+												label={`${copy.siteLabel} · ${hostOf(company.url)}`}
+												icon="site"
+											/>
+										)}
+									</span>
+								)}
+							</div>
 							<p class="chapter-meta">
 								{company.period ? `${company.meta} · ${company.period}` : company.meta}
 							</p>
-							{company.context && <p class="chapter-context">{company.context}</p>}
+							{company.context && <p class="chapter-context break-words">{company.context}</p>}
 						</div>
 						<p class="chapter-count">
-							{folio(company.projects.length)} {copy.projectsLabel}
+							{folio(company.projects.length)}{' '}
+							{company.projects.length === 1 ? copy.projectLabel : copy.projectsLabel}
 						</p>
 					</header>
 
 					<div class="cases">
-						{company.projects.map((project, projectIndex) => {
-							const cover = projectCovers[project.slug];
-							return (
-								<article class="case" aria-labelledby={`project-${project.slug}`}>
-									<figure class="case-media">
-										{cover && project.coverAlt ? (
-											<Picture
-												src={cover}
-												formats={['avif', 'webp']}
-												widths={[480, 720, 960, 1280]}
-												sizes="(min-width: 1600px) 40rem, (min-width: 1200px) 34rem, (min-width: 900px) 24rem, 100vw"
-												alt={project.coverAlt}
-												loading="lazy"
-												decoding="async"
-											/>
-										) : (
-											<span class="cover-plate" aria-hidden="true">
-												<span class="noise absolute inset-0"></span>
-												<span class="cover-mark">{mark(project.slug, project.name)}</span>
-												<span class="cover-folio">{folio(projectIndex + 1)}</span>
-												<span class="cover-company">{company.name}</span>
+						{company.projects.map((project, projectIndex) => (
+							<article class="case" aria-labelledby={`project-${project.slug}`}>
+								<div class="case-body">
+									<div class="case-head">
+										<span class="case-folio" aria-hidden="true">
+											{folio(projectIndex + 1)}
+										</span>
+										{project.logo && (
+											<span class="case-logo" aria-hidden="true">
+												<Logo src={project.logo} size={24} />
 											</span>
 										)}
-									</figure>
-
-									<div class="case-body">
-										<div class="case-head">
-											{project.logo && (
-												<span class="case-logo" aria-hidden="true">
-													<img
-														src={project.logo}
-														alt=""
-														width="24"
-														height="24"
-														loading="lazy"
-														decoding="async"
+										<h4 id={`project-${project.slug}`} class="case-name">
+											{project.name}
+										</h4>
+										{(project.instagram?.length || project.url) && (
+											<span class="social-links">
+												{project.instagram?.map((url) => (
+													<SocialLink
+														href={url}
+														label={`Instagram · @${handleOf(url)}`}
+														icon="instagram"
 													/>
-												</span>
-											)}
-											<h4 id={`project-${project.slug}`} class="case-name">
-												{project.name}
-											</h4>
-											{project.team && <span class="case-badge">{copy.teamLabel}</span>}
-											{project.repo?.visibility === 'private' && (
-												<span class="case-badge">{copy.repoPrivateLabel}</span>
-											)}
-											{project.repo?.visibility === 'public' && project.repo.url && (
-												<a
-													class="case-badge"
-													href={project.repo.url}
-													target="_blank"
-													rel="noopener noreferrer"
-												>
-													{copy.repoPublicLabel}
-													<ArrowIcon direction="up-right" class="size-3 shrink-0" />
-												</a>
-											)}
-											{project.repo?.visibility === 'public' && !project.repo.url && (
-												<span class="case-badge">{copy.repoPublicLabel}</span>
-											)}
-										</div>
+												))}
+												{project.url && (
+													<SocialLink
+														href={project.url}
+														label={`${copy.siteLabel} · ${hostOf(project.url)}`}
+														icon="site"
+													/>
+												)}
+											</span>
+										)}
+									</div>
 
-										{project.detail && <p class="case-detail">{project.detail}</p>}
+										{project.detail && <p class="case-detail break-words">{project.detail}</p>}
 
 										{(project.participation?.length || project.solutions?.length) && (
 											<div class="case-grid">
@@ -178,8 +180,7 @@ const mark = (slug: string, name: string) =>
 										)}
 									</div>
 								</article>
-							);
-						})}
+						))}
 					</div>
 				</section>
 			))
@@ -203,10 +204,7 @@ const mark = (slug: string, name: string) =>
 	.chapters-count,
 	.chapter-folio,
 	.chapter-count,
-	.chapter-meta,
-	.case-badge,
-	.cover-folio,
-	.cover-company {
+	.chapter-meta {
 		font-family: var(--font-mono);
 		color: var(--color-subtle);
 	}
@@ -232,6 +230,20 @@ const mark = (slug: string, name: string) =>
 		grid-template-columns: 2rem 3rem minmax(0, 1fr) auto;
 		align-items: start;
 		gap: 1rem;
+	}
+
+	.chapter-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.social-links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem;
 	}
 
 	.chapter-folio {
@@ -282,16 +294,21 @@ const mark = (slug: string, name: string) =>
 		padding-top: 0.4rem;
 	}
 
+	/* The case is a record, not a card with a hole: no image frame, the folio
+	   opens the head and the text takes the full width. */
 	.case {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.25rem;
+		display: block;
 		padding-block: 2rem;
 		border-top: 1px solid var(--color-line);
 	}
 
-	.case > * {
-		min-width: 0;
+	.case-folio {
+		flex: none;
+		align-self: center;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		line-height: 1;
+		color: var(--color-subtle);
 	}
 
 	.case-grid > :only-child {
@@ -301,70 +318,6 @@ const mark = (slug: string, name: string) =>
 	.cases > .case:first-child {
 		margin-top: 1.75rem;
 		border-top: 0;
-	}
-
-	.case-media {
-		position: relative;
-		margin: 0;
-		aspect-ratio: 16 / 10;
-		overflow: hidden;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-card);
-		background: var(--color-band);
-	}
-
-	/* `<Picture>` renders its own <picture>/<img>; the parent's scope attribute
-	   does not reach them, so the frame styles go through `:global`. */
-	.case-media :global(picture),
-	.case-media :global(img) {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
-	.case-media :global(img) {
-		object-fit: cover;
-	}
-
-	.cover-plate {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		background: color-mix(in oklab, var(--color-plate) 14%, var(--color-page));
-	}
-
-	.cover-mark {
-		display: grid;
-		place-items: center;
-		min-width: 5rem;
-		height: 5rem;
-		padding-inline: 1rem;
-		border: 1px solid color-mix(in oklab, var(--color-plate) 40%, var(--color-line));
-		border-radius: 8px;
-		background: var(--logo-plate);
-		font-family: var(--font-mono);
-		font-size: 1.25rem;
-		letter-spacing: 0.08em;
-		color: var(--logo-ink);
-	}
-
-	.cover-folio,
-	.cover-company {
-		position: absolute;
-		font-size: 0.625rem;
-		line-height: 1;
-		color: color-mix(in oklab, var(--color-ink) 70%, transparent);
-	}
-
-	.cover-folio {
-		top: 0.9rem;
-		left: 1rem;
-	}
-
-	.cover-company {
-		bottom: 0.9rem;
-		right: 1rem;
 	}
 
 	.case-head {
@@ -394,24 +347,6 @@ const mark = (slug: string, name: string) =>
 
 	.case-logo img {
 		padding: 2px;
-	}
-
-	.case-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-xs);
-		padding: 0.08rem 0.35rem;
-		font-size: 0.625rem;
-		line-height: 1.4;
-		letter-spacing: 0.02em;
-		white-space: nowrap;
-	}
-
-	a.case-badge:hover {
-		border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
-		color: var(--color-ink);
 	}
 
 	.case-detail {
@@ -477,38 +412,9 @@ const mark = (slug: string, name: string) =>
 	}
 
 	@media (min-width: 900px) {
-		.case {
-			grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr);
-			align-items: start;
-			gap: clamp(2rem, 3vw, 2.75rem);
-		}
-
-		/* The plate stays beside the case while its longer text scrolls,
-		   without trapping the page scroll. */
-		.case-media {
-			position: sticky;
-			top: 5.5rem;
-		}
-	}
-
-	@media (min-width: 1200px) {
-		.case {
-			grid-template-columns: minmax(20rem, 34rem) minmax(0, 1fr);
-			gap: clamp(2.25rem, 3.5vw, 3.5rem);
-		}
-	}
-
-	@media (min-width: 1400px) {
 		.case-grid {
 			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 			gap: 2.5rem;
-		}
-	}
-
-	@media (min-width: 1600px) {
-		.case {
-			grid-template-columns: minmax(24rem, 40rem) minmax(0, 52rem);
-			gap: 3.5rem;
 		}
 	}
 

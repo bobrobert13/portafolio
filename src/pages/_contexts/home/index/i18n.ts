@@ -1,4 +1,12 @@
 import type { Locale } from '@/config';
+import orinocodevLogo from '@/assets/logos/orinocodev.png';
+import cuantiaLogo from '@/assets/logos/cuantia.png';
+import orinocoioLogo from '@/assets/logos/orinocoio.png';
+import mundoOrientalLogo from '@/assets/logos/mundo-oriental.png';
+import enviosmbLogo from '@/assets/logos/enviosmb.png';
+import apiPagosLogo from '@/assets/logos/api-pagos.png';
+import glgLogo from '@/assets/logos/glg.png';
+import colegioSimonBolivarLogo from '@/assets/logos/colegio-simon-bolivar.png';
 
 /** Project entries render only the fields they carry, so real data can land
  *  client by client without placeholder copy. */
@@ -247,13 +255,13 @@ const es = {
 				meta: 'Estudio de desarrollo · Clientes',
 				period: '2022 — 2026',
 				mark: 'OD',
-				logo: '/img/logos/orinocodev.png',
+				logo: orinocodevLogo,
 				context: 'Estudio de desarrollo: los clientes a los que di servicio.',
 				projects: [
 					{
 						slug: 'cuantia',
 						name: 'Cuantia',
-						logo: '/img/logos/cuantia.png',
+						logo: cuantiaLogo,
 						detail:
 							'E-commerce regional de productos para el hogar, con una aplicación presencial para gestionar órdenes y comprobaciones de pago automatizadas.',
 						participation: [
@@ -279,7 +287,7 @@ const es = {
 					{
 						slug: 'orinocoio',
 						name: 'OrinocoIO',
-						logo: '/img/logos/orinocoio.png',
+						logo: orinocoioLogo,
 						detail:
 							'Pasarela para enviar y recibir criptomonedas y divisas. La segunda versión —frontend y backend nuevos— quedó completa pero no llegó a producción: unificaba cuentas, operaciones, anuncios, auditoría y soporte en una sola plataforma.',
 						participation: [
@@ -337,7 +345,7 @@ const es = {
 					{
 						slug: 'mundo-oriental',
 						name: 'Mundo Oriental',
-						logo: '/img/logos/mundo-oriental.png',
+						logo: mundoOrientalLogo,
 						detail:
 							'Periódico digital con la actualidad de la ciudad, monetizado con artículos de pago.',
 						participation: [
@@ -361,7 +369,7 @@ const es = {
 					{
 						slug: 'enviosmb',
 						name: 'EnviosMB',
-						logo: '/img/logos/enviosmb.png',
+						logo: enviosmbLogo,
 						detail:
 							'Casillero internacional para gestionar compras en Estados Unidos y China con destino a Venezuela.',
 						participation: [
@@ -385,7 +393,7 @@ const es = {
 					{
 						slug: 'orinococrm',
 						name: 'OrinocoCRM',
-						logo: '/img/logos/orinocodev.png',
+						logo: orinocodevLogo,
 						detail:
 							'CRM a medida para la pasarela de pagos OrinocoIO, con las funciones base que agilizan la atención al cliente.',
 						participation: [
@@ -434,7 +442,7 @@ const es = {
 				meta: 'Global Logistic Group · Logística',
 				period: '2025 — 2026',
 				mark: 'GL',
-				logo: '/img/logos/glg.png',
+				logo: glgLogo,
 				context:
 					'Correduría de carga con base en Stafford, Virginia; empresa de propiedad femenina y minoritaria certificada por NMSDC. Más de 11 años moviendo carga de todo tipo —incluida sobredimensionada y transfronteriza— por Norteamérica, con 99 % de entregas a tiempo y más de 100 000 cargas.',
 				projects: [
@@ -492,7 +500,7 @@ const es = {
 				meta: 'Educación · Sistema de gestión',
 				period: '2026',
 				mark: 'CS',
-				logo: '/img/logos/colegio-simon-bolivar.png',
+				logo: colegioSimonBolivarLogo,
 				context:
 					'Institución educativa que necesitaba centralizar la gestión de estudiantes, representantes y finanzas. El sistema reemplaza procesos manuales y hojas de cálculo por flujos auditables.',
 				projects: [
@@ -856,13 +864,13 @@ const en: HomeCopy = {
 				meta: 'Development studio · Clients',
 				period: '2022 — 2026',
 				mark: 'OD',
-				logo: '/img/logos/orinocodev.png',
+				logo: orinocodevLogo,
 				context: 'A development studio: the clients I served.',
 				projects: [
 					{
 						slug: 'cuantia',
 						name: 'Cuantia',
-						logo: '/img/logos/cuantia.png',
+						logo: cuantiaLogo,
 						detail:
 							'Regional e-commerce for home products, with an in-person app for managing orders and automated payment verification.',
 						participation: [
@@ -888,7 +896,7 @@ const en: HomeCopy = {
 					{
 						slug: 'orinocoio',
 						name: 'OrinocoIO',
-						logo: '/img/logos/orinocoio.png',
+						logo: orinocoioLogo,
 						detail:
 							'A gateway for sending and receiving cryptocurrencies and currencies. Its second version — new frontend and backend — was completed but never reached production: it unified accounts, operations, ads, auditing and support in one platform.',
 						participation: [
@@ -946,7 +954,7 @@ const en: HomeCopy = {
 					{
 						slug: 'mundo-oriental',
 						name: 'Mundo Oriental',
-						logo: '/img/logos/mundo-oriental.png',
+						logo: mundoOrientalLogo,
 						detail:
 							'A digital newspaper with the city’s current affairs, monetized through paid articles.',
 						participation: [
@@ -970,7 +978,7 @@ const en: HomeCopy = {
 					{
 						slug: 'enviosmb',
 						name: 'EnviosMB',
-						logo: '/img/logos/enviosmb.png',
+						logo: enviosmbLogo,
 						detail:
 							'An international mailbox for managing purchases from the United States and China shipped to Venezuela.',
 						participation: [
@@ -994,7 +1002,7 @@ const en: HomeCopy = {
 					{
 						slug: 'orinococrm',
 						name: 'OrinocoCRM',
-						logo: '/img/logos/orinocodev.png',
+						logo: orinocodevLogo,
 						detail:
 							'A custom CRM for the OrinocoIO payment gateway, covering the core functions that speed up customer support.',
 						participation: [
@@ -1043,7 +1051,7 @@ const en: HomeCopy = {
 				meta: 'Global Logistic Group · Logistics',
 				period: '2025 — 2026',
 				mark: 'GL',
-				logo: '/img/logos/glg.png',
+				logo: glgLogo,
 				context:
 					'Freight brokerage based in Stafford, VA; woman-owned and NMSDC-certified minority-owned. 11+ years moving freight of all kinds — including over-dimension and cross-border — across North America, with 99% on-time delivery and 100K+ loads moved.',
 				projects: [
@@ -1101,7 +1109,7 @@ const en: HomeCopy = {
 				meta: 'Education · Management system',
 				period: '2026',
 				mark: 'CS',
-				logo: '/img/logos/colegio-simon-bolivar.png',
+				logo: colegioSimonBolivarLogo,
 				context:
 					'A school that needed to centralize student, guardian and financial management. The system replaces manual processes and spreadsheets with auditable flows.',
 				projects: [

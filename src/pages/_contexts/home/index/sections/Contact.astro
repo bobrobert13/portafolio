@@ -70,7 +70,7 @@ const contactEmail = site.contactEmail;
 					id="contact-name"
 					name="name"
 					autocomplete="name"
-					placeholder={copy.form.namePlaceholder}
+					placeholder={`${copy.form.namePlaceholder}…`}
 					aria-describedby="contact-name-error"
 					required
 				/>
@@ -90,7 +90,7 @@ const contactEmail = site.contactEmail;
 					name="email"
 					type="email"
 					autocomplete="email"
-					placeholder={copy.form.emailPlaceholder}
+					placeholder={`${copy.form.emailPlaceholder}…`}
 					aria-describedby="contact-email-error"
 					spellcheck="false"
 					required
@@ -109,7 +109,8 @@ const contactEmail = site.contactEmail;
 					class="contact-input"
 					id="contact-message"
 					name="message"
-					placeholder={copy.form.messagePlaceholder}
+					autocomplete="off"
+					placeholder={`${copy.form.messagePlaceholder}…`}
 					aria-describedby="contact-message-error"
 					required></textarea>
 				<p
@@ -172,12 +173,23 @@ const contactEmail = site.contactEmail;
 
 		form.noValidate = true;
 
+		let dirty = false;
+		const markDirty = () => {
+			dirty = fields.some((field) => field.value.trim().length > 0);
+		};
+
 		for (const field of fields) {
 			field.addEventListener('blur', () => validateField(field));
 			field.addEventListener('input', () => {
+				markDirty();
 				if (field.getAttribute('aria-invalid') === 'true') validateField(field);
 			});
 		}
+
+		window.addEventListener('beforeunload', (event) => {
+			if (!dirty) return;
+			event.preventDefault();
+		});
 
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();
@@ -201,8 +213,11 @@ const contactEmail = site.contactEmail;
 			if (status) status.textContent = statusMessage;
 			if (button) {
 				button.disabled = true;
+				button.setAttribute('aria-busy', 'true');
+				dirty = false;
 				window.setTimeout(() => {
 					button.disabled = false;
+					button.removeAttribute('aria-busy');
 				}, 1600);
 			}
 		});
@@ -296,7 +311,8 @@ const contactEmail = site.contactEmail;
 		outline-offset: 3px;
 	}
 
-	.contact-submit:disabled {
+	.contact-submit:disabled,
+	.contact-submit[aria-busy='true'] {
 		cursor: wait;
 		opacity: 0.7;
 	}
