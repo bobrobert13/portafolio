@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/infra/layouts/BaseLayout.astro';
-import { references, sampleNote } from './data';
+import { references, sampleNote } from './_data';
 ---
 
 <BaseLayout
@@ -9,6 +9,7 @@ import { references, sampleNote } from './data';
 	description="Bibliografía anotada de referentes técnicos."
 	path="prototipos/influencias-a"
 	noindex
+	hideLocaleSwitcher
 >
 	<section class="proto" aria-labelledby="refs-title">
 		<header class="refs-head">
