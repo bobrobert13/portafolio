@@ -23,7 +23,7 @@ const es = {
   'footer.explore': 'Explorar',
   'footer.contact': 'Contacto',
   'footer.tagline': 'Sitios estáticos, bilingües y sin ruido.',
-  'footer.builtWith': 'Hecho con Astro',
+  'footer.builtWith': 'Sin cookies ni rastreadores',
   'footer.rights': 'Todos los derechos reservados.',
 } as const;
 
@@ -48,7 +48,7 @@ const en: Record<UIKey, string> = {
   'footer.explore': 'Explore',
   'footer.contact': 'Contact',
   'footer.tagline': 'Static, bilingual sites without the noise.',
-  'footer.builtWith': 'Built with Astro',
+  'footer.builtWith': 'No cookies or trackers',
   'footer.rights': 'All rights reserved.',
 };
 
