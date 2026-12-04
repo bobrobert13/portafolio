@@ -59,6 +59,7 @@ const copy = homeCopy[lang].contact;
 			data-sending={copy.form.sending}
 			data-sent={copy.form.sent}
 			data-error={copy.form.error}
+			data-unconfigured={copy.form.unconfigured}
 			method="post"
 		>
 			<div class="contact-field">
@@ -125,6 +126,7 @@ const copy = homeCopy[lang].contact;
 		const sendingMessage = form.dataset.sending ?? '';
 		const sentMessage = form.dataset.sent ?? '';
 		const errorMessage = form.dataset.error ?? '';
+		const unconfiguredMessage = form.dataset.unconfigured ?? '';
 		const fields = Array.from(
 			form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
 		).filter((field) => field.name !== 'website');
@@ -200,7 +202,14 @@ const copy = homeCopy[lang].contact;
 					form.reset();
 					dirty = false;
 				} else if (status) {
-					status.textContent = errorMessage;
+					let code = '';
+					try {
+						code = (await res.clone().json())?.error ?? '';
+					} catch {
+						// Non-JSON body: status alone decides.
+					}
+					console.warn('contact send failed', res.status, code);
+					status.textContent = res.status === 503 ? unconfiguredMessage : errorMessage;
 				}
 			} catch {
 				if (status) status.textContent = errorMessage;

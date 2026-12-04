@@ -77,10 +77,16 @@ function isRateLimited(ip) {
 
 export async function onRequestPost(request, env) {
 	const apiKey = env?.RESEND_API_KEY;
-	if (!apiKey) return json({ ok: false, error: 'unavailable' }, 503);
+	if (!apiKey) {
+		console.error('contact: missing RESEND_API_KEY in Pages env');
+		return json({ ok: false, error: 'unavailable' }, 503);
+	}
 
 	const { fromEmail, toEmail } = resolveMailEnv(env);
-	if (!fromEmail || !toEmail) return json({ ok: false, error: 'unavailable' }, 503);
+	if (!fromEmail || !toEmail) {
+		console.error('contact: missing CONTACT_FROM_EMAIL/CONTACT_TO_EMAIL');
+		return json({ ok: false, error: 'unavailable' }, 503);
+	}
 
 	if (isRateLimited(clientIp(request))) {
 		return json({ ok: false, error: 'rate_limited' }, 429);

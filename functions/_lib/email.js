@@ -4,10 +4,12 @@
  * `functions/api/contact.js`; files under `functions/_lib/` are not routes
  * (leading `_`), so this never becomes an endpoint.
  *
- * One place owns: env defaults, HTML escaping, subject, and the HTTPS call
- * (so retries reuse the same Idempotency-Key contract). Validation,
- * honeypot and throttling stay in the caller, next to the request.
+ * Single source of truth for: env defaults, HTML escaping, subject and the
+ * official SDK call. Validation, honeypot and throttling stay in the
+ * caller, next to the request.
  */
+
+import { Resend } from 'resend';
 
 export function resolveMailEnv(env) {
 	const fromEmail = (env?.CONTACT_FROM_EMAIL ?? 'tecnologia@trebor-dev.com').trim();
@@ -28,6 +30,7 @@ export async function sendContactEmail(env, { name, message }) {
 	const apiKey = env?.RESEND_API_KEY;
 	const { fromEmail, toEmail } = resolveMailEnv(env);
 	if (!apiKey || !fromEmail || !toEmail) {
+		console.error('contact send: missing RESEND_API_KEY or mail env');
 		return { ok: false, status: 503 };
 	}
 
@@ -35,30 +38,35 @@ export async function sendContactEmail(env, { name, message }) {
 	const text = `${message}\n\n— ${name}`;
 	const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>— ${escapeHtml(name)}</p>`;
 
-	let upstream;
+	const resend = new Resend(apiKey);
+	// SDK returns { data, error } instead of throwing on API errors; only
+	// network failures throw, which the caller maps to 502.
+	let result;
 	try {
-		upstream = await fetch('https://api.resend.com/emails', {
-			method: 'POST',
-			headers: {
-				Authorization: `Bearer ${apiKey}`,
-				'Content-Type': 'application/json',
-				'Idempotency-Key': crypto.randomUUID(),
-			},
-			body: JSON.stringify({
+		result = await resend.emails.send(
+			{
 				from: `Trebor <${fromEmail}>`,
 				to: [toEmail],
 				subject,
 				text,
 				html,
-			}),
-			signal: AbortSignal.timeout(10_000),
-		});
-	} catch {
+			},
+			{
+				idempotencyKey: crypto.randomUUID(),
+				signal: AbortSignal.timeout(10_000),
+			},
+		);
+	} catch (error) {
+		console.error('contact send: upstream network error', error?.name ?? 'unknown');
 		return { ok: false, status: 502 };
 	}
 
-	if (!upstream.ok) {
-		console.error('contact send failed', upstream.status);
+	if (result.error) {
+		console.error(
+			'contact send: resend rejected',
+			result.error.statusCode ?? 'unknown',
+			`${result.error.name ?? ''} ${result.error.message ?? ''}`.trim().slice(0, 200),
+		);
 		return { ok: false, status: 502 };
 	}
 

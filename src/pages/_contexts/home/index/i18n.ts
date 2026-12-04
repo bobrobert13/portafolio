@@ -216,6 +216,7 @@ const es = {
 			sending: 'Enviando…',
 			sent: 'Mensaje enviado.',
 			error: 'No se pudo enviar.',
+			unconfigured: 'El envío no está configurado todavía.',
 		},
 	},
 	about: {
@@ -816,6 +817,7 @@ const en: HomeCopy = {
 			sending: 'Sending…',
 			sent: 'Message sent.',
 			error: 'Could not send.',
+			unconfigured: 'Sending is not configured yet.',
 		},
 	},
 	about: {
