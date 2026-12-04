@@ -64,17 +64,17 @@ const es = {
 	meta: {
 		title: 'Producto web de la idea a producción',
 		description:
-			'Portafolio de Robert Caraballo: cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción, con foco en entrega, claridad y resultados.',
+			'Portafolio de Robert Caraballo: casi cinco años trabajando con equipos y clientes para llevar productos de la idea a producción, con foco en entrega, claridad y resultados.',
 	},
 	hero: {
 		eyebrow: 'Desarrollo de producto · Entrega',
 		title: ['Ideas claras.', 'Producto real.', 'Sin fricción.'],
-		lead: 'Cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción. Ordeno el alcance, priorizo lo que importa y cuido que la entrega llegue clara y a tiempo, y que el esfuerzo rinda.',
+		lead: 'Casi cinco años trabajando con equipos y clientes para llevar productos de la idea a producción. Ordeno el alcance, priorizo lo que importa y cuido que la entrega llegue clara y a tiempo, y que el esfuerzo rinda.',
 		primaryCta: 'Hablemos',
 		secondaryCta: 'Ver proyectos',
 		portraitAlt: 'Retrato provisional del autor',
 		stats: [
-			{ label: 'Años de experiencia', value: '4' },
+			{ label: 'Años de experiencia', value: 'casi 5' },
 			{ label: 'Clientes y empresas', value: '9' },
 			{ label: 'Foco', value: 'Entrega' },
 		],
@@ -225,7 +225,7 @@ const es = {
 	about: {
 		greeting: 'Hola, soy',
 		paragraphs: [
-			'Llevo cuatro años trabajando con equipos y clientes para llevar productos de la idea a producción: pagos, gestión escolar, logística y comercio. Ordeno el alcance y las prioridades, y cuido que todos entiendan qué se construye y por qué.',
+			'Llevo casi cinco años trabajando con equipos y clientes para llevar productos de la idea a producción: pagos, gestión escolar, logística y comercio. Ordeno el alcance y las prioridades, y cuido que todos entiendan qué se construye y por qué.',
 			'Planifico antes de construir, comunico sin tecnicismos y dejo el trabajo listo para seguir sin depender de mí. Me importa que el producto rinda y que la inversión valga la pena. Si buscas a alguien que ordene, acompañe y sostenga la entrega, escríbeme.',
 		],
 		cta: 'Escríbeme',
@@ -668,17 +668,17 @@ const en: HomeCopy = {
 	meta: {
 		title: 'Web products from idea to production',
 		description:
-			'Robert Caraballo’s portfolio: four years working with teams and clients to take products from idea to production, focused on delivery, clarity and results.',
+			'Robert Caraballo’s portfolio: almost five years working with teams and clients to take products from idea to production, focused on delivery, clarity and results.',
 	},
 	hero: {
 		eyebrow: 'Product development · Delivery',
 		title: ['Clear ideas.', 'Real products.', 'No friction.'],
-		lead: 'Four years working with teams and clients to take products from idea to production. I shape scope, prioritise what matters and make sure delivery is clear, on time and worth the effort.',
+		lead: 'Almost five years working with teams and clients to take products from idea to production. I shape scope, prioritise what matters and make sure delivery is clear, on time and worth the effort.',
 		primaryCta: 'Let’s talk',
 		secondaryCta: 'See projects',
 		portraitAlt: 'Temporary author portrait',
 		stats: [
-			{ label: 'Years of experience', value: '4' },
+			{ label: 'Years of experience', value: 'almost 5' },
 			{ label: 'Clients and companies', value: '9' },
 			{ label: 'Focus', value: 'Delivery' },
 		],
@@ -829,7 +829,7 @@ const en: HomeCopy = {
 	about: {
 		greeting: 'Hi, I’m',
 		paragraphs: [
-			'I’ve spent four years working with teams and clients to take products from idea to production: payments, school management, logistics and commerce. I shape scope and priorities, and make sure everyone understands what is being built and why.',
+			'I’ve spent almost five years working with teams and clients to take products from idea to production: payments, school management, logistics and commerce. I shape scope and priorities, and make sure everyone understands what is being built and why.',
 			'I plan before building, communicate without jargon and leave the work ready to keep going without me. I care that the product performs and that the investment is worth it. If you need someone to organise, support the client and hold delivery together, write to me.',
 		],
 		cta: 'Email me',
