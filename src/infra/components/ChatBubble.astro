@@ -1,0 +1,245 @@
+---
+import ChatIcon from '@/infra/components/ChatIcon.astro';
+import { site, type Locale } from '@/config';
+import { t } from '@/i18n/ui';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const openLabel = t(locale, 'chat.open');
+const openAria = t(locale, 'a11y.chatOpen');
+const errorMessage = t(locale, 'chat.error');
+---
+
+<div
+	class="chat-widget fixed right-[max(1.125rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-2.5 md:right-6 lg:right-11 print:hidden"
+	data-chat-widget
+	data-script-src={site.chat.scriptUrl}
+>
+	<div
+		class="chat-status hidden max-w-[17rem] rounded-card border border-line bg-page/95 px-3.5 py-3 text-[12px] leading-[1.55] text-ink backdrop-blur-md"
+		role="status"
+		aria-atomic="true"
+		data-chat-status
+	>
+		<p data-chat-status-text data-message={errorMessage}>{errorMessage}</p>
+		{
+			site.contactEmail && (
+				<a
+					class="mt-1 block break-words text-accent-text underline underline-offset-2 hover:text-ink"
+					href={`mailto:${site.contactEmail}`}
+				>
+					{site.contactEmail}
+				</a>
+			)
+		}
+	</div>
+
+	<button
+		type="button"
+		class="chat-launcher group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-line bg-page/85 py-1.5 pe-3.5 ps-1.5 text-ink backdrop-blur-md transition-[border-color,background-color] duration-150 hover:border-ink/25 hover:bg-surface aria-busy:cursor-progress aria-busy:opacity-70 max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:backdrop-blur-none"
+		data-chat-launcher
+		aria-haspopup="dialog"
+		aria-expanded="false"
+		aria-label={openAria}
+	>
+		<span
+			class="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105 sm:size-9"
+		>
+			<ChatIcon class="size-[18px]" />
+		</span>
+		<span
+			class="hidden text-[12px] font-semibold leading-none tracking-[-0.01em] sm:inline"
+			data-chat-label>{openLabel}</span
+		>
+	</button>
+</div>
+
+<script>
+	type TawkApi = {
+		customStyle?: { zIndex?: number };
+		onLoad?: () => void;
+		onChatMaximized?: () => void;
+		onChatMinimized?: () => void;
+		maximize?: () => void;
+		minimize?: () => void;
+		showWidget?: () => void;
+		isChatMaximized?: () => boolean;
+	};
+
+	type TawkWindow = Window & {
+		Tawk_API?: TawkApi;
+		Tawk_LoadStart?: Date;
+	};
+
+	const widget = document.querySelector<HTMLElement>('[data-chat-widget]');
+
+	if (widget) {
+		const launcher = widget.querySelector<HTMLButtonElement>('[data-chat-launcher]');
+		const status = widget.querySelector<HTMLElement>('[data-chat-status]');
+		const statusText = widget.querySelector<HTMLElement>('[data-chat-status-text]');
+		const scriptSrc = widget.dataset.scriptSrc ?? '';
+
+		if (launcher && scriptSrc) {
+			const tawkWindow = window as TawkWindow;
+			let state: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+			let openRequested = false;
+			let loader: HTMLScriptElement | null = null;
+			let failTimer = 0;
+			let revealSequence = 0;
+
+			const setBusy = (busy: boolean) => {
+				launcher.setAttribute('aria-busy', String(busy));
+			};
+
+			const showError = () => {
+				if (!status) return;
+				status.classList.remove('hidden');
+
+				// Expose the message after the live region becomes visible so it
+				// is announced instead of silently appearing already populated.
+				if (statusText) {
+					const message = statusText.dataset.message ?? '';
+					statusText.textContent = '';
+					window.setTimeout(() => {
+						statusText.textContent = message;
+					}, 0);
+				}
+			};
+			const hideError = () => status?.classList.add('hidden');
+
+			const setOpen = (open: boolean) => {
+				launcher.setAttribute('aria-expanded', String(open));
+				if (open) {
+					hideError();
+				}
+			};
+
+			const revealFocusedPanel = (api: TawkApi) => {
+				if (!api.isChatMaximized?.()) return;
+				setOpen(true);
+				document.querySelector<HTMLIFrameElement>('#max-widget iframe')?.focus();
+			};
+
+			const revealPanel = (api: TawkApi) => {
+				const sequence = ++revealSequence;
+				api.showWidget?.();
+				api.maximize?.();
+
+				// Tawk skips onChatMaximized on the first open after load and can
+				// ignore a maximize requested mid-transition, so confirm once.
+				window.setTimeout(() => {
+					if (sequence !== revealSequence) return;
+					if (api.isChatMaximized?.()) {
+						revealFocusedPanel(api);
+						return;
+					}
+					api.maximize?.();
+					window.setTimeout(() => {
+						if (sequence === revealSequence) revealFocusedPanel(api);
+					}, 250);
+				}, 100);
+			};
+
+			const fail = () => {
+				window.clearTimeout(failTimer);
+				loader?.remove();
+				loader = null;
+				state = 'failed';
+				openRequested = false;
+				setBusy(false);
+				showError();
+			};
+
+			const load = () => {
+				if (state === 'loading' || state === 'ready') return;
+
+				state = 'loading';
+				setBusy(true);
+				tawkWindow.Tawk_LoadStart = new Date();
+
+				const api = (tawkWindow.Tawk_API ??= {});
+				api.customStyle = { zIndex: 60 };
+
+				api.onLoad = () => {
+					window.clearTimeout(failTimer);
+					state = 'ready';
+					setBusy(false);
+					hideError();
+
+					if (openRequested) {
+						openRequested = false;
+						window.setTimeout(() => revealPanel(api), 0);
+					}
+				};
+
+				api.onChatMaximized = () => {
+					setOpen(true);
+					requestAnimationFrame(() => {
+						document.querySelector<HTMLIFrameElement>('#max-widget iframe')?.focus();
+					});
+				};
+
+				api.onChatMinimized = () => {
+					revealSequence += 1;
+					setOpen(false);
+					launcher.focus({ preventScroll: true });
+				};
+
+				loader = document.createElement('script');
+				loader.async = true;
+				loader.src = scriptSrc;
+				loader.charset = 'UTF-8';
+				loader.addEventListener('error', fail);
+				failTimer = window.setTimeout(fail, 15_000);
+				document.head.append(loader);
+			};
+
+			const openChat = (toggle: boolean) => {
+				hideError();
+				const api = tawkWindow.Tawk_API;
+
+				if (state === 'ready' && api) {
+					if (toggle && api.isChatMaximized?.()) {
+						api.minimize?.();
+						return;
+					}
+					revealPanel(api);
+					return;
+				}
+
+				openRequested = true;
+				load();
+			};
+
+			launcher.addEventListener('click', () => openChat(true));
+
+			document.querySelectorAll<HTMLElement>('[data-chat-open]').forEach((trigger) => {
+				trigger.addEventListener('click', (event) => {
+					const mouse = event as MouseEvent;
+					if (mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) return;
+					// Let the hosted chat take over when Tawk is unreachable.
+					if (state === 'failed') return;
+					event.preventDefault();
+					openChat(false);
+				});
+			});
+		}
+	}
+</script>
+
+<style>
+	/* The launcher steps aside while its panel is open. */
+	.chat-launcher[aria-expanded='true'] {
+		display: none;
+	}
+
+	/* Tawk renders its own launchers and previews; the site bubble replaces them. */
+	:global(#min-widget),
+	:global(#chat-bubble),
+	:global(#message-preview) {
+		display: none !important;
+	}
+</style>

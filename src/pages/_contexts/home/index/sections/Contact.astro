@@ -1,5 +1,7 @@
 ---
-import { type Locale } from '@/config';
+import BaseButton from '@/infra/components/BaseButton.vue';
+import ChatIcon from '@/infra/components/ChatIcon.astro';
+import { site, type Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
 interface Props {
@@ -33,11 +35,13 @@ const copy = homeCopy[lang].contact;
 		<h3 class="mt-8 text-[1.375rem] leading-[1.2] tracking-[-0.02em]">
 			{copy.subheading}
 		</h3>
-		<p class="mt-2.5 max-w-[560px] text-[15px] leading-[1.7] text-muted">{copy.detail}</p>
+		<p class="mt-2.5 max-w-[560px] text-[15px] leading-[1.7] text-pretty text-muted">
+			{copy.detail}
+		</p>
 		<dl class="mt-6 grid gap-3 border-t border-line pt-5 text-sm sm:grid-cols-2">
 			{
-				copy.meta.map((entry) => (
-					<div>
+				copy.meta.map((entry, index) => (
+					<div class={index === 0 ? 'sm:col-span-2' : undefined}>
 						<dt class="text-[11px] text-subtle">{entry.label}</dt>
 						<dd class="mt-0.5 text-ink/85">{entry.value}</dd>
 					</div>
@@ -49,332 +53,37 @@ const copy = homeCopy[lang].contact;
 	<div
 		class="slide-anim flex flex-col border-t border-line pt-6 lg:border-t-0 lg:border-s lg:border-line lg:ps-10 lg:pt-0"
 	>
-		<p class="eyebrow">{copy.form.eyebrow}</p>
-		<p class="mt-3 text-[1.0625rem] leading-[1.5]">{copy.form.lead}</p>
+		<p class="eyebrow">{copy.chat.eyebrow}</p>
+		<p class="mt-3 text-[1.0625rem] leading-[1.5]">{copy.chat.lead}</p>
 
-		<form
-			class="contact-form"
-			data-contact-form
-			data-endpoint="/api/contact"
-			data-sending={copy.form.sending}
-			data-sent={copy.form.sent}
-			data-error={copy.form.error}
-			data-unconfigured={copy.form.unconfigured}
-			method="post"
-		>
-			<div class="contact-field">
-				<label for="contact-name">{copy.form.nameLabel}</label>
-				<input
-					class="contact-input"
-					id="contact-name"
-					name="name"
-					autocomplete="name"
-					placeholder={`${copy.form.namePlaceholder}…`}
-					aria-describedby="contact-name-error"
-					required
-				/>
-				<p
-					class="contact-error"
-					id="contact-name-error"
-					data-error-for="name"
-					data-message={copy.form.errors.name}
-					aria-live="polite"
-				></p>
-			</div>
-			<div class="contact-honeypot" aria-hidden="true">
-				<label for="contact-website">Website</label>
-				<input
-					id="contact-website"
-					name="website"
-					type="text"
-					autocomplete="off"
-					tabindex="-1"
-				/>
-			</div>
-			<div class="contact-field">
-				<label for="contact-message">{copy.form.messageLabel}</label>
-				<textarea
-					class="contact-input"
-					id="contact-message"
-					name="message"
-					autocomplete="off"
-					placeholder={`${copy.form.messagePlaceholder}…`}
-					aria-describedby="contact-message-error"
-					required></textarea>
-				<p
-					class="contact-error"
-					id="contact-message-error"
-					data-error-for="message"
-					data-message={copy.form.errors.message}
-					aria-live="polite"
-				></p>
-			</div>
-			<button class="contact-submit" type="submit">{copy.form.submit}</button>
-			<p class="contact-status" data-contact-status aria-live="polite"></p>
-		</form>
+		<div class="mt-6">
+			<BaseButton
+				href={site.chat.directUrl}
+				target="_blank"
+				rel="noopener"
+				data-chat-open
+				class="w-full"
+			>
+				<ChatIcon slot="leading" class="size-4 shrink-0" />
+				{copy.chat.cta}
+			</BaseButton>
+		</div>
 
+		<div class="mt-4 border-t border-line pt-4 text-[12px] leading-[1.6] text-subtle">
+			<p>{copy.chat.asyncNote}</p>
+			{
+				site.contactEmail && (
+					<p class="mt-1.5">
+						{copy.chat.note}{' '}
+						<a
+							class="break-words text-accent-text underline underline-offset-2 hover:text-ink"
+							href={`mailto:${site.contactEmail}`}
+						>
+							{site.contactEmail}
+						</a>
+					</p>
+				)
+			}
+		</div>
 	</div>
 </section>
-
-<script>
-	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-
-	if (form) {
-		const endpoint = form.dataset.endpoint ?? '/api/contact';
-		const status = form.querySelector<HTMLElement>('[data-contact-status]');
-		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-		const sendingMessage = form.dataset.sending ?? '';
-		const sentMessage = form.dataset.sent ?? '';
-		const errorMessage = form.dataset.error ?? '';
-		const unconfiguredMessage = form.dataset.unconfigured ?? '';
-		const fields = Array.from(
-			form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
-		).filter((field) => field.name !== 'website');
-
-		const errorFor = (field: HTMLInputElement | HTMLTextAreaElement) =>
-			form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
-
-		const validateField = (field: HTMLInputElement | HTMLTextAreaElement) => {
-			const valid = field.checkValidity();
-			field.setAttribute('aria-invalid', String(!valid));
-			const error = errorFor(field);
-			if (error) error.textContent = valid ? '' : (error.dataset.message ?? '');
-			return valid;
-		};
-
-		const validateForm = () => {
-			let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
-
-			for (const field of fields) {
-				if (!validateField(field) && !firstInvalid) firstInvalid = field;
-			}
-
-			firstInvalid?.focus();
-			return !firstInvalid;
-		};
-
-		form.noValidate = true;
-
-		let dirty = false;
-		const markDirty = () => {
-			dirty = fields.some((field) => field.value.trim().length > 0);
-		};
-
-		for (const field of fields) {
-			field.addEventListener('blur', () => validateField(field));
-			field.addEventListener('input', () => {
-				markDirty();
-				if (field.getAttribute('aria-invalid') === 'true') validateField(field);
-			});
-		}
-
-		window.addEventListener('beforeunload', (event) => {
-			if (!dirty) return;
-			event.preventDefault();
-		});
-
-		form.addEventListener('submit', async (event) => {
-			event.preventDefault();
-			if (!validateForm()) return;
-
-			const data = new FormData(form);
-			const name = String(data.get('name') ?? '').trim();
-			const message = String(data.get('message') ?? '').trim();
-			const website = String(data.get('website') ?? '');
-
-			let sent = false;
-			if (status) status.textContent = sendingMessage;
-			if (button) {
-				button.disabled = true;
-				button.setAttribute('aria-busy', 'true');
-			}
-
-			try {
-				const res = await fetch(endpoint, {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ name, message, website }),
-					signal: AbortSignal.timeout(10_000),
-				});
-				sent = res.ok;
-				if (sent) {
-					if (status) status.textContent = sentMessage;
-					form.reset();
-					dirty = false;
-				} else if (status) {
-					let code = '';
-					try {
-						code = (await res.clone().json())?.error ?? '';
-					} catch {
-						// Non-JSON body: status alone decides.
-					}
-					console.warn('contact send failed', res.status, code);
-					status.textContent = res.status === 503 ? unconfiguredMessage : errorMessage;
-				}
-			} catch {
-				if (status) status.textContent = errorMessage;
-			}
-
-			if (button) {
-				button.disabled = false;
-				button.removeAttribute('aria-busy');
-			}
-		});
-	}
-</script>
-
-<style>
-	.contact-form {
-		display: grid;
-		gap: 0.6rem;
-		width: 100%;
-		margin-top: 1rem;
-	}
-
-	.contact-field {
-		display: grid;
-		gap: 0.25rem;
-	}
-	.contact-honeypot {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.contact-field label {
-		font-family: var(--font-mono);
-		font-size: 0.5625rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-subtle);
-	}
-
-	.contact-input {
-		width: 100%;
-		min-height: 2.4rem;
-		padding: 0.5rem 0.6rem;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-sm);
-		background-color: var(--color-band);
-		color: var(--color-ink);
-		font-family: var(--font-sans);
-		font-size: 0.8125rem;
-		line-height: 1.4;
-	}
-
-	.contact-input::placeholder {
-		color: color-mix(in oklab, var(--color-muted) 70%, transparent);
-	}
-
-	.contact-error {
-		margin: 0;
-		font-size: 0.6875rem;
-		line-height: 1.4;
-		color: var(--color-accent-text);
-	}
-
-	.contact-error:empty {
-		display: none;
-	}
-
-	.contact-input:focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
-		border-color: color-mix(in oklab, var(--color-accent) 50%, var(--color-line));
-	}
-
-	textarea.contact-input {
-		min-height: 4.5rem;
-		resize: vertical;
-	}
-
-	.contact-submit {
-		display: inline-flex;
-		min-height: 42px;
-		align-items: center;
-		justify-content: center;
-		padding: 0.65rem 1rem;
-		border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
-		border-radius: var(--radius-btn);
-		background-color: var(--color-accent);
-		color: var(--color-accent-ink);
-		font-family: var(--font-sans);
-		font-size: 0.8125rem;
-		font-weight: 700;
-		line-height: 1.4;
-		cursor: pointer;
-		box-shadow: var(--shadow-btn);
-	}
-
-	.contact-submit:hover {
-		filter: brightness(1.05);
-	}
-
-	.contact-submit:focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 3px;
-	}
-
-	.contact-submit:disabled,
-	.contact-submit[aria-busy='true'] {
-		cursor: wait;
-		opacity: 0.7;
-	}
-
-	.contact-status {
-		margin: 0;
-		font-size: 0.6875rem;
-		line-height: 1.5;
-		color: var(--color-accent-text);
-	}
-
-	.contact-status:empty {
-		display: none;
-	}
-
-	.contact-fallback {
-		margin-top: 0.75rem;
-		padding-top: 0.65rem;
-		border-top: 1px solid var(--color-line);
-		font-size: 0.6875rem;
-		line-height: 1.55;
-		color: var(--color-subtle);
-	}
-
-	.contact-fallback a {
-		color: var(--color-accent-text);
-		text-decoration: underline;
-		text-underline-offset: 2px;
-	}
-
-	@media (min-width: 1024px) and (max-height: 820px) {
-		.contact-form {
-			gap: 0.45rem;
-			margin-top: 0.75rem;
-		}
-
-		.contact-input {
-			min-height: 2.1rem;
-			padding: 0.4rem 0.55rem;
-		}
-
-		textarea.contact-input {
-			min-height: 3.2rem;
-		}
-
-		.contact-submit {
-			min-height: 38px;
-			padding: 0.5rem 0.9rem;
-		}
-
-		.contact-fallback {
-			margin-top: 0.5rem;
-			padding-top: 0.5rem;
-		}
-	}
-</style>

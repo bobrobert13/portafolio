@@ -1,6 +1,7 @@
 ---
 import '@/infra/styles/global.css';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
+import ChatBubble from '@/infra/components/ChatBubble.astro';
 import LocaleSwitcher from '@/infra/components/LocaleSwitcher.vue';
 import ThemeToggle from '@/infra/components/ThemeToggle.astro';
 import { defaultLocale, locales, site, type Locale } from '@/config';
@@ -96,9 +97,7 @@ const jsonLd = {
 };
 const localeHome = localePath(locale);
 const sectionHref = (hash: string) => `${localeHome}#${hash}`;
-const contactHref = site.contactEmail
-	? `mailto:${site.contactEmail}`
-	: sectionHref('contacto');
+const contactHref = sectionHref('contacto');
 const year = new Date().getFullYear();
 
 const navItems = [
@@ -308,7 +307,7 @@ const footerSections = [
 					</div>
 
 					<div
-						class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle md:flex-row md:items-center md:justify-between md:pb-6"
+						class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle md:flex-row md:items-center md:justify-between md:pb-6 md:pe-40"
 					>
 						<p>© {year} {site.author}. {t(locale, 'footer.rights')}</p>
 						<p>{t(locale, 'footer.builtWith')}</p>
@@ -316,5 +315,7 @@ const footerSections = [
 				</div>
 			</footer>
 		</div>
+
+		<ChatBubble locale={locale} />
 	</body>
 </html>

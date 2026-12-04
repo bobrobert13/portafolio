@@ -11,6 +11,9 @@ const es = {
   'nav.projects': 'Proyectos',
   'nav.tools': 'Herramientas',
   'cta.contact': 'Hablemos',
+  'chat.open': 'Hablemos',
+  'a11y.chatOpen': 'Hablemos: abrir el chat',
+  'chat.error': 'No se pudo abrir el chat. Inténtalo de nuevo.',
   'a11y.mainNav': 'Navegación principal',
   'a11y.footerNav': 'Navegación del pie',
   'locale.switcher': 'Cambiar idioma',
@@ -23,7 +26,7 @@ const es = {
   'footer.explore': 'Explorar',
   'footer.contact': 'Contacto',
   'footer.tagline': 'Llevo productos de la idea a producción.',
-  'footer.builtWith': 'Sin cookies ni rastreadores',
+  'footer.builtWith': 'Hecho con Astro',
   'footer.rights': 'Todos los derechos reservados.',
 } as const;
 
@@ -35,7 +38,10 @@ const en: Record<UIKey, string> = {
   'nav.process': 'Process',
   'nav.projects': 'Projects',
   'nav.tools': 'Tools',
-  'cta.contact': "Let's talk",
+  'cta.contact': 'Let’s talk',
+  'chat.open': 'Let’s talk',
+  'a11y.chatOpen': 'Let’s talk: open chat',
+  'chat.error': 'Could not open the chat. Try again.',
   'a11y.mainNav': 'Main navigation',
   'a11y.footerNav': 'Footer navigation',
   'locale.switcher': 'Change language',
@@ -48,7 +54,7 @@ const en: Record<UIKey, string> = {
   'footer.explore': 'Explore',
   'footer.contact': 'Contact',
   'footer.tagline': 'I take products from idea to production.',
-  'footer.builtWith': 'No cookies or trackers',
+  'footer.builtWith': 'Built with Astro',
   'footer.rights': 'All rights reserved.',
 };
 

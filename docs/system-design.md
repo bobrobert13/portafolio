@@ -134,7 +134,8 @@ cero-JavaScript: el sitio envía scripts pequeños y explícitos.
 
 La tabla enumera las siete piezas de JavaScript por origen. Astro agrupa los
 scripts de componentes en un único módulo de página y conserva inline el script de
-tema previo al pintado.
+tema previo al pintado. El chat añade además un script de terceros que solo se
+inyecta cuando el visitante abre la burbuja.
 
 | Script | Ubicación | Se ejecuta | Propósito | Sin JS |
 |---|---|---|---|---|
@@ -144,16 +145,16 @@ tema previo al pintado.
 | Cascada del proceso | `BuildProcess.astro` | Al entrar en viewport | Dibujar las reglas y revelar las cuatro conversaciones | El proceso queda visible |
 | Cascada del manifiesto | `Manifesto.astro` | Al entrar en viewport | Dibujar el eje y revelar las seis estaciones en orden | El manifiesto queda visible |
 | Entrada del kit | `Tools.astro` | Al entrar en viewport | Animación escalonada | Las tarjetas quedan visibles |
-| Formulario de contacto | `Contact.astro` | Al enviar | Validar y componer el correo | El enlace `mailto:` sigue |
+| Burbuja de chat | `ChatBubble.astro` | Al pulsar la burbuja o el CTA de contacto | Inyecta Tawk.to, oculta sus lanzadores y abre el panel | El CTA de contacto abre el chat alojado; el correo sigue si está configurado |
 
 La sección de proyectos no aparece en la tabla: el índice de empresas cambia la
 ficha con radios nativos y `:has()`, sin script. Es el único comportamiento
 interactivo del home que no envía JavaScript.
 
-Regla: ningún contenido depende de JavaScript para existir. Sin JS se pierden dos
-comportamientos —el selector de tema y el navegador de secciones— pero el
-contenido, el detalle de proyectos, el tema del sistema y las pantallas apiladas
-siguen disponibles.
+Regla: ningún contenido depende de JavaScript para existir. Sin JS se pierden tres
+comportamientos —el selector de tema, el navegador de secciones y la burbuja de
+chat— pero el contenido, el detalle de proyectos, el tema del sistema, las
+pantallas apiladas y el enlace al chat alojado siguen disponibles.
 
 ## 7. Internacionalización
 
@@ -232,10 +233,13 @@ npm run preview   # sirve el build localmente
   `dist/_redirects`, `dist/_headers` y las tarjetas `dist/og/{es,en}.jpg`.
 - `public/_headers` (Netlify/Cloudflare) y `vercel.json` (Vercel) definen HSTS,
   CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, cache inmutable
-  de `_astro/` y el 301 de `/es/` a `/`. El salto de `www` al apex es una Redirect
-  Rule de Cloudflare. nginx necesita equivalentes.
+  de `_astro/` y el 301 de `/es/` a `/`. La CSP permite Tawk.to solo para el chat
+  (`script-src`, `frame-src`, `connect-src`, estilos, fuentes e imágenes); el
+  resto sigue en `'self'`. El salto de `www` al apex es una Redirect Rule de
+  Cloudflare. nginx necesita equivalentes.
 - El retrato vive en `src/assets/` y `astro:assets` genera AVIF, WebP y JPEG con
-  `srcset`; las fuentes se sirven desde `public/`. No hay peticiones a terceros.
+  `srcset`; las fuentes se sirven desde `public/`. La única petición a un tercero
+  es el script de Tawk.to, que no se carga hasta que el visitante abre la burbuja.
 - `dist/`, `.astro/`, `node_modules/` y `graphify-out/` no se versionan. `.env` y
   `.env.production` están en `.gitignore`; `.env.example` sí se versiona.
 
@@ -243,14 +247,15 @@ npm run preview   # sirve el build localmente
 
 | Escenario | Comportamiento |
 |---|---|
-| Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el capítulo de proyectos se lee completo, sin controles de detalle; el manifiesto aparece completo; el formulario no compone el correo y queda el enlace `mailto:`; falta el botón flotante de secciones, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
-| Formulario inválido | Cada campo expone `aria-invalid` y un error inline asociado; el foco va al primer campo inválido |
+| Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el capítulo de proyectos se lee completo, sin controles de detalle; el manifiesto aparece completo; el CTA de contacto abre el chat alojado y el enlace `mailto:` sigue; faltan el botón flotante de secciones y la burbuja de chat, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
+| Chat no disponible | La burbuja muestra el aviso y, si `PUBLIC_CONTACT_EMAIL` existe, el correo; el CTA de contacto conserva el chat alojado como fallback |
+| Formulario de Tawk desactivado | El visitante puede escribir sus datos en el chat; no hay captura estructurada ni ticket sin un email válido |
 | Ruta desconocida | `dist/404.html` sirve una página bilingüe `noindex` con enlaces a `/` y `/en/` |
 | Viewport menor de `1024 × 720` | El home vuelve al flujo vertical normal; el modo apilado no se activa |
 | `prefers-reduced-motion: reduce` | La rueda, las teclas y los saltos usan scroll nativo; orbes, pulso del manifiesto y drift de las pantallas quedan detenidos |
 | Puntero táctil o grueso | La rueda no se intercepta; se conserva la inercia del sistema |
 | `localStorage` no disponible | El tema funciona por sesión; el error se ignora |
-| `PUBLIC_CONTACT_EMAIL` vacío | Los CTAs apuntan a `#contacto`; el formulario se renderiza pero no puede enviar y muestra el aviso de no configurado |
+| `PUBLIC_CONTACT_EMAIL` vacío | Los CTAs apuntan a `#contacto`; el chat sigue disponible y el aviso de error no muestra correo |
 | `PUBLIC_SITE_URL` vacía | El build de producción falla con un mensaje explícito; en desarrollo se usa `http://localhost:4321` |
 | Navegador sin `IntersectionObserver` | Las animaciones de entrada no se ejecutan; el contenido permanece visible (`BuildProcess` lo comprueba explícitamente, el resto falla en silencio) |
 | Host sin reescrituras | `/es/` sirve el HTML con meta refresh de 0 s hacia `/`; los hosts que leen `_redirects` emiten un 301 |
@@ -282,8 +287,13 @@ No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
   instalado). La validación real es el build.
 - Los logos de empresa son monogramas hasta que existan los archivos en
   `public/logos/`; el hueco, la placa y el tamaño ya están en el componente.
-- El formulario de contacto compone un `mailto:` con nombre, correo y mensaje;
-  EmailJS todavía no está conectado y, sin `PUBLIC_CONTACT_EMAIL`, no puede enviar.
+- El chat es Tawk.to: el panel, su idioma, sus formularios y su apariencia se
+  configuran en el panel de Tawk, no en este repositorio. El sitio solo controla
+  la burbuja, la nota de expectativas y el momento de carga. La captura asíncrona
+  (Pre-Chat/Offline form, WhatsApp opcional, Chat Rescue Trigger, Mail
+  Notifications y tickets) se configura en Tawk; el ticket requiere un email
+  válido. La apariencia del panel debe mantenerse alineada con los tokens de
+  `DESIGN.md` desde allí. Checklist operativa: `docs/tawk.md`.
 - El runtime cliente de Vue se emite aunque no haya islas;
   `scripts/prune-unused-client.mjs` lo elimina después del build solo si ningún
   HTML lo referencia, así que una isla futura conserva el archivo.
@@ -305,6 +315,7 @@ No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
 | [0004](./decisions/0004-progressive-enhancement.md) | Mejora progresiva y cero hidratación |
 | [0005](./decisions/0005-tokens-css-first.md) | Tailwind 4 CSS-first con tokens centralizados |
 | [0006](./decisions/0006-landing-en-la-raiz-y-apex-canonico.md) | Landing en la raíz y apex canónico |
+| [0008](./decisions/0008-chat-tawk-burbuja-propia.md) | Chat de Tawk.to con burbuja propia y carga diferida |
 
 Cuando una decisión cambie, se escribe un ADR nuevo que referencia y reemplaza al
 anterior. Los ADR no se borran.

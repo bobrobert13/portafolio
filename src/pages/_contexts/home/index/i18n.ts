@@ -196,27 +196,26 @@ const es = {
 		badge: 'Disponibilidad',
 		subheading: 'Haz sitio al siguiente paso.',
 		detail:
-			'Cuéntame qué estás construyendo y dónde necesitas una mano. Respondo por correo.',
+			'Cuéntame qué estás construyendo y dónde necesitas una mano. Respondo por chat.',
 		meta: [
-			{ label: 'Enfoque', value: 'Sitios y aplicaciones bilingües' },
-			{ label: 'Método', value: 'Diseño y código en el mismo proceso' },
-		],
-		form: {
-			eyebrow: 'Escríbeme',
-			lead: 'Una idea. Una primera versión. Un sitio propio.',
-			nameLabel: 'Nombre',
-			namePlaceholder: 'Tu nombre',
-			messageLabel: 'Mensaje',
-			messagePlaceholder: 'Qué necesitas y para cuándo',
-			submit: 'Enviar mensaje',
-			errors: {
-				name: 'Escribe tu nombre.',
-				message: 'Escribe un mensaje.',
+			{
+				label: 'Enfoque',
+				value:
+					'Ingeniería de producto: arquitectura, API, datos y despliegue con el mismo estándar en cada capa',
 			},
-			sending: 'Enviando…',
-			sent: 'Mensaje enviado.',
-			error: 'No se pudo enviar.',
-			unconfigured: 'El envío no está configurado todavía.',
+			{ label: 'Método', value: 'Diseño y código en el mismo proceso' },
+			{
+				label: 'Entrega',
+				value: 'Código tipado, probado y documentado; el proyecto sigue en pie sin mí',
+			},
+		],
+		chat: {
+			eyebrow: 'Chat directo',
+			lead: 'Una idea. Una primera versión. Un sitio propio.',
+			cta: 'Abrir chat',
+			asyncNote:
+				'Si no respondo al momento, deja tu nombre y email en el chat; si quieres, añade tu WhatsApp. Te escribo luego.',
+			note: 'También puedes escribirme a',
 		},
 	},
 	about: {
@@ -797,27 +796,26 @@ const en: HomeCopy = {
 		badge: 'Availability',
 		subheading: 'Make room for the next step.',
 		detail:
-			"Tell me what you’re building and where you need a hand. I reply by email.",
+			"Tell me what you’re building and where you need a hand. I reply in chat.",
 		meta: [
-			{ label: 'Focus', value: 'Bilingual sites and applications' },
-			{ label: 'Method', value: 'Design and code in the same process' },
-		],
-		form: {
-			eyebrow: 'Email me',
-			lead: 'An idea. A first version. A site of your own.',
-			nameLabel: 'Name',
-			namePlaceholder: 'Your name',
-			messageLabel: 'Message',
-			messagePlaceholder: 'What you need and for when',
-			submit: 'Send message',
-			errors: {
-				name: 'Enter your name.',
-				message: 'Write a message.',
+			{
+				label: 'Focus',
+				value:
+					'Product engineering: architecture, API, data and deployment to the same standard at every layer',
 			},
-			sending: 'Sending…',
-			sent: 'Message sent.',
-			error: 'Could not send.',
-			unconfigured: 'Sending is not configured yet.',
+			{ label: 'Method', value: 'Design and code in the same process' },
+			{
+				label: 'Delivery',
+				value: 'Typed, tested and documented code; the project stands without me',
+			},
+		],
+		chat: {
+			eyebrow: 'Direct chat',
+			lead: 'An idea. A first version. A site of your own.',
+			cta: 'Open chat',
+			asyncNote:
+				'If I don’t reply right away, leave your name and email in the chat; add your WhatsApp if you like. I’ll get back to you.',
+			note: 'You can also email me at',
 		},
 	},
 	about: {

@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-Portafolio personal bilingüe que reúne el trabajo, las decisiones técnicas y los servicios ofrecidos. Existe para que un visitante entienda en pocos segundos qué se construye y cómo se trabaja, y para que dé el siguiente paso: escribir por correo o abrir un caso concreto. El éxito de la sección de proyectos es que el visitante pueda situar el estudio, sus clientes y las empresas reales, entender su participación en cada proyecto y reconocer las soluciones aplicadas.
+Portafolio personal bilingüe que reúne el trabajo, las decisiones técnicas y los servicios ofrecidos. Existe para que un visitante entienda en pocos segundos qué se construye y cómo se trabaja, y para que dé el siguiente paso: abrir el chat, escribir por correo o abrir un caso concreto. El éxito de la sección de proyectos es que el visitante pueda situar el estudio, sus clientes y las empresas reales, entender su participación en cada proyecto y reconocer las soluciones aplicadas.
 
 ## Positioning
 
@@ -31,11 +31,12 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 
 - Astro estático con prefijo de locale; siete secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural.
 - La oferta cubre el producto completo: interfaz, API, datos, pruebas y despliegue.
-- Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, formulario de contacto, entrada del kit); el navegador de empresas no usa JavaScript.
+- Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, chat, entrada del kit); el navegador de empresas no usa JavaScript.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
 - La sección de proyectos es el único tramo de altura natural: se lee de corrido, sin scroll interno. Cada proyecto es una ficha de texto, sin imagen ni portada.
 - Todo texto y toda ruta existen en `es` y en `en`.
+- El contacto primario es el chat de Tawk. La captura asíncrona (nombre, email y WhatsApp opcional en el formulario previo/offline, ticket y respuesta por email) se configura en Tawk; el sitio solo muestra la burbuja y la nota de expectativas.
 
 ## Brand Commitments
 

@@ -345,10 +345,11 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 - **Blur:** 2.5 px de desenfoque de fondo sobre todo el viewport durante el salto, con fundido de 200 ms. En el camino nativo se limita a puntero fino.
 - **Hash:** una recarga con hash vuelve a colocar la pantalla que contiene el destino después del layout, las fuentes y el load.
 
-### Contact Form
-- **Shape:** tres campos de 40 px, etiquetas mono encima, radio 8 px y fondo `paper-band`; botón primario de 42 px.
-- **Behavior:** validación nativa y línea de estado `aria-live`. Solo nombre y mensaje; `POST /api/contact` (Cloudflare Function → Resend, desde `tecnologia@trebor-dev.com`) con feedback básico (enviando/enviado/error), timeout y `aria-busy` en el botón. Un honeypot invisible y la validación de servidor contienen el abuso.
-- **Scope:** ocupa la columna derecha de «Trabajemos juntos», sin tarjeta.
+### Contact and Chat
+- **Contact panel:** la columna derecha de «Trabajemos juntos» ya no lleva formulario. Un eyebrow mono, una frase y el botón primario «Abrir chat» a todo el ancho (44 px); debajo, una hairline, la nota de captura asíncrona (nombre, email y WhatsApp opcional) y el correo como enlace cuando está configurado. Sin tarjeta.
+- **Floating bubble:** fija abajo a la derecha, 48 px de alto. Píldora de papel al 85 % con desenfoque y borde `rule`; dentro, un disco de acento de 36 px con el glifo de conversación y la etiqueta de 12 px. En móvil el disco crece a 48 px y la etiqueta se oculta; el nombre accesible sigue siendo «Abrir el chat». Sin sombra difusa: solo el inset del disco.
+- **States:** hover sube el borde a tinta al 25 % y cambia el fondo a `surface`; foco visible de 2 px con 3 px de separación; mientras carga, opacidad 70 % y cursor de progreso. Al abrir el panel la burbuja se retira; al minimizar vuelve y recupera el foco. Si Tawk no carga, una ficha de papel sobre la burbuja muestra el aviso y, cuando existe, el correo. La captura de datos y el ticket viven en Tawk.
+- **Never:** un segundo lanzador. El lanzador nativo de Tawk se oculta por CSS (`#min-widget`); el panel del chat conserva su marca de Tawk. La apariencia del panel se configura en Tawk con estos tokens.
 
 ### Signature: Conversation Ledger
 - **Shape:** cada fase abre con una regla de 1 px, su verbo y la entrega en mono a la derecha. Debajo, dos columnas Tú/Yo separadas por una hairline.
