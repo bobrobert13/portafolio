@@ -2,9 +2,10 @@
 /**
  * Cloudflare Pages Function: POST /api/contact
  *
- * Proxies the static contact form to Resend so the API key never ships to the
- * browser. The site stays fully static (`output: 'static'`); only this
- * function runs server-side, on Cloudflare Pages.
+ * Thin route: validates, rate-limits and honeypots, then delegates the
+ * Resend call to `../_lib/email.js` (single source of truth for sending).
+ * The site stays fully static (`output: 'static'`); only this function
+ * runs server-side, on Cloudflare Pages.
  *
  * Platform env (set in Cloudflare Pages → Settings → Environment variables;
  * see `.env.example`):
@@ -12,17 +13,24 @@
  *   CONTACT_FROM_EMAIL  optional, defaults to tecnologia@trebor-dev.com
  *                       (must be a verified sender domain in Resend)
  *   CONTACT_TO_EMAIL    optional, defaults to CONTACT_FROM_EMAIL
- *                       (inbox that receives messages; reply-to is the visitor)
  *
- * Abuse posture (defense in depth, all server-side):
+ * Why HTTPS instead of SMTP (nodemailer): SMTP needs raw TCP (`node:net`);
+ * Workers now polyfill it behind `nodejs_compat`, but it pulls a Node SMTP
+ * stack into the isolate, slower TLS handshakes and port filtering for
+ * marginal benefit over one `POST https://api.resend.com/emails`. The envs
+ * stay the same shape (key + from/to) whichever transport you pick.
+ *
+ * Abuse posture (server-side, defense in depth):
  * - method + JSON-only, 8 KB body cap
-- strict field validation (lengths, no CR/LF header injection)
+ * - strict field validation (lengths, no CR/LF header injection)
  * - honeypot field `website` (filled → fake 200, nothing sent)
  * - best-effort per-IP throttle inside the isolate (Cloudflare dashboard
  *   Rate Limiting rule on /api/contact remains the global guard)
  * - no CORS headers (same-origin only), generic errors, Idempotency-Key
  *   per send so retries never duplicate.
  */
+
+import { resolveMailEnv, sendContactEmail } from '../_lib/email.js';
 
 const MAX_BODY = 8 * 1024;
 
@@ -41,15 +49,6 @@ function json(body, status) {
 			'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
 		},
 	});
-}
-
-function escapeHtml(value) {
-	return value
-		.replaceAll('&', '&amp;')
-		.replaceAll('<', '&lt;')
-		.replaceAll('>', '&gt;')
-		.replaceAll('"', '&quot;')
-		.replaceAll("'", '&#39;');
 }
 
 function clientIp(request) {
@@ -80,8 +79,7 @@ export async function onRequestPost(request, env) {
 	const apiKey = env?.RESEND_API_KEY;
 	if (!apiKey) return json({ ok: false, error: 'unavailable' }, 503);
 
-	const fromEmail = (env.CONTACT_FROM_EMAIL ?? 'tecnologia@trebor-dev.com').trim();
-	const toEmail = (env.CONTACT_TO_EMAIL ?? fromEmail).trim();
+	const { fromEmail, toEmail } = resolveMailEnv(env);
 	if (!fromEmail || !toEmail) return json({ ok: false, error: 'unavailable' }, 503);
 
 	if (isRateLimited(clientIp(request))) {
@@ -118,35 +116,9 @@ export async function onRequestPost(request, env) {
 		return json({ ok: false, error: 'invalid' }, 400);
 	}
 
-	const subject = `Contacto · ${name}`.slice(0, 120);
-	const text = `${message}\n\n— ${name}`;
-	const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>— ${escapeHtml(name)}</p>`;
-
-	let upstream;
-	try {
-		upstream = await fetch('https://api.resend.com/emails', {
-			method: 'POST',
-			headers: {
-				Authorization: `Bearer ${apiKey}`,
-				'Content-Type': 'application/json',
-				'Idempotency-Key': crypto.randomUUID(),
-			},
-			body: JSON.stringify({
-				from: `Trebor <${fromEmail}>`,
-				to: [toEmail],
-				subject,
-				text,
-				html,
-			}),
-			signal: AbortSignal.timeout(10_000),
-		});
-	} catch {
-		return json({ ok: false, error: 'upstream' }, 502);
-	}
-
-	if (!upstream.ok) {
-		console.error('contact send failed', upstream.status);
-		return json({ ok: false, error: 'upstream' }, 502);
+	const result = await sendContactEmail(env, { name, message });
+	if (!result.ok) {
+		return json({ ok: false, error: result.status === 503 ? 'unavailable' : 'upstream' }, result.status);
 	}
 
 	return json({ ok: true }, 200);
