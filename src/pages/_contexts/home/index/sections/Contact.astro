@@ -56,8 +56,12 @@ const contactEmail = site.contactEmail;
 		<form
 			class="contact-form"
 			data-contact-form
+			data-endpoint="/api/contact"
 			data-email={contactEmail ?? ''}
 			data-status={copy.form.status}
+			data-sending={copy.form.sending}
+			data-sent={copy.form.sent}
+			data-error={copy.form.error}
 			data-unconfigured={copy.form.unconfigured}
 			action={contactEmail ? `mailto:${contactEmail}` : undefined}
 			method="post"
@@ -103,6 +107,16 @@ const contactEmail = site.contactEmail;
 					aria-live="polite"
 				></p>
 			</div>
+			<div class="contact-honeypot" aria-hidden="true">
+				<label for="contact-website">Website</label>
+				<input
+					id="contact-website"
+					name="website"
+					type="text"
+					autocomplete="off"
+					tabindex="-1"
+				/>
+			</div>
 			<div class="contact-field">
 				<label for="contact-message">{copy.form.messageLabel}</label>
 				<textarea
@@ -140,14 +154,18 @@ const contactEmail = site.contactEmail;
 	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
 	if (form) {
+		const endpoint = form.dataset.endpoint ?? '/api/contact';
 		const status = form.querySelector<HTMLElement>('[data-contact-status]');
 		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 		const email = form.dataset.email ?? '';
 		const statusMessage = form.dataset.status ?? '';
+		const sendingMessage = form.dataset.sending ?? '';
+		const sentMessage = form.dataset.sent ?? '';
+		const errorMessage = form.dataset.error ?? '';
 		const unconfigured = form.dataset.unconfigured ?? '';
 		const fields = Array.from(
 			form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
-		);
+		).filter((field) => field.name !== 'website');
 
 		const errorFor = (field: HTMLInputElement | HTMLTextAreaElement) =>
 			form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
@@ -191,34 +209,65 @@ const contactEmail = site.contactEmail;
 			event.preventDefault();
 		});
 
-		form.addEventListener('submit', (event) => {
+		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (!validateForm()) return;
-
-			if (!email) {
-				if (status) status.textContent = unconfigured;
-				return;
-			}
 
 			const data = new FormData(form);
 			const name = String(data.get('name') ?? '').trim();
 			const from = String(data.get('email') ?? '').trim();
 			const message = String(data.get('message') ?? '').trim();
-			const subject = `Contacto · ${name}`;
-			const body = `${message}\n\n— ${name} (${from})`;
+			const website = String(data.get('website') ?? '');
 
-			/* EmailJS is not wired yet: compose the email so the form is usable. */
-			window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-			if (status) status.textContent = statusMessage;
+			// Try the Resend-backed endpoint first. Only when it is not
+			// deployed (or not configured) do we fall back to the mailto
+			// composer, so the form never dead-ends.
+			let sent = false;
+			if (status) status.textContent = sendingMessage;
 			if (button) {
 				button.disabled = true;
 				button.setAttribute('aria-busy', 'true');
+			}
+
+			try {
+				const res = await fetch(endpoint, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ name, email: from, message, website }),
+					signal: AbortSignal.timeout(10_000),
+				});
+				sent = res.ok;
+				if (sent && status) status.textContent = sentMessage;
+				if (!sent) {
+					let code = '';
+					try {
+						code = (await res.json())?.error ?? '';
+					} catch {
+						// Non-JSON response (e.g. 404 html): treat as endpoint missing.
+					}
+					if (res.status === 404 || code === 'unavailable') {
+						throw new Error('unavailable');
+					}
+					if (status) status.textContent = errorMessage;
+				}
+			} catch {
+				if (!email) {
+					if (status) status.textContent = unconfigured;
+				} else {
+					const subject = `Contacto · ${name}`;
+					const body = `${message}\n\n— ${name} (${from})`;
+					window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+					if (status) status.textContent = statusMessage;
+				}
+			}
+
+			if (sent) {
+				form.reset();
 				dirty = false;
-				window.setTimeout(() => {
-					button.disabled = false;
-					button.removeAttribute('aria-busy');
-				}, 1600);
+			}
+			if (button) {
+				button.disabled = false;
+				button.removeAttribute('aria-busy');
 			}
 		});
 	}
@@ -235,6 +284,16 @@ const contactEmail = site.contactEmail;
 	.contact-field {
 		display: grid;
 		gap: 0.25rem;
+	}
+	.contact-honeypot {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.contact-field label {

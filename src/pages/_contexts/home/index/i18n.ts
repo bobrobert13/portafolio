@@ -218,6 +218,9 @@ const es = {
 			},
 			status:
 				'Se abrió tu cliente de correo con el mensaje. Si no, usa el enlace de abajo.',
+			sending: 'Enviando…',
+			sent: 'Mensaje enviado. Te respondo por correo.',
+			error: 'No se pudo enviar. Inténtalo de nuevo o escríbeme por correo.',
 			unconfigured: 'El envío no está configurado todavía.',
 			fallbackPrefix: 'O escríbeme a',
 		},
@@ -822,6 +825,9 @@ const en: HomeCopy = {
 			},
 			status:
 				'Your email client opened with the message. If it didn’t, use the link below.',
+			sending: 'Sending…',
+			sent: 'Message sent. I will reply by email.',
+			error: 'Could not send. Try again or write to me by email.',
 			unconfigured: 'Sending is not configured yet.',
 			fallbackPrefix: 'Or email me at',
 		},
