@@ -22,7 +22,7 @@ const es = {
   'a11y.nextSection': 'Siguiente sección',
   'footer.explore': 'Explorar',
   'footer.contact': 'Contacto',
-  'footer.tagline': 'Sitios estáticos, bilingües y sin ruido.',
+  'footer.tagline': 'Llevo productos de la idea a producción.',
   'footer.builtWith': 'Sin cookies ni rastreadores',
   'footer.rights': 'Todos los derechos reservados.',
 } as const;
@@ -47,7 +47,7 @@ const en: Record<UIKey, string> = {
   'a11y.nextSection': 'Next section',
   'footer.explore': 'Explore',
   'footer.contact': 'Contact',
-  'footer.tagline': 'Static, bilingual sites without the noise.',
+  'footer.tagline': 'I take products from idea to production.',
   'footer.builtWith': 'No cookies or trackers',
   'footer.rights': 'All rights reserved.',
 };
