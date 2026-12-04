@@ -75,8 +75,8 @@ const es = {
 		portraitAlt: 'Retrato provisional del autor',
 		stats: [
 			{ label: 'Años de experiencia', value: 'casi 5' },
-			{ label: 'Clientes y empresas', value: '9' },
-			{ label: 'Foco', value: 'Entrega' },
+			{ label: 'Empresas', value: '3' },
+			{ label: 'Proyectos', value: '10' },
 		],
 	},
 	manifesto: {
@@ -679,8 +679,8 @@ const en: HomeCopy = {
 		portraitAlt: 'Temporary author portrait',
 		stats: [
 			{ label: 'Years of experience', value: 'almost 5' },
-			{ label: 'Clients and companies', value: '9' },
-			{ label: 'Focus', value: 'Delivery' },
+			{ label: 'Companies', value: '3' },
+			{ label: 'Projects', value: '10' },
 		],
 	},
 	manifesto: {
