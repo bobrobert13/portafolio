@@ -16,7 +16,7 @@
  *
  * Abuse posture (defense in depth, all server-side):
  * - method + JSON-only, 8 KB body cap
- * - strict field validation (lengths, email shape, no CR/LF header injection)
+- strict field validation (lengths, no CR/LF header injection)
  * - honeypot field `website` (filled → fake 200, nothing sent)
  * - best-effort per-IP throttle inside the isolate (Cloudflare dashboard
  *   Rate Limiting rule on /api/contact remains the global guard)
@@ -25,7 +25,6 @@
  */
 
 const MAX_BODY = 8 * 1024;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Best-effort per-isolate throttle. Cloudflare isolates are short-lived, so
 // this is a bonus, not the global rate limit (dashboard rule covers that).
@@ -105,33 +104,23 @@ export async function onRequestPost(request, env) {
 		return json({ ok: true }, 200);
 	}
 
-	// Reject CR/LF in the raw values before any whitespace collapsing,
-	// so a crafted value can never smuggle extra mail headers.
+	// Reject CR/LF in the raw name before whitespace collapsing, so a
+	// crafted value can never smuggle extra mail headers.
 	const rawName = String(data.name ?? '');
-	const rawEmail = String(data.email ?? '');
-	if (/[\r\n]/.test(rawName) || /[\r\n]/.test(rawEmail)) {
+	if (/[\r\n]/.test(rawName)) {
 		return json({ ok: false, error: 'invalid' }, 400);
 	}
 
 	const name = rawName.trim().replace(/\s+/g, ' ');
-	const email = rawEmail.trim();
 	const message = String(data.message ?? '').trim().replaceAll('\0', '');
 
-	if (
-		!name ||
-		name.length > 100 ||
-		!email ||
-		email.length > 254 ||
-		!EMAIL_RE.test(email) ||
-		!message ||
-		message.length > 5000
-	) {
+	if (!name || name.length > 100 || !message || message.length > 5000) {
 		return json({ ok: false, error: 'invalid' }, 400);
 	}
 
 	const subject = `Contacto · ${name}`.slice(0, 120);
-	const text = `${message}\n\n— ${name} (${email})`;
-	const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>— ${escapeHtml(name)} (${escapeHtml(email)})</p>`;
+	const text = `${message}\n\n— ${name}`;
+	const html = `<p>${escapeHtml(message).replaceAll('\n', '<br>')}</p><p>— ${escapeHtml(name)}</p>`;
 
 	let upstream;
 	try {
@@ -145,7 +134,6 @@ export async function onRequestPost(request, env) {
 			body: JSON.stringify({
 				from: `Trebor <${fromEmail}>`,
 				to: [toEmail],
-				reply_to: email,
 				subject,
 				text,
 				html,

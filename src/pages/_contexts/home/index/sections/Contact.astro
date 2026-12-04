@@ -1,5 +1,5 @@
 ---
-import { site, type Locale } from '@/config';
+import { type Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
 interface Props {
@@ -8,7 +8,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = homeCopy[lang].contact;
-const contactEmail = site.contactEmail;
 ---
 
 <section
@@ -57,15 +56,10 @@ const contactEmail = site.contactEmail;
 			class="contact-form"
 			data-contact-form
 			data-endpoint="/api/contact"
-			data-email={contactEmail ?? ''}
-			data-status={copy.form.status}
 			data-sending={copy.form.sending}
 			data-sent={copy.form.sent}
 			data-error={copy.form.error}
-			data-unconfigured={copy.form.unconfigured}
-			action={contactEmail ? `mailto:${contactEmail}` : undefined}
 			method="post"
-			enctype="text/plain"
 		>
 			<div class="contact-field">
 				<label for="contact-name">{copy.form.nameLabel}</label>
@@ -83,27 +77,6 @@ const contactEmail = site.contactEmail;
 					id="contact-name-error"
 					data-error-for="name"
 					data-message={copy.form.errors.name}
-					aria-live="polite"
-				></p>
-			</div>
-			<div class="contact-field">
-				<label for="contact-email">{copy.form.emailLabel}</label>
-				<input
-					class="contact-input"
-					id="contact-email"
-					name="email"
-					type="email"
-					autocomplete="email"
-					placeholder={`${copy.form.emailPlaceholder}…`}
-					aria-describedby="contact-email-error"
-					spellcheck="false"
-					required
-				/>
-				<p
-					class="contact-error"
-					id="contact-email-error"
-					data-error-for="email"
-					data-message={copy.form.errors.email}
 					aria-live="polite"
 				></p>
 			</div>
@@ -139,14 +112,6 @@ const contactEmail = site.contactEmail;
 			<p class="contact-status" data-contact-status aria-live="polite"></p>
 		</form>
 
-		{
-			contactEmail && (
-				<p class="contact-fallback">
-					{copy.form.fallbackPrefix}{' '}
-					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-				</p>
-			)
-		}
 	</div>
 </section>
 
@@ -157,12 +122,9 @@ const contactEmail = site.contactEmail;
 		const endpoint = form.dataset.endpoint ?? '/api/contact';
 		const status = form.querySelector<HTMLElement>('[data-contact-status]');
 		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-		const email = form.dataset.email ?? '';
-		const statusMessage = form.dataset.status ?? '';
 		const sendingMessage = form.dataset.sending ?? '';
 		const sentMessage = form.dataset.sent ?? '';
 		const errorMessage = form.dataset.error ?? '';
-		const unconfigured = form.dataset.unconfigured ?? '';
 		const fields = Array.from(
 			form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
 		).filter((field) => field.name !== 'website');
@@ -215,13 +177,9 @@ const contactEmail = site.contactEmail;
 
 			const data = new FormData(form);
 			const name = String(data.get('name') ?? '').trim();
-			const from = String(data.get('email') ?? '').trim();
 			const message = String(data.get('message') ?? '').trim();
 			const website = String(data.get('website') ?? '');
 
-			// Try the Resend-backed endpoint first. Only when it is not
-			// deployed (or not configured) do we fall back to the mailto
-			// composer, so the form never dead-ends.
 			let sent = false;
 			if (status) status.textContent = sendingMessage;
 			if (button) {
@@ -233,38 +191,21 @@ const contactEmail = site.contactEmail;
 				const res = await fetch(endpoint, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ name, email: from, message, website }),
+					body: JSON.stringify({ name, message, website }),
 					signal: AbortSignal.timeout(10_000),
 				});
 				sent = res.ok;
-				if (sent && status) status.textContent = sentMessage;
-				if (!sent) {
-					let code = '';
-					try {
-						code = (await res.json())?.error ?? '';
-					} catch {
-						// Non-JSON response (e.g. 404 html): treat as endpoint missing.
-					}
-					if (res.status === 404 || code === 'unavailable') {
-						throw new Error('unavailable');
-					}
-					if (status) status.textContent = errorMessage;
+				if (sent) {
+					if (status) status.textContent = sentMessage;
+					form.reset();
+					dirty = false;
+				} else if (status) {
+					status.textContent = errorMessage;
 				}
 			} catch {
-				if (!email) {
-					if (status) status.textContent = unconfigured;
-				} else {
-					const subject = `Contacto · ${name}`;
-					const body = `${message}\n\n— ${name} (${from})`;
-					window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-					if (status) status.textContent = statusMessage;
-				}
+				if (status) status.textContent = errorMessage;
 			}
 
-			if (sent) {
-				form.reset();
-				dirty = false;
-			}
 			if (button) {
 				button.disabled = false;
 				button.removeAttribute('aria-busy');

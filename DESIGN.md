@@ -347,8 +347,8 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 
 ### Contact Form
 - **Shape:** tres campos de 40 px, etiquetas mono encima, radio 8 px y fondo `paper-band`; botón primario de 42 px.
-- **Behavior:** validación nativa y línea de estado `aria-live`. Intenta `POST /api/contact` (Cloudflare Function → Resend, desde `tecnologia@trebor-dev.com`); con timeout, feedback de envío en la línea de estado y `aria-busy` en el botón. Si el endpoint no existe o no está configurado (404/503/red), compone un `mailto:` con nombre, correo y mensaje; el enlace directo queda debajo y funciona sin JavaScript. Un honeypot invisible y la validación de servidor contienen el abuso.
-- **Scope:** ocupa la columna derecha de «Trabajemos juntos», sin tarjeta. Se renderiza siempre; sin `PUBLIC_CONTACT_EMAIL` ni Function configurada muestra el aviso de no configurado.
+- **Behavior:** validación nativa y línea de estado `aria-live`. Solo nombre y mensaje; `POST /api/contact` (Cloudflare Function → Resend, desde `tecnologia@trebor-dev.com`) con feedback básico (enviando/enviado/error), timeout y `aria-busy` en el botón. Un honeypot invisible y la validación de servidor contienen el abuso.
+- **Scope:** ocupa la columna derecha de «Trabajemos juntos», sin tarjeta.
 
 ### Signature: Conversation Ledger
 - **Shape:** cada fase abre con una regla de 1 px, su verbo y la entrega en mono a la derecha. Debajo, dos columnas Tú/Yo separadas por una hairline.
