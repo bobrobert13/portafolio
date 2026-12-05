@@ -217,7 +217,9 @@ const footerSections = [
 					</nav>
 
 					<div class="ml-auto flex items-center gap-4">
-						{!hideLocaleSwitcher && <LocaleSwitcher current={locale} path={path} />}
+						{site.showLocaleSwitcher && !hideLocaleSwitcher && (
+							<LocaleSwitcher current={locale} path={path} />
+						)}
 						<ThemeToggle label={t(locale, 'theme.toggle')} />
 						<a
 							class="hidden min-h-8 items-center gap-2 rounded-cta bg-accent px-3.5 py-[7px] text-xs font-bold text-accent-ink shadow-btn transition-[filter] duration-150 hover:brightness-105 sm:inline-flex"

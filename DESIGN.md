@@ -330,7 +330,7 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 ### Navigation
 - **Header:** 62 px de alto, fijo sobre las pantallas, fondo de papel al 85 % con desenfoque.
 - **Links:** 13 px, radio 6 px, texto apagado; hover con fondo de tinta al 5 % y texto tinta.
-- **Locale:** mono de 11 px separado por `/`; el idioma actual hereda el color de tinta y el resto queda sutil.
+- **Locale:** mono de 11 px separado por `/`; el idioma actual hereda el color de tinta y el resto queda sutil. Oculto mientras `site.showLocaleSwitcher` sea `false`: las rutas en inglés siguen construidas y enlazadas por `hreflang`, pero la cabecera no ofrece el cambio.
 - **Theme toggle:** círculo de 32 px con borde `rule`.
 
 ### Signature: Shelf Grid

@@ -19,6 +19,12 @@ export const site = {
   author: 'Robert Caraballo',
   url: env.siteUrl,
   contactEmail: env.contactEmail,
+  /**
+   * Language switcher in the header. Off while the English copy is under
+   * review: the English routes stay built and linked by `hreflang`, but the
+   * header offers no way to switch.
+   */
+  showLocaleSwitcher: false,
   /** Tawk.to live chat. The property and widget ids are public. */
   chat: {
     propertyId: '6b133afe69c4513d07916d08',

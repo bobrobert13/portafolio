@@ -171,6 +171,10 @@ pantallas apiladas y el enlace al chat alojado siguen disponibles.
   Vue. `localePath('es')` devuelve `/`; `localePath('en', 'projects')` devuelve
   `/en/projects/`. `astro:i18n` se reserva para código exclusivo de Astro.
 - `BaseLayout` es el único lugar que escribe canonical, alternates y `x-default`.
+- `site.showLocaleSwitcher` (en `src/config/site.ts`) decide si la cabecera
+  muestra el selector de idioma. Con `false`, `/en/` sigue construido, canonical,
+  `hreflang` y `og:locale` no cambian, pero no hay control visible para cambiar de
+  idioma; volver a `true` es el único cambio necesario.
 
 Añadir una página exige cuatro cambios coordinados: el slice con su `Page.astro`,
 `sections/` e `i18n.ts`; la ruta por defecto en `src/pages/<page>/`; la ruta en
