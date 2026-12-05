@@ -1,6 +1,6 @@
 ---
 name: Trebor Portfolio
-description: Portafolio editorial técnico, bilingüe y estático.
+description: Portafolio editorial técnico, en español y estático.
 colors:
   paper: "#eedfc7"
   paper-band: "#e6d3b4"
@@ -316,7 +316,7 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 
 ### Experience Chapter
 - **Shape:** cabecera de capítulo con folio mono, placa de logo de 48 px, nombre en `panel-title-lg`, metadato mono y una frase de contexto.
-- **Count:** número de proyectos en mono a la derecha, en singular (`Proyecto`/`Project`) cuando el capítulo tiene uno; el folio del capítulo y el conteo global son decorativos.
+- **Count:** número de proyectos en mono a la derecha, en singular (`Proyecto`) cuando el capítulo tiene uno; el folio del capítulo y el conteo global son decorativos.
 - **Privacy:** una sola nota mono de 11 px bajo la descripción: repositorios privados y equipos de hasta dos personas. No se repite por proyecto.
 - **Height:** el capítulo crece con su contenido; nunca fija alto ni scrollea por dentro.
 - **Separation:** hairline de 1 px sobre cada empresa y 40 px de aire arriba.
@@ -330,7 +330,6 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 ### Navigation
 - **Header:** 62 px de alto, fijo sobre las pantallas, fondo de papel al 85 % con desenfoque.
 - **Links:** 13 px, radio 6 px, texto apagado; hover con fondo de tinta al 5 % y texto tinta.
-- **Locale:** mono de 11 px separado por `/`; el idioma actual hereda el color de tinta y el resto queda sutil. Oculto mientras `site.showLocaleSwitcher` sea `false`: las rutas en inglés siguen construidas y enlazadas por `hreflang`, pero la cabecera no ofrece el cambio.
 - **Theme toggle:** círculo de 32 px con borde `rule`.
 
 ### Signature: Shelf Grid

@@ -1,8 +1,13 @@
 # ADR-0006: Landing en la raíz y apex canónico
 
+> Nota editorial (2026-12-05): ADR-0009 reemplaza la parte bilingüe de este
+> ADR —mueren `/en/`, el alias `/es/`, `localePath`, `prefixDefaultLocale`,
+> el sitemap `/` + `/en/` y `x-default`—. Siguen vigentes el apex canónico
+> y el 301 de `www` al apex. El cuerpo siguiente se conserva como historia.
+
 ## Estado
 
-Aceptado
+Reemplazado por ADR-0009 (2026-12-05) en la parte bilingüe; el apex canónico y el 301 de `www` al apex siguen vigentes.
 
 ## Fecha
 

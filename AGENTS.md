@@ -1,6 +1,6 @@
 # trebor-portfolio
 
-Static, bilingual (Spanish default) personal portfolio. Astro renders every route
+Static, Spanish-only personal portfolio. Astro renders every route
 at build time; Vue components are authored as server-rendered markup and only get
 JavaScript when a `client:*` directive is explicitly added.
 
@@ -66,12 +66,12 @@ these vendored support files; that is expected.
 1. Build with a real HTTPS URL: `PUBLIC_SITE_URL=https://... npm run build`
    (PowerShell: `$env:PUBLIC_SITE_URL='https://...'; npm run build`).
 2. For rendered evidence, run `npm run preview` in the background and audit
-   `/` and `/en/`. Use `web-quality-audit`/Lighthouse for measurement and
+   `/`. Use `web-quality-audit`/Lighthouse for measurement and
    `accessibility-audit` for WCAG-EM sampling.
 3. Security pass: `npm audit --audit-level=high`, `npm audit signatures`, then
    `web-security-review`, `secrets-scan` and `sca-audit`.
 4. Verify `dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html`,
-   `dist/og/{es,en}.jpg` and `dist/_headers` before publishing.
+  `dist/og/es.jpg` and `dist/_headers` before publishing.
 5. Report findings with evidence, `file:line`, severity and remediation. Do not
    run a fix skill against a finding that has not been reproduced.
 6. AccessLint's live tiers need a debuggable Chrome. If its CLI cannot attach,
@@ -105,15 +105,13 @@ search is faster and free for those.
 src/
 ├── config/                  # single import surface: env + site config
 │   ├── env.ts               # typed values from astro:env/client + import.meta.env
-│   ├── site.ts              # locales, defaultLocale, site meta, route paths
-│   └── index.ts             # barrel: `import { site, locales, type Locale } from '@/config'`
+│   ├── site.ts              # site meta, route paths
+│   └── index.ts             # barrel: `import { site } from '@/config'`
 ├── i18n/
-│   ├── ui.ts                # shared chrome strings, typed UIKey + t()
-│   └── utils.ts             # isLocale, getLocaleFromPath, localePath, alternateLocale
+│   └── ui.ts                # shared chrome strings, typed UIKey + t()
 ├── infra/                   # shared, context-agnostic
-│   ├── components/          # BaseButton.vue, LocaleSwitcher.vue, ThemeToggle.astro
-│   ├── composables/         # useI18n()
-│   ├── layouts/             # BaseLayout.astro (html/head/meta/hreflang/header/footer)
+│   ├── components/          # BaseButton.vue, ThemeToggle.astro
+│   ├── layouts/             # BaseLayout.astro (html/head/meta/canonical/header/footer)
 │   └── styles/
 │       ├── global.css       # entry: tailwind + theme + base + slides + utilities
 │       ├── theme.css        # @theme tokens (colors, fonts, radii, shadows) + light/dark overrides
@@ -121,14 +119,12 @@ src/
 │       ├── slides.css       # stacked full-page sticky sheets
 │       └── utilities.css    # @utility page-container, skip-link
 └── pages/
-    ├── index.astro          # `/` (landing en español)
-    ├── en/…                 # rutas en inglés
-    ├── es/index.astro       # `/es/` → `/` (alias 301 / fallback)
+    ├── index.astro          # `/` (landing)
     └── _contexts/           # ignored by the router: bounded contexts, vertical slices
         └── home/index/
             ├── Page.astro     # slice root: BaseLayout + sections
             ├── sections/      # slice-private sections
-            └── i18n.ts        # slice copy for every locale
+            └── i18n.ts        # slice copy (Spanish)
 ```
 
 ### Bounded contexts and vertical slices
@@ -137,35 +133,24 @@ src/
   of the route table.
 - A **page slice** is `<context>/<page>/` and owns everything only it needs:
   `Page.astro`, its sections, and its `i18n.ts`.
-- Route files in `src/pages/` (root) and `src/pages/en/` are wiring only — they
-  import the slice and pass the locale. Never put page markup there.
+- Route files in `src/pages/` are wiring only — they import the slice.
+  Never put page markup there.
 
 Adding a page `projects` in the `portfolio` context:
 
 1. `src/pages/_contexts/portfolio/projects/Page.astro` + `sections/` + `i18n.ts`
-2. `src/pages/projects/index.astro` → `<ProjectsPage lang="es" />`
-3. `src/pages/en/projects/index.astro` → `<ProjectsPage lang="en" />`
+2. `src/pages/projects/index.astro` → `<ProjectsPage />`
 
-`/es/projects/` is a 301 alias (`_redirects`/`vercel.json`), not a route file.
+## Copy (Spanish only)
 
-A page must exist at the root (Spanish) **and** under `en/`; a one-locale page
-silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
-
-## i18n
-
-- Routing: `prefixDefaultLocale: false`, so Spanish lives at `/` and English at
-  `/en/`; `/es/...` is a 301 alias handled by the host, with a meta-refresh
-  fallback in `src/pages/es/index.astro`.
-- Shared chrome strings (header, footer, a11y) live in `src/i18n/ui.ts`; page copy
-  lives in the slice's `i18n.ts`, typed as `Record<Locale, Copy>`.
-- Never hardcode user-visible text in `.astro` or `.vue`; never add a locale
-  without updating `locales`, the root/`en/` page tree and every
-  `Record<Locale, …>` map (the compiler points at the gaps).
-- URLs: build them with `localePath(locale, path)` (pure, works in Astro and Vue).
-  `localePath('es')` is `/`; `localePath('en', 'projects')` is `/en/projects/`.
-  Reserve `astro:i18n` helpers for Astro-only code.
-- `BaseLayout` emits canonical, `hreflang` alternates and `x-default`; keep it the
-  only place that writes document metadata.
+- The site has a single language: Spanish. There are no `/en/` or `/es/`
+  routes and no locale routing in `astro.config.mjs`.
+- Shared chrome strings (header, footer, a11y) live in `src/i18n/ui.ts`,
+  resolved with `t(key)`; page copy lives in the slice's `i18n.ts` as a
+  single `homeCopy` object typed from the Spanish copy.
+- Never hardcode user-visible text in `.astro` or `.vue`.
+- `BaseLayout` emits the canonical link (no `hreflang` alternates, no
+  `x-default`); keep it the only place that writes document metadata.
 
 ## Vue conventions
 
@@ -176,9 +161,8 @@ silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
   slices. A component used by one slice belongs in that slice.
 - Do **not** add `client:*` unless the component needs browser interactivity.
   Without it Vue renders to HTML with zero JavaScript shipped.
-- Locale inside Vue: `useI18n(locale)` from `src/infra/composables/useI18n.ts`
-  (`t()`), plus `localePath()` for links. Never read the URL to infer the locale
-  inside an island — pass it as a prop.
+- Vue islands have no locale: they render the same Spanish copy as the rest
+  of the page. Never read the URL to infer a locale inside an island.
 
 ## Styling (Tailwind 4)
 
@@ -196,9 +180,9 @@ silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
 
 ## Config and environment variables
 
-- `astro.config.mjs` declares the `astro:env` schema, i18n routing and
-  integrations; it reads `.env` through Vite's `loadEnv` (config is evaluated
-  before `import.meta.env` exists).
+- `astro.config.mjs` declares the `astro:env` schema and integrations; it reads
+  `.env` through Vite's `loadEnv` (config is evaluated before
+  `import.meta.env` exists).
 - Add a variable in three places: schema in `astro.config.mjs`, entry in
   `.env.example`, re-export in `src/config/env.ts`. Consume it from `@/config`,
   never from `import.meta.env` or `astro:env` directly in pages.
@@ -211,14 +195,13 @@ silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
   (`.env.example` excepted).
 - Ask before adding a dependency or integration (static site; bundle size is the
   constraint).
-- Site copy is Spanish and English; ask before adding a third locale.
+- Site copy is Spanish only.
 
 ## Verification
 
 - Any change: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build` must pass
   (PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`), then
-  check the rendered page for **both** locales in the dev server (`/`, `/en/`),
-  not just the source.
+  check the rendered page in the dev server (`/`), not just the source.
 - Zero-JS rule: the built HTML must contain no `client:*` hydration scripts unless
   a component genuinely needs them. The home ships small non-hydrating scripts
   only: theme toggle, slide navigation and section-local effects (the company
@@ -232,7 +215,7 @@ silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
 - `DESIGN.md` — visual system in the DESIGN.md format: tokens, typography, layout,
   depth, shapes, components and guardrails. Tokens are normative.
 - `docs/system-design.md` — current architecture: module boundaries, rendering,
-  i18n, tokens, configuration, failure modes and verification.
+  language, tokens, configuration, failure modes and verification.
 - `docs/decisions/` — ADRs for the decisions that shape the architecture. Read the
   relevant ADR before changing a boundary; write a new one to supersede it.
 
@@ -240,7 +223,6 @@ silently breaks the language switcher and hreflang. `/es/...` is a 301 alias.
 
 Full documentation: https://docs.astro.build
 
-- [i18n routing](https://docs.astro.build/en/guides/internationalization/)
 - [Environment variables / `astro:env`](https://docs.astro.build/en/guides/environment-variables/)
 - [Vue integration](https://docs.astro.build/en/guides/integrations-guide/vue/)
 - [Astro components](https://docs.astro.build/en/basics/astro-components/)

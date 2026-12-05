@@ -1,6 +1,6 @@
 # trebor-portfolio
 
-Portafolio personal bilingüe (español por defecto, inglés) construido con Astro.
+Portafolio personal en español construido con Astro.
 El sitio se genera por completo en el build y se sirve como archivos estáticos: no
 hay servidor de aplicación ni base de datos.
 
@@ -12,7 +12,7 @@ cp .env.example .env   # necesario para el build de producción
 npm run dev            # http://localhost:4321
 ```
 
-Abre `/` (español) o `/en/` (inglés). `/es/` redirige a `/`.
+Abre `/` en el servidor de desarrollo.
 
 ## Comandos
 
@@ -38,31 +38,28 @@ cuándo usar cada una y el flujo de auditoría.
 - Vue 3 vía `@astrojs/vue`, sin directivas `client:*`
 - TypeScript estricto, alias `@/*` → `src/*`
 - Tailwind CSS 4 vía `@tailwindcss/vite`, configurado en CSS
-- Sin content collections, router, Pinia ni librería i18n
+- Sin content collections, router, Pinia ni librería i18n; sin rutas por idioma
 
 ## Estructura
 
 ```
 src/
-├── config/                  # entorno tipado, locales, sitio y rutas
-├── i18n/                    # chrome compartido (t()) y helpers de URL
+├── config/                  # entorno tipado, sitio y rutas
+├── i18n/                    # chrome compartido (t())
 ├── infra/                   # componentes, layout, scripts y estilos
 └── pages/
-    ├── index.astro          # / (landing en español)
-    ├── en/                  # cableado de rutas en inglés
-    ├── es/index.astro       # /es/ → / (alias 301 / fallback)
+    ├── index.astro          # / (landing)
     └── _contexts/           # slices de página, fuera del router
         └── home/index/      # Page.astro, sections/ e i18n.ts
 ```
 
 Los slices de página viven bajo `src/pages/_contexts/`. Los archivos de
-`src/pages/` (raíz) y `src/pages/en/` solo importan el slice y le pasan el locale.
-`src/infra/` no importa páginas; un componente usado por un solo slice vive en ese
-slice.
+`src/pages/` (raíz) solo importan el slice. `src/infra/` no importa páginas;
+un componente usado por un solo slice vive en ese slice.
 
 ## Arquitectura
 
-El diseño completo —capas, reglas de dependencia, renderizado, i18n, tokens,
+El diseño completo —capas, reglas de dependencia, renderizado, idioma, tokens,
 configuración, degradación y verificación— está en
 [`docs/system-design.md`](docs/system-design.md).
 
@@ -75,6 +72,7 @@ Las decisiones y sus alternativas están en
 - [0004 — Mejora progresiva y cero hidratación](docs/decisions/0004-progressive-enhancement.md)
 - [0005 — Tailwind 4 CSS-first con tokens](docs/decisions/0005-tokens-css-first.md)
 - [0006 — Landing en la raíz y apex canónico](docs/decisions/0006-landing-en-la-raiz-y-apex-canonico.md)
+- [0009 — Sitio en un solo idioma](docs/decisions/0009-sitio-en-un-solo-idioma.md)
 
 La referencia visual medida está en
 [`docs/visual-reference.md`](docs/visual-reference.md).
@@ -85,7 +83,7 @@ Todas las variables son públicas y se resuelven en el build:
 
 | Variable | Uso |
 |---|---|
-| `PUBLIC_SITE_URL` | URL absoluta para canonical, hreflang, sitemap y OG. Obligatoria en el build y `https://` en producción |
+| `PUBLIC_SITE_URL` | URL absoluta para canonical, sitemap y OG. Obligatoria en el build y `https://` en producción |
 | `PUBLIC_SITE_NAME` | Marca mostrada en cabecera, pie, `og:site_name` y `WebSite` |
 | `PUBLIC_CONTACT_EMAIL` | Enlaces `mailto:` y formulario; sin ella, los CTAs van a `#contacto` |
 
@@ -101,16 +99,14 @@ PUBLIC_SITE_URL=https://trebor-dev.com npm run build
 
 En PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`.
 
-Después revisa `/`, `/en/` y el fallback `/es/` en el servidor de desarrollo.
-Comprueba también que
-`dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html` y `dist/og/{es,en}.jpg`
+Después revisa `/` en el servidor de desarrollo. Comprueba también que
+`dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html` y `dist/og/es.jpg`
 existen, y que el JSON-LD del HTML parsea. No hay CI, tests, linter ni
 `astro check`; el build es la validación. El HTML construido no debe contener
 scripts de hidratación de Vue.
 
 ## Despliegue
 
-- `public/_headers` y `public/_redirects` cubren Netlify y Cloudflare Pages.
-- `vercel.json` cubre Vercel (redirects de `/es/`, cabeceras y cache).
-- En nginx hay que replicar esas cabeceras y el 301 de `/es/` a `/`; el salto de
+- `public/_headers` cubre Netlify y Cloudflare Pages.
+- En nginx hay que replicar esas cabeceras; el salto de
   `www` al apex es una Redirect Rule de Cloudflare.
