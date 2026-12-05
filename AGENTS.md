@@ -78,6 +78,27 @@ these vendored support files; that is expected.
    fall back to Lighthouse/axe plus manual keyboard and screen-reader checks;
    automated passes are not manual coverage.
 
+### Knowledge graph (graphify)
+
+`/graphify` turns the repo into a queryable knowledge graph. Use it when the
+question is structural — how docs, ADRs and code cross-reference, which communities
+exist, what bridges them — not for ordinary "where is X defined" lookups; a plain
+search is faster and free for those.
+
+- Build once from the repo root: `/graphify .`. Code is extracted structurally
+  (AST, no LLM); docs and images cost tokens. Semantic extraction uses Gemini only
+  if `GEMINI_API_KEY`/`GOOGLE_API_KEY` is set, otherwise the host agent is the LLM.
+- Outputs land in `graphify-out/` (`graph.html`, `GRAPH_REPORT.md`, `graph.json`)
+  and are **generated artifacts**: reproducible with `/graphify .`, rewritten whole
+  on every run, so they are not committed. `graphify-out/` stays in `.gitignore`
+  (see Boundaries).
+- Re-run with `/graphify . --update` (only new/changed files); query an existing
+  graph with `/graphify query "<question>"` without rebuilding.
+- Share findings by pasting the report sections (God Nodes, Surprising Connections,
+  Suggested Questions) into an issue or a `docs/` note — not by versioning the folder.
+- Run the pipeline from the project root so `graphify-out/` lands beside `.gitignore`;
+  never point it at `dist/`, `node_modules/` or `.astro/`.
+
 ## Architecture
 
 ```
