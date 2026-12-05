@@ -2,44 +2,36 @@
 import '@/infra/styles/global.css';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import ChatBubble from '@/infra/components/ChatBubble.astro';
-import LocaleSwitcher from '@/infra/components/LocaleSwitcher.vue';
 import ThemeToggle from '@/infra/components/ThemeToggle.astro';
-import { defaultLocale, locales, site, type Locale } from '@/config';
-import { alternateLocale, localePath } from '@/i18n/utils';
+import { site } from '@/config';
 import { t } from '@/i18n/ui';
 
 interface Props {
-	locale: Locale;
 	title: string;
 	description: string;
-	/** Route path without the locale prefix, e.g. `''` or `'projects'`. */
+	/** Route path, e.g. `''` for `/` or `'prototipos/influencias-a'`. */
 	path?: string;
 	/** Keeps error pages out of the index and drops their canonical metadata. */
 	noindex?: boolean;
-	/** Hides the language switcher on pages with no translation. */
-	hideLocaleSwitcher?: boolean;
 	/** Page entity for JSON-LD. The home is a profile page. */
 	schemaType?: 'WebPage' | 'ProfilePage';
 }
 
 const {
-	locale,
 	title,
 	description,
 	path = '',
 	noindex = false,
 	schemaType = 'WebPage',
-	hideLocaleSwitcher = false,
 } = Astro.props;
 
-const absoluteUrl = (localeCode: Locale) =>
-	new URL(localePath(localeCode, path), `${site.url}/`).href;
+const toAbsoluteUrl = (routePath: string) => {
+	const clean = routePath.replace(/^\/+|\/+$/g, '');
+	return new URL(clean ? `/${clean}/` : '/', `${site.url}/`).href;
+};
 
-const canonical = absoluteUrl(locale);
-const ogLocales: Record<Locale, string> = { es: 'es_ES', en: 'en_US' };
-const ogImage = new URL(`/og/${locale}.jpg`, `${site.url}/`).href;
-const ogLocale = ogLocales[locale];
-const alternateOgLocale = ogLocales[alternateLocale(locale)];
+const canonical = toAbsoluteUrl(path);
+const ogImage = new URL('/og/es.jpg', `${site.url}/`).href;
 const ogImageObject = {
 	'@type': 'ImageObject',
 	url: ogImage,
@@ -56,7 +48,7 @@ const jsonLd = {
 			name: site.name,
 			alternateName: site.author,
 			description,
-			inLanguage: locale,
+			inLanguage: 'es',
 			publisher: { '@id': `${site.url}/#person` },
 		},
 		{
@@ -64,7 +56,7 @@ const jsonLd = {
 			'@id': `${site.url}/#person`,
 			name: site.author,
 			alternateName: site.name,
-			jobTitle: locale === 'es' ? 'Desarrollador web' : 'Web developer',
+			jobTitle: 'Desarrollador web',
 			url: `${site.url}/`,
 			image: ogImageObject,
 			...(site.contactEmail ? { email: site.contactEmail } : {}),
@@ -83,7 +75,7 @@ const jsonLd = {
 			url: canonical,
 			name: title,
 			description,
-			inLanguage: locale,
+			inLanguage: 'es',
 			isPartOf: { '@id': `${site.url}/#website` },
 			primaryImageOfPage: ogImageObject,
 			...(schemaType === 'ProfilePage'
@@ -95,8 +87,8 @@ const jsonLd = {
 		},
 	],
 };
-const localeHome = localePath(locale);
-const sectionHref = (hash: string) => `${localeHome}#${hash}`;
+const homeHref = '/';
+const sectionHref = (hash: string) => `/#${hash}`;
 const contactHref = sectionHref('contacto');
 const year = new Date().getFullYear();
 
@@ -108,13 +100,13 @@ const navItems = [
 ];
 
 const footerSections = [
-	{ key: 'nav.home' as const, href: localeHome },
+	{ key: 'nav.home' as const, href: homeHref },
 	...navItems,
 ];
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<script is:inline>
@@ -148,14 +140,7 @@ const footerSections = [
 				/>
 			)
 		}
-		{!noindex && <link rel="canonical" href={canonical} />}
-		{
-			!noindex &&
-			locales.map((code) => (
-				<link rel="alternate" hreflang={code} href={absoluteUrl(code)} />
-			))
-		}
-		{!noindex && <link rel="alternate" hreflang="x-default" href={absoluteUrl(defaultLocale)} />}
+	{!noindex && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -164,8 +149,7 @@ const footerSections = [
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		{!noindex && <meta property="og:url" content={canonical} />}
-		<meta property="og:locale" content={ogLocale} />
-		<meta property="og:locale:alternate" content={alternateOgLocale} />
+	<meta property="og:locale" content="es_ES" />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
@@ -187,14 +171,14 @@ const footerSections = [
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<div class="site-frame flex flex-1 flex-col">
-			<a class="skip-link" href="#main">{t(locale, 'a11y.skipToContent')}</a>
+			<a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
 			<div class="scroll-blur" aria-hidden="true"></div>
 
 			<header class="site-header sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
 				<div class="flex h-[62px] items-center gap-3 px-[1.125rem] md:gap-5 md:px-6 lg:px-11">
 					<a
 						class="text-[17px] font-bold tracking-[-0.5px]"
-						href={localeHome}
+						href={homeHref}
 						translate="no"
 					>
 						{site.name}
@@ -202,7 +186,7 @@ const footerSections = [
 
 					<nav
 						class="hidden items-center gap-0.5 md:flex"
-						aria-label={t(locale, 'a11y.mainNav')}
+						aria-label={t('a11y.mainNav')}
 					>
 						{
 							navItems.map((item) => (
@@ -210,22 +194,19 @@ const footerSections = [
 									class="rounded-nav px-2.5 py-[7px] text-[13px] text-muted transition-colors hover:bg-ink/5 hover:text-ink"
 									href={item.href}
 								>
-									{t(locale, item.key)}
+									{t(item.key)}
 								</a>
 							))
 						}
 					</nav>
 
 					<div class="ml-auto flex items-center gap-4">
-						{site.showLocaleSwitcher && !hideLocaleSwitcher && (
-							<LocaleSwitcher current={locale} path={path} />
-						)}
-						<ThemeToggle label={t(locale, 'theme.toggle')} />
+						<ThemeToggle label={t('theme.toggle')} />
 						<a
 							class="hidden min-h-8 items-center gap-2 rounded-cta bg-accent px-3.5 py-[7px] text-xs font-bold text-accent-ink shadow-btn transition-[filter] duration-150 hover:brightness-105 sm:inline-flex"
 							href={contactHref}
 						>
-							{t(locale, 'cta.contact')}
+							{t('cta.contact')}
 							<ArrowIcon class="size-3.5 shrink-0" />
 						</a>
 					</div>
@@ -234,14 +215,14 @@ const footerSections = [
 				<noscript>
 					<nav
 						class="px-[1.125rem] pb-3 md:hidden"
-						aria-label={t(locale, 'a11y.mainNav')}
+						aria-label={t('a11y.mainNav')}
 					>
 						<ul class="flex flex-wrap gap-x-4 gap-y-2 text-[13px]" role="list">
 							{
 								navItems.map((item) => (
 									<li>
 										<a class="text-muted hover:text-ink" href={item.href}>
-											{t(locale, item.key)}
+											{t(item.key)}
 										</a>
 									</li>
 								))
@@ -261,22 +242,22 @@ const footerSections = [
 						class="grid grid-cols-2 gap-x-5 gap-y-10 pb-11 md:gap-8 md:pb-14 lg:grid-cols-[1.15fr_1fr_1fr]"
 					>
 						<div class="col-span-2 md:col-span-1">
-							<a class="text-[17px] font-bold tracking-[-0.5px]" href={localeHome} translate="no">
+							<a class="text-[17px] font-bold tracking-[-0.5px]" href={homeHref} translate="no">
 								{site.name}
 							</a>
 							<p class="mt-3.5 max-w-56 text-[13px] leading-relaxed text-muted">
-								{t(locale, 'footer.tagline')}
+								{t('footer.tagline')}
 							</p>
 						</div>
 
-						<nav aria-label={t(locale, 'a11y.footerNav')}>
-							<h2 class="mb-4.5 text-sm font-semibold">{t(locale, 'footer.explore')}</h2>
+						<nav aria-label={t('a11y.footerNav')}>
+							<h2 class="mb-4.5 text-sm font-semibold">{t('footer.explore')}</h2>
 							<ul class="space-y-3 text-[13px] text-muted" role="list">
 								{
 									footerSections.map((item) => (
 										<li>
 											<a class="transition-colors hover:text-ink" href={item.href}>
-												{t(locale, item.key)}
+												{t(item.key)}
 											</a>
 										</li>
 									))
@@ -285,11 +266,11 @@ const footerSections = [
 						</nav>
 
 						<div>
-							<h2 class="mb-4.5 text-sm font-semibold">{t(locale, 'footer.contact')}</h2>
+							<h2 class="mb-4.5 text-sm font-semibold">{t('footer.contact')}</h2>
 							<ul class="space-y-3 text-[13px] text-muted" role="list">
 								<li>
 									<a class="transition-colors hover:text-ink" href={contactHref}>
-										{t(locale, 'cta.contact')}
+										{t('cta.contact')}
 									</a>
 								</li>
 								{
@@ -311,13 +292,13 @@ const footerSections = [
 					<div
 						class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle md:flex-row md:items-center md:justify-between md:pb-6 md:pe-40"
 					>
-						<p>© {year} {site.author}. {t(locale, 'footer.rights')}</p>
-						<p>{t(locale, 'footer.builtWith')}</p>
+						<p>© {year} {site.author}. {t('footer.rights')}</p>
+						<p>{t('footer.builtWith')}</p>
 					</div>
 				</div>
 			</footer>
 		</div>
 
-		<ChatBubble locale={locale} />
+		<ChatBubble />
 	</body>
 </html>

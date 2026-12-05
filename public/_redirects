@@ -1,7 +1,0 @@
-# Spanish lives at the root. /es/ is a permanent alias for hosts that read
-# _redirects (Netlify, Cloudflare Pages); the `!` forces it over the
-# dist/es/index.html fallback. Other hosts fall back to that meta refresh.
-# www -> apex is handled by a Cloudflare Redirect Rule, not here.
-/es/  /  301!
-/es  /  301!
-/es/*  /:splat  301!

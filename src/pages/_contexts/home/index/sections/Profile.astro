@@ -1,14 +1,9 @@
 ---
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
-import { site, type Locale } from '@/config';
+import { site } from '@/config';
 import { homeCopy } from '../i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang];
+const copy = homeCopy;
 const about = copy.about;
 const profile = copy.profile;
 const contactHref = site.contactEmail

@@ -1,15 +1,10 @@
 ---
 import BaseButton from '@/infra/components/BaseButton.vue';
 import ChatIcon from '@/infra/components/ChatIcon.astro';
-import { site, type Locale } from '@/config';
+import { site } from '@/config';
 import { homeCopy } from '../i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang].contact;
+const copy = homeCopy.contact;
 ---
 
 <section

@@ -7,7 +7,7 @@ const resolvedSiteUrl =
 
 if (!resolvedSiteUrl) {
   throw new Error(
-    'PUBLIC_SITE_URL is required for production builds: canonical, hreflang and sitemap depend on it.',
+    'PUBLIC_SITE_URL is required for production builds: canonical and sitemap depend on it.',
   );
 }
 

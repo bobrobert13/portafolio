@@ -1,13 +1,7 @@
 ---
-import type { Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang].manifesto;
+const copy = homeCopy.manifesto;
 ---
 
 <section

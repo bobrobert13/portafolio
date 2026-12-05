@@ -2,7 +2,7 @@
 import BaseLayout from '@/infra/layouts/BaseLayout.astro';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import { t } from '@/i18n/ui';
-import { site, type Locale } from '@/config';
+import { site } from '@/config';
 import Hero from './sections/Hero.astro';
 import Profile from './sections/Profile.astro';
 import BuildProcess from './sections/BuildProcess.astro';
@@ -13,39 +13,33 @@ import Quotes from './sections/Quotes.astro';
 import Contact from './sections/Contact.astro';
 import { homeCopy } from './i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang];
+const copy = homeCopy;
 ---
 
 <BaseLayout
-	locale={lang}
 	title={`${site.author} · ${copy.meta.title}`}
 	description={copy.meta.description}
 	schemaType="ProfilePage"
 >
 	<div class="slide-stack">
-		<div class="slide"><Hero lang={lang} /></div>
-		<div class="slide"><Profile lang={lang} /></div>
-		<div class="slide"><BuildProcess lang={lang} /></div>
-		<div class="slide slide--tall"><Projects lang={lang} /></div>
-		<div class="slide"><Tools lang={lang} /></div>
-		<div class="slide"><Manifesto lang={lang} /></div>
-		<div class="slide"><Quotes lang={lang} /></div>
-		<div class="slide"><Contact lang={lang} /></div>
+		<div class="slide"><Hero /></div>
+		<div class="slide"><Profile /></div>
+		<div class="slide"><BuildProcess /></div>
+		<div class="slide slide--tall"><Projects /></div>
+		<div class="slide"><Tools /></div>
+		<div class="slide"><Manifesto /></div>
+		<div class="slide"><Quotes /></div>
+		<div class="slide"><Contact /></div>
 	</div>
 	<button
 		type="button"
 		data-section-nav
-		data-label-next={t(lang, 'a11y.nextSection')}
-		data-label-top={t(lang, 'a11y.backToTop')}
-		aria-label={t(lang, 'a11y.nextSection')}
+		data-label-next={t('a11y.nextSection')}
+		data-label-top={t('a11y.backToTop')}
+		aria-label={t('a11y.nextSection')}
 		aria-hidden="true"
 		tabindex="-1"
-		title={t(lang, 'a11y.nextSection')}
+		title={t('a11y.nextSection')}
 		class="section-nav group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-line bg-page/85 py-1.5 pe-1.5 ps-3.5 text-ink opacity-0 translate-y-2 pointer-events-none backdrop-blur-md transition-[opacity,transform] duration-300 hover:border-ink/25 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 	>
 		<span
@@ -224,9 +218,9 @@ const copy = homeCopy[lang];
 			if (sheet) goTo(sheet, behavior);
 		};
 
-		/* Header links carry the locale path (`/#perfil` or `/en/#perfil`), so
-		   matching only `#…` let the browser handle them and land on the inner
-		   element instead of the sheet top. Resolve the URL and match the same
+		/* Header links carry the site path (`/#perfil`), so matching only
+		   `#…` let the browser handle them and land on the inner element
+		   instead of the sheet top. Resolve the URL and match the same
 		   document. */
 		const sameDocument = (url: URL) =>
 			url.pathname.replace(/\/+$/, '') ===

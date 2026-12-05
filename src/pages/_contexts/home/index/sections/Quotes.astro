@@ -1,13 +1,7 @@
 ---
-import type { Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang].quotes;
+const copy = homeCopy.quotes;
 const total = String(copy.items.length).padStart(2, '0');
 ---
 

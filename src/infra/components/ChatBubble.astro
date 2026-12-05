@@ -1,16 +1,11 @@
 ---
 import ChatIcon from '@/infra/components/ChatIcon.astro';
-import { site, type Locale } from '@/config';
+import { site } from '@/config';
 import { t } from '@/i18n/ui';
 
-interface Props {
-	locale: Locale;
-}
-
-const { locale } = Astro.props;
-const openLabel = t(locale, 'chat.open');
-const openAria = t(locale, 'a11y.chatOpen');
-const errorMessage = t(locale, 'chat.error');
+const openLabel = t('chat.open');
+const openAria = t('a11y.chatOpen');
+const errorMessage = t('chat.error');
 ---
 
 <div

@@ -1,15 +1,7 @@
 import { env } from './env';
 
-/** Supported locales. The folder names under `src/pages/` must match these. */
-export const locales = ['es', 'en'] as const;
-
-export type Locale = (typeof locales)[number];
-
-/** Spanish is the default: `/` redirects here and it is the x-default hreflang. */
-export const defaultLocale: Locale = 'es';
-
 /**
- * Non-translatable site configuration. Copy that changes per language lives in
+ * Non-translatable site configuration. Copy lives in
  * `src/i18n/ui.ts` (shared chrome) or in each page slice's `i18n.ts`.
  */
 export const site = {
@@ -19,12 +11,6 @@ export const site = {
   author: 'Robert Caraballo',
   url: env.siteUrl,
   contactEmail: env.contactEmail,
-  /**
-   * Language switcher in the header. Off while the English copy is under
-   * review: the English routes stay built and linked by `hreflang`, but the
-   * header offers no way to switch.
-   */
-  showLocaleSwitcher: false,
   /** Tawk.to live chat. The property and widget ids are public. */
   chat: {
     propertyId: '6b133afe69c4513d07916d08',

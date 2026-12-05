@@ -13,7 +13,7 @@ const isBuild = process.argv.includes('build');
 
 if (isBuild && !PUBLIC_SITE_URL) {
   throw new Error(
-    'PUBLIC_SITE_URL is required for production builds: canonical, hreflang and sitemap depend on it.',
+    'PUBLIC_SITE_URL is required for production builds: canonical and sitemap depend on it.',
   );
 }
 
@@ -41,18 +41,6 @@ export default defineConfig({
 
   site: PUBLIC_SITE_URL || 'http://localhost:4321',
   integrations: [vue()],
-
-  i18n: {
-    locales: ['es', 'en'],
-    defaultLocale: 'es',
-    routing: {
-      // Spanish lives at `/` and English at `/en/`. `/es/` is a 301 alias
-      // owned by the host (`_redirects`/`vercel.json`), with a meta-refresh
-      // fallback in `src/pages/es/index.astro`.
-      prefixDefaultLocale: false,
-      redirectToDefaultLocale: false,
-    },
-  },
 
   env: {
     schema: {

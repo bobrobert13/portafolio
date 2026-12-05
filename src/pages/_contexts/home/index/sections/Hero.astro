@@ -3,15 +3,9 @@ import { Picture } from 'astro:assets';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import BaseButton from '@/infra/components/BaseButton.vue';
 import portrait from '@/assets/portrait-placeholder.jpg';
-import { type Locale } from '@/config';
 import { homeCopy } from '../i18n';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang].hero;
+const copy = homeCopy.hero;
 const contactHref = '#contacto';
 ---
 

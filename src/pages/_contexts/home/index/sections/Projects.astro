@@ -1,17 +1,11 @@
 ---
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import BaseButton from '@/infra/components/BaseButton.vue';
-import type { Locale } from '@/config';
 import { homeCopy } from '../i18n';
 import SocialLink from '../components/SocialLink.astro';
 import Logo from '../components/Logo.astro';
 
-interface Props {
-	lang: Locale;
-}
-
-const { lang } = Astro.props;
-const copy = homeCopy[lang].projects;
+const copy = homeCopy.projects;
 const contactHref = '#contacto';
 const folio = (value: number) => String(value).padStart(2, '0');
 const handleOf = (url: string) => {
