@@ -30,6 +30,9 @@ graphify-out/
 # qoder tooling
 .qoder/
 
+# koma tooling state
+.koma/
+
 # local agent config
 .claude/
 .commandcode/skills/
