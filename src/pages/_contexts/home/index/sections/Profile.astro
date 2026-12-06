@@ -107,10 +107,6 @@ const socials = [
 		--rise: 1.5rem;
 	}
 
-	.profile-contact a {
-		min-height: 2.75rem;
-	}
-
 	@supports (animation-timeline: view()) {
 		@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
 			.profile-reveal {
@@ -171,24 +167,6 @@ const socials = [
 		to {
 			opacity: 0;
 			transform: translateY(-1rem);
-		}
-	}
-
-	@keyframes profile-in-fade {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@keyframes profile-out-fade {
-		from {
-			opacity: 1;
-		}
-		to {
-			opacity: 0;
 		}
 	}
 </style>

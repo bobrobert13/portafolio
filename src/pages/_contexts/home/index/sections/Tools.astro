@@ -42,7 +42,6 @@ const copy = homeCopy.tools;
 						id={`tool-${group.slug}`}
 						value={group.title}
 						aria-labelledby={`tool-label-${group.slug}`}
-						data-tool-radio={group.slug}
 						checked={index === 0}
 					/>
 					<label
@@ -57,7 +56,7 @@ const copy = homeCopy.tools;
 						</span>
 						<span
 							id={`tool-label-${group.slug}`}
-							class="shelf-title mt-2 block text-[1.25rem] font-medium leading-[1.15] tracking-[-0.02em]"
+							class="mt-2 block text-[1.25rem] font-medium leading-[1.15] tracking-[-0.02em]"
 						>
 							{group.title}
 						</span>
@@ -130,15 +129,13 @@ const copy = homeCopy.tools;
 				)
 			: null;
 
-	/* `is-ready` hides the cells so the staggered entrance has somewhere to come
-	   from; the observer swaps it for `is-playing` once the shelf is on screen.
-	   With reduced motion there is no entrance to hide for, so the shelf stays
-	   visible from the first paint. */
+	/* The observer adds `is-playing` once the shelf is on screen, which is what
+	   triggers the entrance. With reduced motion there is no entrance to play,
+	   so the shelf stays visible from the first paint. */
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	for (const grid of grids) {
 		if (reduced.matches || !observer) continue;
-		grid.classList.add('is-ready');
 		observer.observe(grid);
 	}
 
@@ -171,7 +168,6 @@ const copy = homeCopy.tools;
 
 		const selected = toolRadios.find((radio) => radio.checked);
 		if (selected) {
-			document.documentElement.dataset.toolPanelsEnhanced = 'true';
 			syncPanels(selected, false);
 		}
 
@@ -196,7 +192,7 @@ const copy = homeCopy.tools;
 
 		reduced.addEventListener('change', (event) => {
 			if (event.matches) {
-				for (const grid of grids) grid.classList.remove('is-ready', 'is-playing');
+				for (const grid of grids) grid.classList.remove('is-playing');
 			}
 		});
 	}
@@ -264,7 +260,6 @@ const copy = homeCopy.tools;
 	@media (prefers-reduced-motion: no-preference) {
 		.kit-grid.is-playing .shelf-cell {
 			animation: kit-enter 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-			animation-delay: calc(var(--tile-index, 0) * 80ms);
 		}
 	}
 

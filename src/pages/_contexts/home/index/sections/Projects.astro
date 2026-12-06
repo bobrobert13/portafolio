@@ -94,7 +94,7 @@ const sizeOf = (
 						<p>{company.period ? `${company.meta} · ${company.period}` : company.meta}</p>
 						{company.context && <p class="chapter-context">{company.context}</p>}
 					</div>
-					<p class="chapter-count">
+					<p>
 						{company.projects.length}{' '}
 						{company.projects.length === 1 ? copy.projectLabel : copy.projectsLabel}
 					</p>
@@ -108,7 +108,7 @@ const sizeOf = (
 						const deep = partCount + solCount > 0 && size !== 'nota';
 						return (
 							<article
-								class={`tile tile--${size}`}
+								class={size === 'tile' ? 'tile' : `tile tile--${size}`}
 								aria-labelledby={`project-${project.slug}`}
 							>
 								<div class="tile-head">
@@ -331,11 +331,6 @@ const sizeOf = (
 		border-radius: var(--radius-card);
 		background: var(--color-page);
 	}
-	.tile:hover,
-	.tile:focus-within {
-		border-color: var(--color-control-line);
-		background: var(--color-page);
-	}
 	.tile--nota {
 		background: var(--color-band);
 	}
@@ -437,9 +432,6 @@ const sizeOf = (
 			min-height: 2.75rem;
 			font-size: 0.75rem;
 		}
-	}
-	.tile-details > [open] {
-		color: var(--color-ink);
 	}
 	.tile-details-body {
 		padding-top: 0.75rem;
