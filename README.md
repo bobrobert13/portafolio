@@ -16,13 +16,19 @@ Abre `/` en el servidor de desarrollo.
 
 ## Comandos
 
-| Comando | Acción |
-|---|---|
-| `npm install` | Instalar dependencias |
-| `npm run dev` | Servidor de desarrollo en `localhost:4321` |
-| `npm run build` | Build estático en `dist/` (requiere `PUBLIC_SITE_URL`) |
-| `npm run preview` | Servir el build |
-| `npm run astro -- <cmd>` | Cualquier comando del CLI de Astro |
+| Comando                  | Acción                                                  |
+| ------------------------ | ------------------------------------------------------- |
+| `npm install`            | Instalar dependencias                                   |
+| `npm run dev`            | Servidor de desarrollo en `localhost:4321`              |
+| `npm run build`          | Build estático en `dist/` (requiere `PUBLIC_SITE_URL`)  |
+| `npm run preview`        | Servir el build                                         |
+| `npm run lint`           | ESLint sobre el repo                                    |
+| `npm run lint:fix`       | ESLint con `--fix`                                      |
+| `npm run format`         | Prettier `--write` sobre el repo                        |
+| `npm run format:check`   | Prettier `--check`; falla si hay archivos sin formatear |
+| `npm run check:astro`    | `astro check` (tipos en `.astro` y `.ts`)               |
+| `npm run verify`         | lint → format:check → check:astro → build               |
+| `npm run astro -- <cmd>` | Cualquier comando del CLI de Astro                      |
 
 Requiere Node `>=22.23.4`.
 
@@ -38,6 +44,7 @@ cuándo usar cada una y el flujo de auditoría.
 - Vue 3 vía `@astrojs/vue`, sin directivas `client:*`
 - TypeScript estricto, alias `@/*` → `src/*`
 - Tailwind CSS 4 vía `@tailwindcss/vite`, configurado en CSS
+- ESLint (flat config), Prettier y `astro check` para lint, formato y tipos
 - Sin content collections, router, Pinia ni librería i18n; sin rutas por idioma
 
 ## Estructura
@@ -81,17 +88,24 @@ La referencia visual medida está en
 
 Todas las variables son públicas y se resuelven en el build:
 
-| Variable | Uso |
-|---|---|
-| `PUBLIC_SITE_URL` | URL absoluta para canonical, sitemap y OG. Obligatoria en el build y `https://` en producción |
-| `PUBLIC_SITE_NAME` | Marca mostrada en cabecera, pie, `og:site_name` y `WebSite` |
-| `PUBLIC_CONTACT_EMAIL` | Enlaces `mailto:` y formulario; sin ella, los CTAs van a `#contacto` |
+| Variable               | Uso                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| `PUBLIC_SITE_URL`      | URL absoluta para canonical, sitemap y OG. Obligatoria en el build y `https://` en producción |
+| `PUBLIC_SITE_NAME`     | Marca mostrada en cabecera, pie, `og:site_name` y `WebSite`                                   |
+| `PUBLIC_CONTACT_EMAIL` | Enlaces `mailto:` y formulario; sin ella, los CTAs van a `#contacto`                          |
 
 Se declaran en `astro.config.mjs`, se documentan en `.env.example` y se consumen
 desde `@/config`; nunca directamente desde `import.meta.env`. El nombre de la
 persona (`site.author`) vive en `src/config/site.ts`.
 
 ## Verificación
+
+```sh
+npm run verify
+```
+
+`verify` encadena `lint`, `format:check`, `check:astro` y el build. Para el build
+hace falta `PUBLIC_SITE_URL`:
 
 ```sh
 PUBLIC_SITE_URL=https://trebor-dev.com npm run build
@@ -101,9 +115,9 @@ En PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`.
 
 Después revisa `/` en el servidor de desarrollo. Comprueba también que
 `dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html` y `dist/og/es.jpg`
-existen, y que el JSON-LD del HTML parsea. No hay CI, tests, linter ni
-`astro check`; el build es la validación. El HTML construido no debe contener
-scripts de hidratación de Vue.
+existen, y que el JSON-LD del HTML parsea. No hay CI ni tests; el resto lo cubren
+los scripts de arriba. El HTML construido no debe contener scripts de hidratación
+de Vue.
 
 ## Despliegue
 

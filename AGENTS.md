@@ -10,19 +10,26 @@ JavaScript when a `client:*` directive is explicitly added.
 - Vue 3 via `@astrojs/vue`, authored with `<script setup lang="ts">`
 - TypeScript strict via `astro/tsconfigs/strict`, import alias `@/*` → `src/*`
 - Tailwind CSS 4 via `@tailwindcss/vite` (CSS-first: no `tailwind.config.js`)
+- ESLint (flat config) + Prettier + `astro check` for lint, format and types
 - No content collections, no Pinia, no router
 
 Add tooling only when the task requires it; ask first.
 
 ## Commands
 
-| Command | Action |
-| --- | --- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Dev server on `localhost:4321` |
-| `npm run build` | Static build to `dist/` (requires `PUBLIC_SITE_URL`) |
-| `npm run preview` | Serve the build |
-| `npm run astro -- <cmd>` | Any Astro CLI command |
+| Command                  | Action                                               |
+| ------------------------ | ---------------------------------------------------- |
+| `npm install`            | Install dependencies                                 |
+| `npm run dev`            | Dev server on `localhost:4321`                       |
+| `npm run build`          | Static build to `dist/` (requires `PUBLIC_SITE_URL`) |
+| `npm run preview`        | Serve the build                                      |
+| `npm run lint`           | ESLint over the repo                                 |
+| `npm run lint:fix`       | ESLint with `--fix`                                  |
+| `npm run format`         | Prettier `--write` over the repo                     |
+| `npm run format:check`   | Prettier `--check`, fails on unformatted files       |
+| `npm run check:astro`    | `astro check` (types in `.astro` and `.ts`)          |
+| `npm run verify`         | lint → format:check → check:astro → build            |
+| `npm run astro -- <cmd>` | Any Astro CLI command                                |
 
 Dev server: run it in background mode — `astro dev --background` — and manage it
 with `astro dev stop`, `astro dev status`, `astro dev logs`.
@@ -30,8 +37,9 @@ with `astro dev stop`, `astro dev status`, `astro dev logs`.
 Set `PUBLIC_SITE_URL` in `.env` (from `.env.example`) before `npm run build`.
 Development falls back to `http://localhost:4321`; production must use `https://`.
 
-Not configured: CI, tests, linter, formatter, `astro check` (needs `@astrojs/check` +
-`typescript` added first). Do not assume or fabricate these commands.
+Lint, format and `astro check` are configured. CI and tests are not. Unused
+imports are a lint error (`@typescript-eslint/no-unused-vars`); never commit with
+`npm run verify` red. No pre-commit hooks: run the scripts yourself.
 
 ## Skills
 
@@ -41,12 +49,12 @@ before use. Install or refresh with `npx skills add <repo> --skill <name> --yes`
 and `npx skills update`; list with `npx skills ls`. Never edit a vendored skill by
 hand: change the source or the lockfile through the CLI.
 
-| Area | Skills | Use for |
-| --- | --- | --- |
-| Web quality | `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices` | Lighthouse, Core Web Vitals, WCAG, SEO and source quality reviews |
-| Accessibility | `accessibility-audit`, `accessibility-scan`, `accessibility-inspect`, `accessibility-fix`, `accessibility-diff` | WCAG-EM audits, live scans, keyboard and screen-reader checks, fixes and regressions |
-| Semantics and UI | `semantic-html-and-seo`, `wcag-accessibility`, `better-accessibility`, `web-design-guidelines` | HTML semantics, WCAG 2.2, focus and keyboard behavior, interface rules |
-| Security | `web-security-review`, `code-review-security`, `secrets-scan`, `sca-audit`, `security-review`, `security-and-hardening` | OWASP Top 10, code review, secrets, dependency CVEs and hardening |
+| Area             | Skills                                                                                                                  | Use for                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Web quality      | `web-quality-audit`, `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`                         | Lighthouse, Core Web Vitals, WCAG, SEO and source quality reviews                    |
+| Accessibility    | `accessibility-audit`, `accessibility-scan`, `accessibility-inspect`, `accessibility-fix`, `accessibility-diff`         | WCAG-EM audits, live scans, keyboard and screen-reader checks, fixes and regressions |
+| Semantics and UI | `semantic-html-and-seo`, `wcag-accessibility`, `better-accessibility`, `web-design-guidelines`                          | HTML semantics, WCAG 2.2, focus and keyboard behavior, interface rules               |
+| Security         | `web-security-review`, `code-review-security`, `secrets-scan`, `sca-audit`, `security-review`, `security-and-hardening` | OWASP Top 10, code review, secrets, dependency CVEs and hardening                    |
 
 Existing project skills: `astro`, `astro-vue`, `vue-patterns`,
 `context-engineering`, `impeccable`, `no-ai-slop`, `seo-vue-astro`,
@@ -71,7 +79,7 @@ these vendored support files; that is expected.
 3. Security pass: `npm audit --audit-level=high`, `npm audit signatures`, then
    `web-security-review`, `secrets-scan` and `sca-audit`.
 4. Verify `dist/robots.txt`, `dist/sitemap.xml`, `dist/404.html`,
-  `dist/og/es.jpg` and `dist/_headers` before publishing.
+   `dist/og/es.jpg` and `dist/_headers` before publishing.
 5. Report findings with evidence, `file:line`, severity and remediation. Do not
    run a fix skill against a finding that has not been reproduced.
 6. AccessLint's live tiers need a debuggable Chrome. If its CLI cannot attach,
@@ -192,7 +200,8 @@ Adding a page `projects` in the `portfolio` context:
 ## Boundaries
 
 - Never commit `dist/`, `.astro/`, `node_modules/`, `graphify-out/`, `.env*`
-  (`.env.example` excepted).
+  (`.env.example` excepted). Line endings are LF: `.gitattributes` normalizes
+  them and Prettier writes `endOfLine: lf`; do not commit CRLF.
 - Ask before adding a dependency or integration (static site; bundle size is the
   constraint).
 - Site copy is Spanish only.
@@ -202,10 +211,14 @@ Adding a page `projects` in the `portfolio` context:
 - Any change: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build` must pass
   (PowerShell: `$env:PUBLIC_SITE_URL='https://trebor-dev.com'; npm run build`), then
   check the rendered page in the dev server (`/`), not just the source.
+- Before handing off: `npm run lint`, `npm run format:check` and
+  `npm run check:astro` must pass (or `npm run verify` to run all three plus the
+  build).
 - Zero-JS rule: the built HTML must contain no `client:*` hydration scripts unless
   a component genuinely needs them. The home ships small non-hydrating scripts
-  only: theme toggle, slide navigation and section-local effects (the company
-  browser, the manifesto and process cascades, the contact form, kit animation).
+  only: theme toggle, mobile menu, slide navigation, quotes carousel, tool-group
+  selection and section-local effects (the manifesto and process cascades, the
+  contact form, kit animation).
 - No test suite exists. Add one only if the task asks for it.
 
 ## Project documentation

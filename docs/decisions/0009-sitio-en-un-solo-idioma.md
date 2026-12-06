@@ -36,8 +36,7 @@ un uso que lo justificara.
   es `public/og/es.jpg`.
 - El sitemap lista una URL por ruta. Se eliminan `public/_redirects` y los
   redirects de `/es` en `vercel.json`: la web ya no necesita esas reglas.
-- `Page.astro`, las secciones, `ChatBubble` y las páginas de prototipos ya no
-  reciben `lang` ni `locale`.
+- `Page.astro`, las secciones y `ChatBubble` ya no reciben `lang` ni `locale`.
 
 ## Alternativas consideradas
 

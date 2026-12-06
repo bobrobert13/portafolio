@@ -18,17 +18,18 @@ nunca importa páginas, y la configuración no importa ninguna otra capa.
 
 ## 2. Requisitos y restricciones
 
-| Requisito | Consecuencia en el diseño |
-|---|---|
-| Salida estática, desplegable en cualquier CDN | `output: 'static'`; todo se prerenderiza en el build |
-| Un solo idioma: español | Sin rutas por idioma; copy único en español |
-| Mínimo JavaScript en el navegador | Componentes Vue sin `client:*`; sin framework de hidratación |
-| Velocidad y contenido como prioridad | Sin router, sin estado global, sin fuentes remotas |
-| Un solo mantenedor | Convenciones explícitas en `AGENTS.md` y en este documento |
-| Node `>=22.23.4`, ESM | `"type": "module"`; sin dependencias CommonJS propias |
+| Requisito                                     | Consecuencia en el diseño                                    |
+| --------------------------------------------- | ------------------------------------------------------------ |
+| Salida estática, desplegable en cualquier CDN | `output: 'static'`; todo se prerenderiza en el build         |
+| Un solo idioma: español                       | Sin rutas por idioma; copy único en español                  |
+| Mínimo JavaScript en el navegador             | Componentes Vue sin `client:*`; sin framework de hidratación |
+| Velocidad y contenido como prioridad          | Sin router, sin estado global, sin fuentes remotas           |
+| Un solo mantenedor                            | Convenciones explícitas en `AGENTS.md` y en este documento   |
+| Node `>=22.23.4`, ESM                         | `"type": "module"`; sin dependencias CommonJS propias        |
 
-Restricciones deliberadas: no hay content collections, Pinia, router, tests,
-linter, formatter ni `astro check`. No se añaden sin pedirlo.
+Restricciones deliberadas: no hay content collections, Pinia, router, tests ni CI.
+Hay linter, formatter y `astro check`, limitados a scripts npm; no se añade más
+tooling sin pedirlo.
 
 ## 3. Contexto de ejecución
 
@@ -67,13 +68,13 @@ src/
             └── i18n.ts      # copy del home, en español
 ```
 
-| Módulo | Responsabilidad | Depende de | No puede importar |
-|---|---|---|---|
-| `src/config` | Leer entorno y declarar sitio y rutas | `astro:env/client` | `infra`, `pages`, `i18n` |
-| `src/i18n` | Chrome compartido en español | — | `pages`, `infra` |
-| `src/infra` | Componentes, layout, estilos y utilidades reutilizables | `config`, `i18n` | `pages` (ningún slice) |
-| `src/pages/_contexts` | Composición y copy de una página | `infra`, `config`, `i18n`, su propio `i18n.ts` | otros slices |
-| `src/pages` (raíz) | Cablear una ruta con su slice | slice de la página | lógica o markup de página |
+| Módulo                | Responsabilidad                                         | Depende de                                     | No puede importar         |
+| --------------------- | ------------------------------------------------------- | ---------------------------------------------- | ------------------------- |
+| `src/config`          | Leer entorno y declarar sitio y rutas                   | `astro:env/client`                             | `infra`, `pages`, `i18n`  |
+| `src/i18n`            | Chrome compartido en español                            | —                                              | `pages`, `infra`          |
+| `src/infra`           | Componentes, layout, estilos y utilidades reutilizables | `config`, `i18n`                               | `pages` (ningún slice)    |
+| `src/pages/_contexts` | Composición y copy de una página                        | `infra`, `config`, `i18n`, su propio `i18n.ts` | otros slices              |
+| `src/pages` (raíz)    | Cablear una ruta con su slice                           | slice de la página                             | lógica o markup de página |
 
 Reglas duras:
 
@@ -131,24 +132,27 @@ scripts de componentes en un único módulo de página y conserva inline el scri
 tema previo al pintado. El chat añade además un script de terceros que solo se
 inyecta cuando el visitante abre la burbuja.
 
-| Script | Ubicación | Se ejecuta | Propósito | Sin JS |
-|---|---|---|---|---|
-| Tema inicial | `BaseLayout.astro` (`is:inline`) | Antes del primer pintado | Aplicar `data-theme` guardado | Usa `prefers-color-scheme` |
-| Toggle de tema | `ThemeToggle.astro` | Al hacer clic | Alternar y persistir tema | El botón no cambia nada |
-| Scroll y pantallas | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar | Glide por tiempo, blur de vista, `--drift`/`--fade`, alturas medidas por hoja, anclas y hash | Siete pantallas siguen apiladas por CSS; el capítulo de proyectos fluye |
-| Cascada del proceso | `BuildProcess.astro` | Al entrar en viewport | Dibujar las reglas y revelar las cuatro conversaciones | El proceso queda visible |
-| Cascada del manifiesto | `Manifesto.astro` | Al entrar en viewport | Dibujar el eje y revelar las seis estaciones en orden | El manifiesto queda visible |
-| Entrada del kit | `Tools.astro` | Al entrar en viewport | Animación escalonada | Las tarjetas quedan visibles |
-| Burbuja de chat | `ChatBubble.astro` | Al pulsar la burbuja o el CTA de contacto | Inyecta Tawk.to, oculta sus lanzadores y abre el panel | El CTA de contacto abre el chat alojado; el correo sigue si está configurado |
+| Script                   | Ubicación                         | Se ejecuta                                     | Propósito                                                                                          | Sin JS                                                                       |
+| ------------------------ | --------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Tema inicial             | `BaseLayout.astro` (`is:inline`)  | Antes del primer pintado                       | Aplicar `data-theme` guardado                                                                      | Usa `prefers-color-scheme`                                                   |
+| Toggle de tema           | `ThemeToggle.astro`               | Al hacer clic                                  | Alternar y persistir tema                                                                          | El botón no cambia nada                                                      |
+| Menú móvil               | `BaseLayout.astro`                | Al abrir/cerrar el panel y al cambiar de ancho | Sincroniza `aria-expanded` y la etiqueta del botón; cierra al tocar un enlace o pasar a escritorio | Sin Popover el botón se oculta y los enlaces quedan en flujo                 |
+| Scroll y pantallas       | `Page.astro` + `smooth-scroll.ts` | Al navegar y al cargar                         | Glide por tiempo, blur de vista, `--drift`/`--fade`, alturas medidas por hoja, anclas y hash       | Siete pantallas siguen apiladas por CSS; el capítulo de proyectos fluye      |
+| Cascada del proceso      | `BuildProcess.astro`              | Al entrar en viewport                          | Dibujar las reglas y revelar las cuatro conversaciones, si se permite motion                       | El proceso queda visible                                                     |
+| Cascada del manifiesto   | `Manifesto.astro`                 | Al entrar en viewport                          | Dibujar el eje y revelar las seis estaciones, si se permite motion                                 | El manifiesto queda visible                                                  |
+| Entrada del kit          | `Tools.astro`                     | Al entrar en viewport                          | Animación escalonada, si se permite motion                                                         | Las tarjetas quedan visibles                                                 |
+| Selector de herramientas | `Tools.astro`                     | Al cambiar radio                               | Selección exclusiva y anuncio del grupo; `hidden="until-found"` cuando existe soporte              | Todos los paneles quedan visibles en flujo                                   |
+| Citas                    | `Quotes.astro`                    | Rotación cada 7 s mientras visible             | Cambia cita y anuncia el cambio; pausa por control, foco o pestaña oculta                          | Todas las citas quedan visibles                                              |
+| Burbuja de chat          | `ChatBubble.astro`                | Al pulsar la burbuja o el CTA de contacto      | Inyecta Tawk.to, oculta sus lanzadores y abre el panel                                             | El CTA de contacto abre el chat alojado; el correo sigue si está configurado |
 
-La sección de proyectos no aparece en la tabla: el índice de empresas cambia la
-ficha con radios nativos y `:has()`, sin script. Es el único comportamiento
-interactivo del home que no envía JavaScript.
+La selección de grupo en Herramientas usa radios nativos y CSS `:has()` como estado
+inicial y fallback. Los detalles de proyecto se mantienen como `<details>` nativos.
 
-Regla: ningún contenido depende de JavaScript para existir. Sin JS se pierden tres
-comportamientos —el selector de tema, el navegador de secciones y la burbuja de
-chat— pero el contenido, el detalle de proyectos, el tema del sistema, las
-pantallas apiladas y el enlace al chat alojado siguen disponibles.
+Regla: ningún contenido depende de JavaScript para existir. Sin JS se pierden el
+selector de tema, el menú desplegable móvil y el navegador flotante de secciones;
+los enlaces del header quedan en flujo. El contenido, los detalles de proyectos,
+todos los grupos de herramientas en flujo, el tema del sistema, las pantallas
+apiladas y el enlace alojado al chat siguen disponibles.
 
 ## 7. Idioma (español, único)
 
@@ -180,20 +184,21 @@ en `site.routes`.
   `utilities.css` como `@utility`. Un valor de un solo uso usa sintaxis arbitraria.
 - Las secciones del home forman pantallas apiladas con `position: sticky` y
   `100dvh` en `slides.css`, solo desde `1024 × 720`. Por debajo, el flujo vuelve a
-  ser vertical. Salvo el capítulo de proyectos (`slide--tall`), que crece con su
-  contenido y no se fija; sus alturas se miden para el contador, el drift y el
-  salto. El cubrimiento no necesita JavaScript.
+  ser vertical. En resoluciones densas desde `1.5dppx`, las hojas vuelven a flujo
+  natural para reducir recortes bajo ampliación. Salvo Proyectos (`slide--tall`),
+  que siempre crece con su contenido; sus alturas se miden para contador, drift y
+  saltos. El cubrimiento no necesita JavaScript.
 
 ## 9. Entorno y configuración
 
 Variables declaradas en `astro.config.mjs`, documentadas en `.env.example` y
 reexportadas en `src/config/env.ts`:
 
-| Variable | Contexto | Obligatoria | Uso |
-|---|---|---|---|
-| `PUBLIC_SITE_URL` | cliente | sí (build) | `site`, canonical, sitemap, OG |
-| `PUBLIC_SITE_NAME` | cliente | no (default `Trebor`) | Marca en cabecera, pie, `og:site_name` y `WebSite` |
-| `PUBLIC_CONTACT_EMAIL` | cliente | no | Enlaces `mailto:` y CTA de contacto |
+| Variable               | Contexto | Obligatoria           | Uso                                                |
+| ---------------------- | -------- | --------------------- | -------------------------------------------------- |
+| `PUBLIC_SITE_URL`      | cliente  | sí (build)            | `site`, canonical, sitemap, OG                     |
+| `PUBLIC_SITE_NAME`     | cliente  | no (default `Trebor`) | Marca en cabecera, pie, `og:site_name` y `WebSite` |
+| `PUBLIC_CONTACT_EMAIL` | cliente  | no                    | Enlaces `mailto:` y CTA de contacto                |
 
 El nombre de la persona (`site.author`) no es una variable de entorno: vive en
 `src/config/site.ts` y alimenta el título, el `Person` de JSON-LD y el copyright.
@@ -232,25 +237,26 @@ npm run preview   # sirve el build localmente
 
 ## 11. Degradación y fallos
 
-| Escenario | Comportamiento |
-|---|---|
-| Sin JavaScript | Todo el contenido y las pantallas apiladas siguen visibles; el capítulo de proyectos se lee completo, sin controles de detalle; el manifiesto aparece completo; el CTA de contacto abre el chat alojado y el enlace `mailto:` sigue; faltan el botón flotante de secciones y la burbuja de chat, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
-| Chat no disponible | La burbuja muestra el aviso y, si `PUBLIC_CONTACT_EMAIL` existe, el correo; el CTA de contacto conserva el chat alojado como fallback |
-| Formulario de Tawk desactivado | El visitante puede escribir sus datos en el chat; no hay captura estructurada ni ticket sin un email válido |
-| Ruta desconocida | `dist/404.html` sirve una página `noindex` en español con enlace a `/` |
-| Viewport menor de `1024 × 720` | El home vuelve al flujo vertical normal; el modo apilado no se activa |
-| `prefers-reduced-motion: reduce` | La rueda, las teclas y los saltos usan scroll nativo; orbes, pulso del manifiesto y drift de las pantallas quedan detenidos |
-| Puntero táctil o grueso | La rueda no se intercepta; se conserva la inercia del sistema |
-| `localStorage` no disponible | El tema funciona por sesión; el error se ignora |
-| `PUBLIC_CONTACT_EMAIL` vacío | Los CTAs apuntan a `#contacto`; el chat sigue disponible y el aviso de error no muestra correo |
-| `PUBLIC_SITE_URL` vacía | El build de producción falla con un mensaje explícito; en desarrollo se usa `http://localhost:4321` |
-| Navegador sin `IntersectionObserver` | Las animaciones de entrada no se ejecutan; el contenido permanece visible (`BuildProcess` lo comprueba explícitamente, el resto falla en silencio) |
+| Escenario                            | Comportamiento                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sin JavaScript                       | Todo el contenido y las pantallas apiladas siguen visibles; el capítulo de proyectos se lee completo, sin controles de detalle; el manifiesto aparece completo; el CTA de contacto abre el chat alojado y el enlace `mailto:` sigue; faltan el botón flotante de secciones y la burbuja de chat, pero la cabecera móvil muestra los enlaces vía `<noscript>` |
+| Chat no disponible                   | La burbuja muestra el aviso y, si `PUBLIC_CONTACT_EMAIL` existe, el correo; el CTA de contacto conserva el chat alojado como fallback                                                                                                                                                                                                                        |
+| Formulario de Tawk desactivado       | El visitante puede escribir sus datos en el chat; no hay captura estructurada ni ticket sin un email válido                                                                                                                                                                                                                                                  |
+| Ruta desconocida                     | `dist/404.html` sirve una página `noindex` en español con enlace a `/`                                                                                                                                                                                                                                                                                       |
+| Viewport menor de `1024 × 720`       | El home vuelve al flujo vertical normal; el modo apilado no se activa                                                                                                                                                                                                                                                                                        |
+| `prefers-reduced-motion: reduce`     | La rueda, las teclas y los saltos usan scroll nativo; se cancelan las entradas animadas (cascadas y reveals). Los orbes y el pulso ambiental siguen activos por decisión de producto                                                                                                                                                                         |
+| Sin la API de Popover                | El botón de hamburguesa se oculta y los enlaces de navegación quedan en flujo bajo el header                                                                                                                                                                                                                                                                 |
+| Puntero táctil o grueso              | La rueda no se intercepta; se conserva la inercia del sistema                                                                                                                                                                                                                                                                                                |
+| `localStorage` no disponible         | El tema funciona por sesión; el error se ignora                                                                                                                                                                                                                                                                                                              |
+| `PUBLIC_CONTACT_EMAIL` vacío         | Los CTAs apuntan a `#contacto`; el chat sigue disponible y el aviso de error no muestra correo                                                                                                                                                                                                                                                               |
+| `PUBLIC_SITE_URL` vacía              | El build de producción falla con un mensaje explícito; en desarrollo se usa `http://localhost:4321`                                                                                                                                                                                                                                                          |
+| Navegador sin `IntersectionObserver` | Las animaciones de entrada no se ejecutan; el contenido permanece visible (`BuildProcess` lo comprueba explícitamente, el resto falla en silencio)                                                                                                                                                                                                           |
 
 ## 12. Verificación
 
 Cualquier cambio:
 
-1. `npm run build` debe terminar sin errores.
+1. `npm run verify` debe pasar: `lint`, `format:check`, `check:astro` y el build.
 2. Revisar `/` en el servidor de desarrollo, no solo el fuente.
 3. Comprobar que el HTML construido no incorpora scripts de hidratación de Vue
    (`client:*`). Los scripts permitidos son los siete de la tabla de §6.
@@ -262,16 +268,16 @@ Cualquier cambio:
 7. Si cambia el hero o la marca, regenerar `public/og/es.jpg` capturando
    `/` a 1200×630 con Chrome headless y convirtiendo a JPEG.
 
-No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
+No existe CI ni suite de tests. El linter (ESLint flat), Prettier y `astro check`
+cubren estilo, imports sin usar y tipos en el build local.
 
 ## 13. Límites conocidos y deuda
 
 - La documentación se mantiene a mano; no hay generación automática ni comprobación
   de enlaces. Revisar `docs/` al cambiar una frontera o un nombre de archivo.
-- No hay tests ni comprobación de tipos independiente (`@astrojs/check` no está
-  instalado). La validación real es el build.
-- Los logos de empresa son monogramas hasta que existan los archivos en
-  `public/logos/`; el hueco, la placa y el tamaño ya están en el componente.
+- No hay tests ni CI. `astro check` aporta los tipos, pero no reemplaza una suite.
+- Los logos de empresa son opcionales y decorativos: si no hay archivo, el nombre
+  en texto ya identifica la empresa. No se inventan capturas ni monogramas.
 - El chat es Tawk.to: el panel, su idioma, sus formularios y su apariencia se
   configuran en el panel de Tawk, no en este repositorio. El sitio solo controla
   la burbuja, la nota de expectativas y el momento de carga. La captura asíncrona
@@ -292,16 +298,16 @@ No existe CI, suite de tests, linter ni `astro check`. No se asume que existan.
 
 ## 14. Decisiones
 
-| ADR | Decisión |
-|---|---|
-| [0001](./decisions/0001-astro-estatico-vue-sin-hidratacion.md) | Astro estático con Vue solo en build |
-| [0002](./decisions/0002-contextos-y-slices.md) | Contextos delimitados y slices verticales |
-| [0003](./decisions/0003-rutas-con-prefijo-de-locale.md) | Rutas con prefijo de locale y copy tipado |
-| [0004](./decisions/0004-progressive-enhancement.md) | Mejora progresiva y cero hidratación |
-| [0005](./decisions/0005-tokens-css-first.md) | Tailwind 4 CSS-first con tokens centralizados |
-| [0006](./decisions/0006-landing-en-la-raiz-y-apex-canonico.md) | Landing en la raíz y apex canónico |
-| [0008](./decisions/0008-chat-tawk-burbuja-propia.md) | Chat de Tawk.to con burbuja propia y carga diferida |
-| [0009](./decisions/0009-sitio-en-un-solo-idioma.md) | Sitio en un solo idioma: sin rutas por locale |
+| ADR                                                            | Decisión                                            |
+| -------------------------------------------------------------- | --------------------------------------------------- |
+| [0001](./decisions/0001-astro-estatico-vue-sin-hidratacion.md) | Astro estático con Vue solo en build                |
+| [0002](./decisions/0002-contextos-y-slices.md)                 | Contextos delimitados y slices verticales           |
+| [0003](./decisions/0003-rutas-con-prefijo-de-locale.md)        | Rutas con prefijo de locale y copy tipado           |
+| [0004](./decisions/0004-progressive-enhancement.md)            | Mejora progresiva y cero hidratación                |
+| [0005](./decisions/0005-tokens-css-first.md)                   | Tailwind 4 CSS-first con tokens centralizados       |
+| [0006](./decisions/0006-landing-en-la-raiz-y-apex-canonico.md) | Landing en la raíz y apex canónico                  |
+| [0008](./decisions/0008-chat-tawk-burbuja-propia.md)           | Chat de Tawk.to con burbuja propia y carga diferida |
+| [0009](./decisions/0009-sitio-en-un-solo-idioma.md)            | Sitio en un solo idioma: sin rutas por locale       |
 
 Cuando una decisión cambie, se escribe un ADR nuevo que referencia y reemplaza al
 anterior. Los ADR no se borran.
