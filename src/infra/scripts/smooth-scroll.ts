@@ -39,8 +39,7 @@ const write = (value: number) => {
 	window.scrollTo({ top: value, behavior: 'instant' });
 };
 
-const easeInOutCubic = (t: number) =>
-	t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /* The blur is a viewport state, not a scroll effect: it lives on <html> so
    the overlay in BaseLayout can render it with one attribute. */
@@ -208,7 +207,7 @@ const onKey = (event: KeyboardEvent) => {
 	if (glide) syncScroll();
 
 	const page = window.innerHeight * 0.85;
-	let delta: number | null = null;
+	let delta: number;
 
 	switch (event.key) {
 		case 'ArrowDown':

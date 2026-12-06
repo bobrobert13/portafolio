@@ -22,14 +22,30 @@ const copy = homeCopy;
 	schemaType="ProfilePage"
 >
 	<div class="slide-stack">
-		<div class="slide"><Hero /></div>
-		<div class="slide"><Profile /></div>
-		<div class="slide"><BuildProcess /></div>
-		<div class="slide slide--tall"><Projects /></div>
-		<div class="slide"><Tools /></div>
-		<div class="slide"><Manifesto /></div>
-		<div class="slide"><Quotes /></div>
-		<div class="slide"><Contact /></div>
+		<div class="slide">
+			<Hero />
+		</div>
+		<div class="slide">
+			<Profile />
+		</div>
+		<div class="slide">
+			<BuildProcess />
+		</div>
+		<div class="slide slide--tall">
+			<Projects />
+		</div>
+		<div class="slide">
+			<Tools />
+		</div>
+		<div class="slide">
+			<Manifesto />
+		</div>
+		<div class="slide">
+			<Quotes />
+		</div>
+		<div class="slide">
+			<Contact />
+		</div>
 	</div>
 	<button
 		type="button"
@@ -40,19 +56,22 @@ const copy = homeCopy;
 		aria-hidden="true"
 		tabindex="-1"
 		title={t('a11y.nextSection')}
-		class="section-nav group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-line bg-page/85 py-1.5 pe-1.5 ps-3.5 text-ink opacity-0 translate-y-2 pointer-events-none backdrop-blur-md transition-[opacity,transform] duration-300 hover:border-ink/25 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+		class="section-nav group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex min-h-12 -translate-x-1/2 items-center gap-2.5 rounded-full border border-control-line bg-page/85 py-1.5 pe-1.5 ps-3.5 text-ink opacity-0 translate-y-2 pointer-events-none backdrop-blur-md transition-[opacity,transform] duration-300 hover:border-ink/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 	>
 		<span
 			aria-hidden="true"
 			class="font-mono text-[10px] leading-none tracking-[0.08em] text-muted"
 		>
-			<span data-section-nav-current class="text-ink">01</span>
-			<span class="mx-1 text-subtle">/</span>
+			<span
+				data-section-nav-current
+				class="text-ink"
+			>
+				01
+			</span>
+			<span class="mx-1 text-subtle-text">/</span>
 			<span data-section-nav-total>08</span>
 		</span>
-		<span
-			class="grid size-9 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105"
-		>
+		<span class="grid size-9 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105">
 			<span class="section-nav-arrow grid size-4 place-items-center">
 				<ArrowIcon class="size-4" />
 			</span>
@@ -113,28 +132,24 @@ const copy = homeCopy;
 		   pinned sheet's rect sits at the viewport top); in normal flow the
 		   rect is the document position. The sticky header is compensated by
 		   the document's scroll padding. */
-	let scrollPadCache: number | null = null;
-	const scrollPad = () => {
-		if (scrollPadCache === null) {
-			scrollPadCache =
-				parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-		}
-		return scrollPadCache;
-	};
+		let scrollPadCache: number | null = null;
+		const scrollPad = () => {
+			if (scrollPadCache === null) {
+				scrollPadCache =
+					parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+			}
+			return scrollPadCache;
+		};
 
 		const navTop = (sheet: HTMLElement) =>
-			active()
-				? sheetTop(sheet)
-				: sheet.getBoundingClientRect().top + window.scrollY - scrollPad();
+			active() ? sheetTop(sheet) : sheet.getBoundingClientRect().top + window.scrollY - scrollPad();
 
 		const currentIndex = () => {
 			const y = window.scrollY + scrollPad() + 1;
 			let index = 0;
 
 			sheets.forEach((sheet, i) => {
-				const top = active()
-					? sheetTop(sheet)
-					: sheet.getBoundingClientRect().top + window.scrollY;
+				const top = active() ? sheetTop(sheet) : sheet.getBoundingClientRect().top + window.scrollY;
 				if (top <= y) index = i;
 			});
 
@@ -174,10 +189,7 @@ const copy = homeCopy;
 					fade = '0';
 				} else {
 					const enter = index === 0 ? 1 : clamp((y - (top - vh)) / vh);
-					const leave =
-						index === sheets.length - 1
-							? 0
-							: clamp((y - top) / Math.min(height, vh));
+					const leave = index === sheets.length - 1 ? 0 : clamp((y - top) / Math.min(height, vh));
 					drift = (1 - enter - leave).toFixed(3);
 					fade = ((1 - enter + leave) * 0.65).toFixed(3);
 
@@ -223,8 +235,7 @@ const copy = homeCopy;
 		   instead of the sheet top. Resolve the URL and match the same
 		   document. */
 		const sameDocument = (url: URL) =>
-			url.pathname.replace(/\/+$/, '') ===
-			window.location.pathname.replace(/\/+$/, '');
+			url.pathname.replace(/\/+$/, '') === window.location.pathname.replace(/\/+$/, '');
 
 		document.addEventListener('click', (event) => {
 			if (!active()) return;
@@ -287,14 +298,9 @@ const copy = homeCopy;
 			const up = current >= sheets.length - 1;
 			const currentEl = sectionNav.querySelector<HTMLElement>('[data-section-nav-current]');
 			const totalEl = sectionNav.querySelector<HTMLElement>('[data-section-nav-total]');
-			const tallSheet = sheets.find((sheet) =>
-				sheet.classList.contains('slide--tall'),
-			);
+			const tallSheet = sheets.find((sheet) => sheet.classList.contains('slide--tall'));
 			const tallRect = tallSheet?.getBoundingClientRect();
-			const inChapter =
-				!!tallRect &&
-				tallRect.top < window.innerHeight - 1 &&
-				tallRect.bottom > 1;
+			const inChapter = !!tallRect && tallRect.top < window.innerHeight - 1 && tallRect.bottom > 1;
 
 			setSectionNavVisible(!inChapter);
 
@@ -302,12 +308,11 @@ const copy = homeCopy;
 			if (currentEl) currentEl.textContent = String(current + 1).padStart(2, '0');
 			if (totalEl) totalEl.textContent = String(sheets.length).padStart(2, '0');
 
-			const label = up
-				? (sectionNav.dataset.labelTop ?? '')
-				: (sectionNav.dataset.labelNext ?? '');
-			const counter = `${String(current + 1).padStart(2, '0')}/${String(
-				sheets.length,
-			).padStart(2, '0')}`;
+			const label = up ? (sectionNav.dataset.labelTop ?? '') : (sectionNav.dataset.labelNext ?? '');
+			const counter = `${String(current + 1).padStart(2, '0')}/${String(sheets.length).padStart(
+				2,
+				'0',
+			)}`;
 
 			sectionNav.setAttribute('aria-label', `${label} · ${counter}`);
 			sectionNav.title = `${label} · ${counter}`;

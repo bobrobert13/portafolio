@@ -17,51 +17,83 @@ const { href, label, icon } = Astro.props;
 	aria-label={label}
 	title={label}
 >
-	{
-		icon === 'instagram' ? (
-			<svg
-				viewBox="0 0 24 24"
-				width="16"
+	{icon === 'instagram' ? (
+		<svg
+			viewBox="0 0 24 24"
+			width="16"
+			height="16"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.6"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<rect
+				x="3"
+				y="3"
+				width="18"
+				height="18"
+				rx="5"
+			></rect>
+			<circle
+				cx="12"
+				cy="12"
+				r="4.2"
+			></circle>
+			<circle
+				cx="17.2"
+				cy="6.8"
+				r="0.9"
+				fill="currentColor"
+				stroke="none"
+			></circle>
+		</svg>
+	) : (
+		<svg
+			viewBox="0 0 24 24"
+			width="16"
+			height="16"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.6"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<rect
+				x="3"
+				y="4"
+				width="18"
 				height="16"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<rect x="3" y="3" width="18" height="18" rx="5"></rect>
-				<circle cx="12" cy="12" r="4.2"></circle>
-				<circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"></circle>
-			</svg>
-		) : (
-			<svg
-				viewBox="0 0 24 24"
-				width="16"
-				height="16"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<rect x="3" y="4" width="18" height="16" rx="3"></rect>
-				<path d="M3 9h18"></path>
-				<circle cx="6.2" cy="6.5" r="0.7" fill="currentColor" stroke="none"></circle>
-				<circle cx="8.8" cy="6.5" r="0.7" fill="currentColor" stroke="none"></circle>
-			</svg>
-		)
-	}
+				rx="3"
+			></rect>
+			<path d="M3 9h18"></path>
+			<circle
+				cx="6.2"
+				cy="6.5"
+				r="0.7"
+				fill="currentColor"
+				stroke="none"
+			></circle>
+			<circle
+				cx="8.8"
+				cy="6.5"
+				r="0.7"
+				fill="currentColor"
+				stroke="none"
+			></circle>
+		</svg>
+	)}
 </a>
 
 <style>
 	.social-link {
 		display: inline-grid;
 		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		border: 1px solid var(--color-line);
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		border: 1px solid var(--color-control-line);
 		border-radius: var(--radius-nav);
 		color: var(--color-muted);
 		transition:

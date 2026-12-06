@@ -34,19 +34,19 @@
 	--color-muted: #6e5236;
 	--color-subtle: #7a5e42;
 	--color-line: #d9c3a0;
+	--color-control-line: #7a4a15;
 	--color-surface: #e3cfae;
 	--color-accent: #ce7f20;
 	/* Burnt orange for small text: the vivid accent only clears 3:1 as text. */
 	--color-accent-text: #7a4a15;
+	--color-subtle-text: #7a4a15;
 	--color-accent-ink: #241708;
 	/* Focus ring: the vivid accent only reaches 2.4:1 on the light page. */
 	--color-focus: #7a4a15;
 	--color-plate: #607938;
 
-	--font-sans:
-		'Archivo', 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-	--font-mono:
-		'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-sans: 'Archivo', 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 	--radius-xs: 5px;
 	--radius-nav: 6px;
@@ -67,11 +67,6 @@
 :root {
 	--glow-accent: color-mix(in oklab, var(--color-accent) 15%, transparent);
 	--glow-plate: color-mix(in oklab, var(--color-plate) 15%, transparent);
-	/* Client logos are raster marks drawn for white paper: the plate stays
-	   light in both themes so a dark PNG or JPEG still reads. */
-	--logo-plate: #fbf7ef;
-	/* Fallback mark text stays dark on that fixed light plate. */
-	--logo-ink: #533416;
 	/* Orb glow: the accent and plate lifted in lightness and chroma so the
 	   moving wash reads on cream without darkening the text beneath it. */
 	--orb-accent: oklch(0.78 0.19 55 / 0.72);
@@ -90,21 +85,23 @@
 	--color-muted: #c9b492;
 	--color-subtle: #ad9878;
 	--color-line: rgb(238 223 199 / 0.12);
+	--color-control-line: #ad9878;
 	--color-surface: #34220e;
 	--color-accent: #ce7f20;
 	--color-accent-text: #ce7f20;
+	--color-subtle-text: #ad9878;
 	--color-accent-ink: #241708;
 	--color-focus: #ce7f20;
 	--color-plate: #607938;
 	--glow-accent: color-mix(in oklab, var(--color-accent) 25%, transparent);
 	--glow-plate: color-mix(in oklab, var(--color-plate) 18%, transparent);
-	--logo-plate: #efe6d6;
 	--orb-accent: color-mix(in oklab, var(--color-accent) 40%, transparent);
 	--orb-plate: color-mix(in oklab, var(--color-plate) 32%, transparent);
 }
 
 :root[data-theme='light'] {
 	color-scheme: light;
+	--color-control-line: #7a4a15;
 }
 
 /* System preference, unless the visitor explicitly chose light. */
@@ -117,15 +114,16 @@
 		--color-muted: #c9b492;
 		--color-subtle: #ad9878;
 		--color-line: rgb(238 223 199 / 0.12);
+		--color-control-line: #ad9878;
 		--color-surface: #34220e;
 		--color-accent: #ce7f20;
 		--color-accent-text: #ce7f20;
+		--color-subtle-text: #ad9878;
 		--color-accent-ink: #241708;
 		--color-focus: #ce7f20;
 		--color-plate: #607938;
 		--glow-accent: color-mix(in oklab, var(--color-accent) 25%, transparent);
 		--glow-plate: color-mix(in oklab, var(--color-plate) 18%, transparent);
-	--logo-plate: #efe6d6;
 		--orb-accent: color-mix(in oklab, var(--color-accent) 40%, transparent);
 		--orb-plate: color-mix(in oklab, var(--color-plate) 32%, transparent);
 	}

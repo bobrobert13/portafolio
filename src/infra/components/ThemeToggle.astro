@@ -11,7 +11,7 @@ const { label } = Astro.props;
 	data-theme-toggle
 	aria-label={label}
 	aria-pressed="false"
-	class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:border-ink/25 hover:bg-ink/5 hover:text-ink"
+	class="grid size-11 shrink-0 place-items-center rounded-full border border-control-line text-muted transition-colors hover:border-ink/40 hover:bg-ink/5 hover:text-ink"
 >
 	<svg
 		class="theme-sun size-4"
@@ -22,10 +22,12 @@ const { label } = Astro.props;
 		stroke-linecap="round"
 		aria-hidden="true"
 	>
-		<circle cx="12" cy="12" r="4"></circle>
-		<path
-			d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-		></path>
+		<circle
+			cx="12"
+			cy="12"
+			r="4"
+		></circle>
+		<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
 	</svg>
 	<svg
 		class="theme-moon size-4"

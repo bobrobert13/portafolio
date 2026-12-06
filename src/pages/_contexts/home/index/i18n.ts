@@ -44,13 +44,12 @@ interface ProjectsCopy {
 	eyebrow: string;
 	title: string;
 	description: string;
-	privacyNote: string;
 	siteLabel: string;
-	experienceLabel: string;
-	projectsLabel: string;
-	projectLabel: string;
 	participationLabel: string;
 	solutionsLabel: string;
+	detailsPrefix: string;
+	projectsLabel: string;
+	projectLabel: string;
 	cta: string;
 	items: CompanyCopy[];
 }
@@ -112,6 +111,8 @@ const es = {
 		title: 'Arte y oficio, no sobreingeniería.',
 		pauseLabel: 'Pausar citas',
 		resumeLabel: 'Reanudar citas',
+		statusLabel: 'Estado de las citas',
+		slideLabel: 'cita',
 		items: [
 			{
 				reflection: 'Quitar también es una forma de cuidar lo que queda.',
@@ -134,8 +135,7 @@ const es = {
 			},
 			{
 				reflection: 'Lo que no sirve ni conmueve solo ocupa sitio.',
-				quote:
-					'No tengas en casa nada que no sepas que es útil o que no creas que es bello.',
+				quote: 'No tengas en casa nada que no sepas que es útil o que no creas que es bello.',
 				author: 'William Morris',
 				work: 'The Beauty of Life, 1880',
 			},
@@ -194,8 +194,7 @@ const es = {
 			'De una primera versión a una base que pueda crecer. Trabajo con negocios y personas que necesitan claridad sobre el problema antes de elegir la tecnología.',
 		badge: 'Disponibilidad',
 		subheading: 'Haz sitio al siguiente paso.',
-		detail:
-			'Cuéntame qué estás construyendo y dónde necesitas una mano. Respondo por chat.',
+		detail: 'Cuéntame qué estás construyendo y dónde necesitas una mano. Respondo por chat.',
 		meta: [
 			{
 				label: 'Enfoque',
@@ -236,15 +235,13 @@ const es = {
 		eyebrow: 'Proyectos · Soluciones',
 		title: 'Experiencia y soluciones.',
 		description:
-			'Tres empresas: OrinocoDev y sus clientes, GLG y Colegio Simón Bolívar.',
-		privacyNote:
-			'Repositorios privados de cada empresa · Equipos de 2 personas como máximo.',
+			'He trabajado con tres empresas en lo que llevo de carrera; aquí tienes una muestra de lo que construí con cada una.',
 		siteLabel: 'Sitio web',
-		experienceLabel: 'Empresas',
-		projectsLabel: 'Proyectos',
-		projectLabel: 'Proyecto',
 		participationLabel: 'Mi participación',
 		solutionsLabel: 'Soluciones',
+		detailsPrefix: 'Ver',
+		projectsLabel: 'proyectos',
+		projectLabel: 'proyecto',
 		cta: 'Hablemos',
 		items: [
 			{
@@ -255,7 +252,8 @@ const es = {
 				mark: 'OD',
 				logo: orinocodevLogo,
 				instagram: ['https://www.instagram.com/orinoco_dev/'],
-				context: 'Estudio de desarrollo: los clientes a los que di servicio.',
+				context:
+					'Estudio de servicios tecnológicos para empresas: desarrollo de apps web y Android, sistemas de gestión y emprendimientos propios.',
 				projects: [
 					{
 						slug: 'cuantia',
@@ -304,8 +302,7 @@ const es = {
 						solutions: [
 							{
 								title: 'Auditoría con corrección',
-								detail:
-									'Compara apuntes y saldos, detecta descuadres y guía la reparación.',
+								detail: 'Compara apuntes y saldos, detecta descuadres y guía la reparación.',
 							},
 							{
 								title: 'Órdenes sin duplicados',
@@ -314,8 +311,7 @@ const es = {
 							},
 							{
 								title: 'Saldos exactos',
-								detail:
-									'Montos y comisiones con precisión decimal, sin errores de redondeo.',
+								detail: 'Montos y comisiones con precisión decimal, sin errores de redondeo.',
 							},
 							{
 								title: 'Soporte en vivo',
@@ -542,12 +538,12 @@ const es = {
 							},
 							{
 								title: 'Adelantos que se descuentan solos',
-								detail:
-									'El saldo se aplica a los cobros siguientes en orden, sin cálculo manual.',
+								detail: 'El saldo se aplica a los cobros siguientes en orden, sin cálculo manual.',
 							},
 							{
 								title: 'Bolívares al día',
-								detail: 'Cada operación queda convertida con la tasa del Banco Central del momento.',
+								detail:
+									'Cada operación queda convertida con la tasa del Banco Central del momento.',
 							},
 							{
 								title: 'Facturas sin errores',
@@ -573,6 +569,7 @@ const es = {
 		countLabel: 'herramientas',
 		detailLabel: 'Para qué lo uso',
 		tabsLabel: 'Grupos de herramientas',
+		statusPrefix: 'Grupo seleccionado:',
 		groups: [
 			{
 				slug: 'interface',
@@ -650,7 +647,10 @@ const es = {
 				note: 'Agentes, skills y contexto.',
 				items: [
 					{ name: 'Oh My Pi (OMP)', use: 'Agente con LSP/DAP, subagentes y skills.' },
-					{ name: 'Agent skills', use: 'Accesibilidad, rendimiento, SEO, seguridad y documentación.' },
+					{
+						name: 'Agent skills',
+						use: 'Accesibilidad, rendimiento, SEO, seguridad y documentación.',
+					},
 					{ name: 'Context engineering', use: 'Contexto curado para que el modelo acierte.' },
 				],
 			},

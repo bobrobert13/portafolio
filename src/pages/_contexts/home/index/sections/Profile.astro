@@ -6,9 +6,7 @@ import { homeCopy } from '../i18n';
 const copy = homeCopy;
 const about = copy.about;
 const profile = copy.profile;
-const contactHref = site.contactEmail
-	? `mailto:${site.contactEmail}`
-	: '#perfil-contacto';
+const contactHref = site.contactEmail ? `mailto:${site.contactEmail}` : '#perfil-contacto';
 const socials = [
 	{ label: profile.linkedin, href: site.socials.linkedin },
 	{ label: profile.github, href: site.socials.github },
@@ -20,58 +18,49 @@ const socials = [
 	class="section-glow flex flex-col justify-center border-b border-line px-[1.125rem] pt-14 pb-28 md:px-6 md:pb-24 lg:px-11 lg:py-[4.875rem]"
 >
 	<div class="mx-auto w-full max-w-[88rem]">
-		<h2
-			class="profile-reveal profile-head max-w-[14ch] text-[clamp(2.75rem,5.2vw,5.5rem)] leading-[0.95] tracking-[-0.035em]"
-		>
+		<h2 class="profile-reveal profile-head max-w-[14ch] text-[clamp(2.75rem,5.2vw,5.5rem)] leading-[0.95] tracking-[-0.035em]">
 			{about.greeting} {site.author}.
 		</h2>
 
-		<div
-			class="mt-10 grid gap-9 border-t border-line pt-9 md:mt-12 md:grid-cols-2 md:pt-11 lg:mt-16 lg:grid-cols-3 lg:gap-12 lg:pt-14"
-		>
-			{
-				about.paragraphs.map((paragraph) => (
-					<p
-						class="profile-reveal profile-body max-w-[52ch] text-[17px] leading-[1.78] text-muted"
-					>
-						{paragraph}
-					</p>
-				))
-			}
+		<div class="mt-10 grid gap-9 border-t border-line pt-9 md:mt-12 md:grid-cols-2 md:pt-11 lg:mt-16 lg:grid-cols-3 lg:gap-12 lg:pt-14">
+			{about.paragraphs.map((paragraph) => (
+				<p class="profile-reveal profile-body max-w-[52ch] text-[1.0625rem] leading-[1.78] text-muted">
+					{paragraph}
+				</p>
+			))}
 
 			<div
 				id="perfil-contacto"
 				class="profile-reveal profile-contact flex flex-col items-start md:col-span-2 lg:col-span-1 lg:border-s lg:border-line lg:ps-10"
 			>
 				<p class="eyebrow">{profile.contactEyebrow}</p>
-				<p class="mt-3 max-w-[28rem] text-[15px] leading-[1.7] text-muted">
+				<p class="mt-3 max-w-[28rem] text-[0.9375rem] leading-[1.7] text-muted">
 					{profile.contactLead}
 				</p>
 				<div class="mt-5 flex flex-wrap gap-2">
-					{
-						site.contactEmail && (
-							<a
-								class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3.5 py-2 text-[12px] font-medium text-accent-text transition-colors duration-150 hover:border-accent/50 hover:bg-accent/10"
-								href={contactHref}
-							>
-								{profile.emailLabel}
-								<ArrowIcon class="size-3.5 shrink-0" />
-							</a>
-						)
-					}
-					{
-						socials.map((social) => (
-							<a
-								class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-[12px] font-medium text-ink/80 transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 hover:text-accent-text"
-								href={social.href}
-								target="_blank"
-								rel="me noopener noreferrer"
-							>
-								{social.label}
-								<ArrowIcon direction="up-right" class="size-3.5 shrink-0" />
-							</a>
-						))
-					}
+					{site.contactEmail && (
+						<a
+							class="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3.5 py-2 text-[0.75rem] font-medium text-accent-text transition-colors duration-150 hover:border-accent/50 hover:bg-accent/10"
+							href={contactHref}
+						>
+							{profile.emailLabel}
+							<ArrowIcon class="size-3.5 shrink-0" />
+						</a>
+					)}
+					{socials.map((social) => (
+						<a
+							class="inline-flex min-h-11 items-center gap-2 rounded-full border border-control-line px-3.5 py-2 text-[0.75rem] font-medium text-ink/80 transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 hover:text-accent-text"
+							href={social.href}
+							target="_blank"
+							rel="me noopener noreferrer"
+						>
+							{social.label}
+							<ArrowIcon
+								direction="up-right"
+								class="size-3.5 shrink-0"
+							/>
+						</a>
+					))}
 				</div>
 			</div>
 		</div>
@@ -93,20 +82,10 @@ const socials = [
 		--rise: 1.5rem;
 		--lag: 0;
 		--span: calc(1 - var(--lag));
-		--enter: clamp(
-			0,
-			calc((1 - var(--drift, 0) - var(--lag)) / var(--span)),
-			1
-		);
-		--exit: clamp(
-			0,
-			calc((-1 * var(--drift, 0) - var(--lag)) / var(--span)),
-			1
-		);
-		opacity: calc(var(--enter) * (1 - var(--exit)));
-		transform: translateY(
-			calc((1 - var(--enter)) * var(--rise) - var(--exit) * var(--rise) * 0.6)
-		);
+		--enter: clamp(0, calc((1 - var(--drift, 0) - var(--lag)) / var(--span)), 1);
+		--exit: clamp(0, calc((-1 * var(--drift, 0) - var(--lag)) / var(--span)), 1);
+		opacity: 1;
+		transform: none;
 	}
 
 	.profile-head {
@@ -128,14 +107,12 @@ const socials = [
 		--rise: 1.5rem;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.profile-reveal {
-			--rise: 0.4rem;
-		}
+	.profile-contact a {
+		min-height: 2.75rem;
 	}
 
 	@supports (animation-timeline: view()) {
-		@media (max-width: 1023px) {
+		@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
 			.profile-reveal {
 				animation:
 					profile-in linear both,
@@ -163,12 +140,15 @@ const socials = [
 					entry 28% entry 100%,
 					exit 28% exit 100%;
 			}
+		}
+	}
 
-			@media (prefers-reduced-motion: reduce) {
-				.profile-reveal {
-					animation-name: profile-in-fade, profile-out-fade;
-				}
-			}
+	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+		.profile-reveal {
+			opacity: calc(var(--enter) * (1 - var(--exit)));
+			transform: translateY(
+				calc((1 - var(--enter)) * var(--rise) - var(--exit) * var(--rise) * 0.6)
+			);
 		}
 	}
 

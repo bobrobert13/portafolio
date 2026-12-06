@@ -23,15 +23,15 @@ lugar para capturas de producto.
 - Solo la sección de proyectos deja de ser una pantalla `100dvh`: se marca con
   `slide--tall` y `slides.css` la vuelve `position: relative`, altura automática y
   `overflow: visible`.
-- El contenido se lee de corrido: cada empresa abre un capítulo y cada proyecto un
-  caso con portada 16:10, descripción, participación y soluciones.
+- Cada empresa abre un capítulo y cada proyecto una ficha de texto. La descripción
+  permanece visible; participación y soluciones se expanden con `<details>` nativo.
 - El botón flotante de sección se oculta mientras el capítulo es la pantalla
   actual; la cabecera fija conserva la navegación.
 - El script de página deja de suponer alturas iguales: mide cada hoja, deriva los
   tops acumulados y los recalcula con `ResizeObserver`, `resize`, `load` y fuentes.
   El drift y el fundido del capítulo quedan en cero.
-- Las capturas son opcionales: sin imagen se dibuja una placa con monograma, folio
-  y empresa. Una imagen sin `coverAlt` no se muestra.
+- Los logos son opcionales y decorativos si el nombre aparece en texto. No se
+  inventan capturas de producto ni métricas.
 
 ## Alternativas consideradas
 
@@ -61,7 +61,8 @@ lugar para capturas de producto.
 - El sistema de pantallas tiene una excepción documentada: ocho hojas fijas y un
   capítulo de lectura.
 - El contador, los saltos por ancla y el drift dependen de la medición; las
-  portadas perezosas obligan a observar el layout.
-- Sin JavaScript el capítulo se lee completo; solo se pierde el botón flotante.
+  imágenes perezosas obligan a observar el layout.
+- Sin JavaScript se mantienen los detalles nativos; solo se pierde el botón
+  flotante de sección.
 - `PRODUCT.md`, `DESIGN.md` y `docs/system-design.md` describen el capítulo, no la
   ficha con scroll.

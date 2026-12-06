@@ -29,9 +29,9 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 
 ## Capabilities and Constraints
 
-- Astro estático en un solo idioma; siete secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural.
+- Astro estático en un solo idioma; siete secciones del home en pantallas apiladas de `100dvh` desde 1024 × 720 px y el capítulo «Experiencia y soluciones» a altura natural. Con escala de pantalla alta, las hojas vuelven a flujo natural.
 - La oferta cubre el producto completo: interfaz, API, datos, pruebas y despliegue.
-- Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, scroll, cascada del proceso, cascada del manifiesto, chat, entrada del kit); el navegador de empresas no usa JavaScript.
+- Cero hidratación: Vue solo en build. Los comportamientos son scripts explícitos y pequeños (tema, menú móvil, scroll, carrusel de citas, selección de herramientas, cascadas, chat y entrada del kit); Proyectos conserva detalles nativos.
 - Sin router, estado global, content collections, tests ni comprobación de tipos independiente.
 - Tokens en `src/infra/styles/theme.css`; utilidades en `utilities.css`; sin `tailwind.config.js`.
 - La sección de proyectos es el único tramo de altura natural: se lee de corrido, sin scroll interno. Cada proyecto es una ficha de texto, sin imagen ni portada.
@@ -64,4 +64,4 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 
 ## Accessibility & Inclusion
 
-HTML semántico, navegación por teclado y contraste comprobado. La sección de proyectos no oculta contenido tras controles: todo el texto existe en el flujo. `prefers-reduced-motion` desactiva el suavizado de rueda y reduce el desplazamiento del perfil; las animaciones ambientales se mantienen por decisión explícita.
+HTML semántico, navegación por teclado y contraste comprobado. Proyectos usa `<details>/<summary>` por decisión de producto; el texto está en el HTML, aunque las fichas se abren bajo demanda. Herramientas conserva radios nativos; sin JavaScript, los paneles se leen en secuencia. Las animaciones ambientales corren siempre, también con `prefers-reduced-motion`; esa preferencia solo cancela las entradas animadas. En móvil la navegación vive en un menú de hamburguesa nativo.

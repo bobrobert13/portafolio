@@ -108,6 +108,17 @@
 	animation-delay: var(--orb-delay, 0s);
 }
 
+/*
+ * Ambient orbs run by default and are part of the section identity, so they are
+ * not switched off by a reduced-motion preference (documented product decision).
+ * Only the glide blur is dropped; it is interaction feedback, not ambience.
+ */
+@media (prefers-reduced-motion: reduce) {
+	:root[data-scrolling] .scroll-blur {
+		transition: none;
+	}
+}
+
 /* Orb path from the referenced CodePen: a slow loop across the section. */
 @keyframes ambient-orbit {
 	0% {
@@ -208,10 +219,4 @@
 /* Offstage sheets (not yet entered or already covered) park their loops. */
 .slide.is-offstage .ambient-orb {
 	animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.ambient-orb {
-		animation: none;
-	}
 }

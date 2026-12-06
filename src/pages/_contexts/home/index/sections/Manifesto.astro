@@ -8,12 +8,18 @@ const copy = homeCopy.manifesto;
 	id="manifiesto"
 	class="relative isolate flex flex-col justify-center border-b border-line px-[1.125rem] py-13 md:px-6 md:py-14 lg:px-11 lg:py-19"
 >
-	<div class="ambient-field" aria-hidden="true">
+	<div
+		class="ambient-field"
+		aria-hidden="true"
+	>
 		<span class="ambient-orb orb-manifesto-a"></span>
 		<span class="ambient-orb orb-manifesto-b"></span>
 	</div>
 
-	<div class="slide-anim manifesto mx-auto w-full max-w-[80rem]" data-manifesto>
+	<div
+		class="slide-anim manifesto mx-auto w-full max-w-[80rem]"
+		data-manifesto
+	>
 		<header class="manifesto-head">
 			<div>
 				<h2 class="manifesto-title">{copy.title}</h2>
@@ -22,30 +28,46 @@ const copy = homeCopy.manifesto;
 		</header>
 
 		<div class="manifesto-spine">
-			<span class="manifesto-axis" aria-hidden="true"></span>
-			<span class="manifesto-pulse" aria-hidden="true"></span>
+			<span
+				class="manifesto-axis"
+				aria-hidden="true"
+			></span>
+			<span
+				class="manifesto-pulse"
+				aria-hidden="true"
+			></span>
 
-			<ul class="manifesto-list" role="list">
-				{
-					copy.cards.map((card, index) => (
-						<li class="manifesto-station" style={`--i:${index}`}>
-							{index % 2 === 0 && (
-								<div class="manifesto-copy left">
-									<span class="manifesto-word">{card.title}</span>
-									<p class="manifesto-detail">{card.detail}</p>
-								</div>
-							)}
-							<span class="manifesto-branch" aria-hidden="true" />
-							<span class="manifesto-dot" aria-hidden="true" />
-							{index % 2 === 1 && (
-								<div class="manifesto-copy right">
-									<span class="manifesto-word">{card.title}</span>
-									<p class="manifesto-detail">{card.detail}</p>
-								</div>
-							)}
-						</li>
-					))
-				}
+			<ul
+				class="manifesto-list"
+				role="list"
+			>
+				{copy.cards.map((card, index) => (
+					<li
+						class="manifesto-station"
+						style={`--i:${index}`}
+					>
+						{index % 2 === 0 && (
+							<div class="manifesto-copy left">
+								<h3 class="manifesto-word">{card.title}</h3>
+								<p class="manifesto-detail">{card.detail}</p>
+							</div>
+						)}
+						<span
+							class="manifesto-branch"
+							aria-hidden="true"
+						/>
+						<span
+							class="manifesto-dot"
+							aria-hidden="true"
+						/>
+						{index % 2 === 1 && (
+							<div class="manifesto-copy right">
+								<h3 class="manifesto-word">{card.title}</h3>
+								<p class="manifesto-detail">{card.detail}</p>
+							</div>
+						)}
+					</li>
+				))}
 			</ul>
 		</div>
 	</div>
@@ -187,6 +209,7 @@ const copy = homeCopy.manifesto;
 
 	.manifesto-word {
 		display: block;
+		margin: 0;
 		font-size: clamp(1.15rem, 1.7vw, 1.55rem);
 		line-height: 1.1;
 		letter-spacing: -0.025em;
@@ -221,48 +244,50 @@ const copy = homeCopy.manifesto;
 	 * without JavaScript the manifesto is visible. Each station keeps its own
 	 * `--i`, so lines, dots and text arrive one after another.
 	 */
-	.manifesto.is-animated .manifesto-copy {
-		opacity: 0;
-		translate: 0 0.75rem;
-	}
+	@media (prefers-reduced-motion: no-preference) {
+		.manifesto.is-animated .manifesto-copy {
+			opacity: 0;
+			translate: 0 0.75rem;
+		}
 
-	.manifesto.is-animated .manifesto-dot {
-		opacity: 0;
-		scale: 0.4;
-	}
+		.manifesto.is-animated .manifesto-dot {
+			opacity: 0;
+			scale: 0.4;
+		}
 
-	.manifesto.is-animated .manifesto-branch {
-		opacity: 0;
-	}
+		.manifesto.is-animated .manifesto-branch {
+			opacity: 0;
+		}
 
-	.manifesto.is-animated .manifesto-axis {
-		transform: scaleY(0);
-	}
+		.manifesto.is-animated .manifesto-axis {
+			transform: scaleY(0);
+		}
 
-	.manifesto.is-animated.is-visible .manifesto-copy {
-		opacity: 1;
-		translate: 0 0;
-		transition:
-			opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms),
-			translate 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms);
-	}
+		.manifesto.is-animated.is-visible .manifesto-copy {
+			opacity: 1;
+			translate: 0 0;
+			transition:
+				opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms),
+				translate 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms);
+		}
 
-	.manifesto.is-animated.is-visible .manifesto-dot {
-		opacity: 1;
-		scale: 1;
-		transition:
-			opacity 320ms ease calc(120ms + var(--i, 0) * 90ms),
-			scale 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--i, 0) * 90ms);
-	}
+		.manifesto.is-animated.is-visible .manifesto-dot {
+			opacity: 1;
+			scale: 1;
+			transition:
+				opacity 320ms ease calc(120ms + var(--i, 0) * 90ms),
+				scale 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--i, 0) * 90ms);
+		}
 
-	.manifesto.is-animated.is-visible .manifesto-branch {
-		opacity: 1;
-		transition: opacity 420ms ease calc(180ms + var(--i, 0) * 90ms);
-	}
+		.manifesto.is-animated.is-visible .manifesto-branch {
+			opacity: 1;
+			transition: opacity 420ms ease calc(180ms + var(--i, 0) * 90ms);
+		}
 
-	.manifesto.is-animated.is-visible .manifesto-axis {
-		transform: scaleY(1);
-		transition: transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms;
+		.manifesto.is-animated.is-visible .manifesto-axis {
+			transform: scaleY(1);
+			transition: transform 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms;
+		}
 	}
 
 	/* The sheet pauses its ambient loops while offstage; the pulse follows. */
@@ -321,21 +346,11 @@ const copy = homeCopy.manifesto;
 		}
 	}
 
-	/* The site keeps its motion here; reduced motion removes displacement
-	   and scale, the manifesto still fades in on the same cascade. */
-	@media (prefers-reduced-motion: reduce) {
-		.manifesto-pulse {
-			display: none;
-		}
-
-		.manifesto.is-animated .manifesto-copy {
-			translate: none;
-		}
-
-		.manifesto.is-animated .manifesto-dot {
-			scale: 1;
-		}
-	}
+	/*
+	 * Ambient motion is part of the identity and runs by default; the pulse is
+	 * not hidden by a reduced-motion request. The entry cascade already never
+	 * starts under reduced motion, so its displacements are skipped in script.
+	 */
 
 	/* Breathe variant: the fog swells in place behind the spine. */
 	.orb-manifesto-a {

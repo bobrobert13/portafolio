@@ -16,7 +16,7 @@
  * mobile layout would not fit inside one screen.
  */
 
-@media (min-width: 1024px) and (min-height: 720px) {
+@media (min-width: 1024px) and (min-height: 720px) and (max-resolution: 1.49dppx) {
 	html:has(.slide-stack) {
 		scroll-padding-top: 0;
 	}
@@ -64,10 +64,6 @@
 
 	.slide--tall > section {
 		height: auto;
-	}
-
-	.slide--tall .projects-head {
-		padding-top: 5.5rem;
 	}
 
 	/* Keep every desktop layout inside one sheet. */

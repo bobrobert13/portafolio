@@ -70,6 +70,12 @@
 		outline-offset: 3px;
 	}
 
+	@media (forced-colors: active) {
+		:focus-visible {
+			outline-color: Highlight;
+		}
+	}
+
 	::selection {
 		background-color: var(--color-accent);
 		color: var(--color-accent-ink);
@@ -95,6 +101,23 @@
 
 		:root:not([data-theme='light']) .theme-moon {
 			display: none;
+		}
+	}
+
+	@media (prefers-contrast: more) {
+		:root {
+			--color-line: var(--color-control-line);
+		}
+	}
+
+	@media (forced-colors: active) {
+		:root {
+			--color-ink: CanvasText;
+			--color-muted: CanvasText;
+			--color-subtle-text: CanvasText;
+			--color-line: CanvasText;
+			--color-control-line: ButtonText;
+			--color-focus: Highlight;
 		}
 	}
 

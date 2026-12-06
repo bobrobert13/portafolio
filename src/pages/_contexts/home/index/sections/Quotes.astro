@@ -7,53 +7,87 @@ const total = String(copy.items.length).padStart(2, '0');
 
 <section
 	id="citas"
+	role="region"
 	aria-labelledby="citas-title"
+	aria-roledescription="carrusel"
 	class="relative isolate border-b border-line bg-page"
 >
-	<div
-		class="slide-anim flex min-h-full flex-col justify-center px-[1.125rem] pt-13 pb-12 md:px-6 md:pt-14 lg:px-11 lg:py-16"
-	>
-		<div class="quote-panel" data-quote-rotator>
-			<h2 id="citas-title" class="sr-only">{copy.title}</h2>
+	<div class="slide-anim flex min-h-full flex-col justify-center px-[1.125rem] pt-13 pb-12 md:px-6 md:pt-14 lg:px-11 lg:py-16">
+		<div
+			class="quote-panel"
+			data-quote-rotator
+			data-quote-status-prefix={copy.statusLabel}
+		>
+			<h2
+				id="citas-title"
+				class="sr-only"
+			>
+				{copy.title}
+			</h2>
 
-			<ul id="quote-sequence" class="quote-sequence" role="list">
-				{
-					copy.items.map((item) => (
-						<li class="quote-slide" data-quote>
-							<p class="quote-reflection">{item.reflection}</p>
+			<ul
+				id="quote-sequence"
+				class="quote-sequence"
+				role="list"
+			>
+				{copy.items.map((item, index) => (
+					<li
+						class="quote-slide"
+						data-quote
+						role="group"
+						aria-roledescription={copy.slideLabel}
+						aria-label={`${index + 1} de ${total}`}
+					>
+						<p class="quote-reflection">{item.reflection}</p>
 
-							<div class="quote-body">
-								<blockquote>
-									<p>“{item.quote}”</p>
-								</blockquote>
-								<p class="quote-byline">
-									<span class="quote-author">{item.author}</span>
-									<span class="quote-work">
-										<cite>{item.work}</cite>
-									</span>
-								</p>
-							</div>
-						</li>
-					))
-				}
+						<div class="quote-body">
+							<blockquote>
+								<p>“{item.quote}”</p>
+							</blockquote>
+							<p class="quote-byline">
+								<span class="quote-author">{item.author}</span>
+								<span class="quote-work">
+									<cite>{item.work}</cite>
+								</span>
+							</p>
+						</div>
+					</li>
+				))}
 			</ul>
 
-		<div class="quote-controls" data-quote-controls hidden>
-			<button
-				type="button"
-				class="quote-pause"
-				data-quote-pause
-				aria-pressed="false"
-				aria-label={copy.pauseLabel}
-				data-pause-label={copy.pauseLabel}
-				data-resume-label={copy.resumeLabel}
+			<div
+				class="quote-controls"
+				data-quote-controls
+				hidden
 			>
-				<span class="quote-pause-icon" aria-hidden="true"></span>
-			</button>
-			<span class="quote-counter" data-quote-counter aria-hidden="true">
-				01 / {total}
-			</span>
-		</div>
+				<button
+					type="button"
+					class="quote-pause"
+					data-quote-pause
+					aria-label={copy.pauseLabel}
+					data-pause-label={copy.pauseLabel}
+					data-resume-label={copy.resumeLabel}
+				>
+					<span
+						class="quote-pause-icon"
+						aria-hidden="true"
+					></span>
+				</button>
+				<span
+					class="quote-counter"
+					data-quote-counter
+					aria-hidden="true"
+				>
+					01 / {total}
+				</span>
+			</div>
+			<p
+				class="sr-only"
+				data-quote-status
+				role="status"
+				aria-live="polite"
+				aria-atomic="true"
+			></p>
 		</div>
 	</div>
 </section>
@@ -65,17 +99,20 @@ const total = String(copy.items.length).padStart(2, '0');
 		const slides = Array.from(rotator.querySelectorAll<HTMLElement>('[data-quote]'));
 		const controls = rotator.querySelector<HTMLElement>('[data-quote-controls]');
 		const counter = rotator.querySelector<HTMLElement>('[data-quote-counter]');
+		const status = rotator.querySelector<HTMLElement>('[data-quote-status]');
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-		if (slides.length > 1 && controls && counter && !reducedMotion.matches) {
+		if (slides.length > 1 && controls && counter && status) {
 			const total = String(slides.length).padStart(2, '0');
 			const pause = rotator.querySelector<HTMLButtonElement>('[data-quote-pause]');
 			let index = 0;
 			let timer = 0;
 			let visible = false;
 			let paused = false;
+			const pauseLabel = pause?.dataset.pauseLabel ?? '';
+			const resumeLabel = pause?.dataset.resumeLabel ?? '';
 
-			const show = (next: number) => {
+			const show = (next: number, announce = false) => {
 				index = next;
 				slides.forEach((slide, i) => {
 					const active = i === index;
@@ -83,12 +120,16 @@ const total = String(copy.items.length).padStart(2, '0');
 					slide.classList.toggle('is-active', active);
 				});
 				counter.textContent = `${String(index + 1).padStart(2, '0')} / ${total}`;
+				if (announce) {
+					const prefix = rotator.dataset.quoteStatusPrefix ?? '';
+					status.textContent = `${prefix} ${index + 1} de ${slides.length}`;
+				}
 			};
 
 			const start = () => {
 				window.clearInterval(timer);
 				if (!visible || paused) return;
-				timer = window.setInterval(() => show((index + 1) % slides.length), 7000);
+				timer = window.setInterval(() => show((index + 1) % slides.length, true), 7000);
 			};
 
 			const stop = () => {
@@ -96,24 +137,36 @@ const total = String(copy.items.length).padStart(2, '0');
 				timer = 0;
 			};
 
-			pause?.addEventListener('click', () => {
-				paused = !paused;
-				pause.setAttribute('aria-pressed', String(paused));
-				pause.setAttribute(
-					'aria-label',
-					paused
-						? (pause.dataset.resumeLabel ?? 'Resume')
-						: (pause.dataset.pauseLabel ?? 'Pause'),
-				);
+			const setPaused = (next: boolean) => {
+				paused = next;
+				if (pause) {
+					pause.dataset.paused = String(paused);
+					pause.setAttribute('aria-label', paused ? resumeLabel : pauseLabel);
+				}
 				if (paused) stop();
 				else start();
+			};
+
+			pause?.addEventListener('click', () => {
+				setPaused(!paused);
 			});
+			rotator.addEventListener('focusin', () => setPaused(true));
+			rotator.addEventListener('pointerdown', () => setPaused(true), { passive: true });
 
-			rotator.dataset.rotating = 'true';
-			controls.hidden = false;
-			show(0);
+			let observer: IntersectionObserver | null = null;
 
-			const observer =
+			const setStatic = () => {
+				stop();
+				observer?.disconnect();
+				rotator.removeAttribute('data-rotating');
+				slides.forEach((slide) => {
+					slide.hidden = false;
+					slide.classList.remove('is-active');
+				});
+				controls.hidden = true;
+			};
+
+			observer =
 				'IntersectionObserver' in window
 					? new IntersectionObserver(
 							(entries) => {
@@ -127,9 +180,17 @@ const total = String(copy.items.length).padStart(2, '0');
 						)
 					: null;
 
-			if (observer) {
-				observer.observe(rotator);
+			if (reducedMotion.matches) {
+				setStatic();
 			} else {
+				rotator.dataset.rotating = 'true';
+				controls.hidden = false;
+				show(0);
+			}
+
+			if (observer && !reducedMotion.matches) {
+				observer.observe(rotator);
+			} else if (!reducedMotion.matches) {
 				visible = true;
 				start();
 			}
@@ -139,16 +200,8 @@ const total = String(copy.items.length).padStart(2, '0');
 				else start();
 			});
 
-			reducedMotion.addEventListener?.('change', (event) => {
-				if (!event.matches) return;
-				stop();
-				observer?.disconnect();
-				rotator.removeAttribute('data-rotating');
-				slides.forEach((slide) => {
-					slide.hidden = false;
-					slide.classList.remove('is-active');
-				});
-				controls.hidden = true;
+			reducedMotion.addEventListener('change', (event) => {
+				if (event.matches) setStatic();
 			});
 		}
 	}
@@ -160,6 +213,17 @@ const total = String(copy.items.length).padStart(2, '0');
 		padding: 0;
 		list-style: none;
 		border-bottom: 1px solid var(--color-line);
+	}
+
+	.quote-panel[data-rotating='true'] [data-quote-status]:not(:empty) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	.quote-slide {
@@ -208,7 +272,7 @@ const total = String(copy.items.length).padStart(2, '0');
 		font-family: var(--font-mono);
 		font-size: 0.5625rem;
 		line-height: 1.5;
-		color: var(--color-subtle);
+		color: var(--color-subtle-text);
 	}
 
 	.quote-work cite {
@@ -278,15 +342,15 @@ const total = String(copy.items.length).padStart(2, '0');
 		font-size: 0.5625rem;
 		line-height: 1;
 		letter-spacing: 0.08em;
-		color: var(--color-subtle);
+		color: var(--color-subtle-text);
 	}
 
 	.quote-pause {
 		display: inline-grid;
 		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		border: 1px solid var(--color-line);
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		border: 1px solid var(--color-control-line);
 		border-radius: 50%;
 		background: transparent;
 		color: var(--color-muted);
@@ -310,7 +374,7 @@ const total = String(copy.items.length).padStart(2, '0');
 		border-right: 2px solid currentColor;
 	}
 
-	.quote-pause[aria-pressed='true'] .quote-pause-icon {
+	.quote-pause[data-paused='true'] .quote-pause-icon {
 		width: 0;
 		height: 0;
 		border-left: 0.5625rem solid currentColor;

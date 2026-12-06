@@ -13,18 +13,23 @@ const { src, size } = Astro.props;
 const asset = typeof src === 'string' ? null : src;
 ---
 
-{
-	asset ? (
-		<Image
-			src={asset}
-			alt=""
-			width={size * 2}
-			format="webp"
-			loading="lazy"
-			decoding="async"
-			quality={90}
-		/>
-	) : (
-		<img src={src as string} alt="" width={size} height={size} loading="lazy" decoding="async" />
-	)
-}
+{asset ? (
+	<Image
+		src={asset}
+		alt=""
+		width={size * 2}
+		format="webp"
+		loading="lazy"
+		decoding="async"
+		quality={90}
+	/>
+) : (
+	<img
+		src={src as string}
+		alt=""
+		width={size}
+		height={size}
+		loading="lazy"
+		decoding="async"
+	/>
+)}

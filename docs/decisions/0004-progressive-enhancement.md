@@ -29,7 +29,12 @@ Adoptar **mejora progresiva** como regla de arquitectura:
 5. Los scripts consultan las mismas media queries que el CSS y se desactivan
    cuando la función no aplica.
 6. El estado persistido (tema) se aplica antes del primer pintado para evitar
-   parpadeo, con un script inline mínimo en `<head>`.
+   parpadeos, con un script inline mínimo.
+7. Las animaciones ambientales corren siempre. `prefers-reduced-motion` cancela
+   las animaciones de entrada; estas, además, solo se aplican tras comprobar que
+   existe `IntersectionObserver`.
+8. En móvil la navegación usa un `<button>` de hamburguesa con el Popover API;
+   sin soporte queda en flujo bajo el header, sin ocultar enlaces.
 
 ## Alternativas consideradas
 
@@ -57,9 +62,9 @@ Adoptar **mejora progresiva** como regla de arquitectura:
 ## Consecuencias
 
 - El contenido nunca depende de un script. Sin JavaScript se pierden el selector
-  de tema, el navegador de secciones y el detalle de proyectos (un `<button>` que
-  abre un `<dialog>`); el contenido, el tema del sistema y las pantallas apiladas
-  permanecen.
+  de tema, el menú desplegable móvil y el navegador flotante de secciones; los
+  enlaces de sección quedan en flujo bajo el header. Proyectos conserva
+  `<details>/<summary>` y Herramientas muestra sus paneles en orden lineal.
 - La tabla de scripts de §6 es la lista cerrada de JavaScript permitido. Añadir
   otro exige justificarlo y actualizar la tabla.
 - Los scripts deben respetar puntero fino, `prefers-reduced-motion` y paneles con

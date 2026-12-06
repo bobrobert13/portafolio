@@ -9,7 +9,7 @@ import { t } from '@/i18n/ui';
 interface Props {
 	title: string;
 	description: string;
-	/** Route path, e.g. `''` for `/` or `'prototipos/influencias-a'`. */
+	/** Route path, e.g. `''` for `/` or `'404'` for a subpage. */
 	path?: string;
 	/** Keeps error pages out of the index and drops their canonical metadata. */
 	noindex?: boolean;
@@ -17,13 +17,7 @@ interface Props {
 	schemaType?: 'WebPage' | 'ProfilePage';
 }
 
-const {
-	title,
-	description,
-	path = '',
-	noindex = false,
-	schemaType = 'WebPage',
-} = Astro.props;
+const { title, description, path = '', noindex = false, schemaType = 'WebPage' } = Astro.props;
 
 const toAbsoluteUrl = (routePath: string) => {
 	const clean = routePath.replace(/^\/+|\/+$/g, '');
@@ -60,13 +54,7 @@ const jsonLd = {
 			url: `${site.url}/`,
 			image: ogImageObject,
 			...(site.contactEmail ? { email: site.contactEmail } : {}),
-			knowsAbout: [
-				'Astro',
-				'Vue',
-				'TypeScript',
-				'Web accessibility',
-				'Static site generation',
-			],
+			knowsAbout: ['Astro', 'Vue', 'TypeScript', 'Web accessibility', 'Static site generation'],
 			sameAs: [site.socials.linkedin, site.socials.github],
 		},
 		{
@@ -99,10 +87,7 @@ const navItems = [
 	{ key: 'nav.tools' as const, href: sectionHref('herramientas') },
 ];
 
-const footerSections = [
-	{ key: 'nav.home' as const, href: homeHref },
-	...navItems,
-];
+const footerSections = [{ key: 'nav.home' as const, href: homeHref }, ...navItems];
 ---
 
 <!doctype html>
@@ -123,61 +108,163 @@ const footerSections = [
 			   after layout, so the browser must not restore an older scroll. */
 			if (location.hash) history.scrollRestoration = 'manual';
 		</script>
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#eedfc7" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#241708" media="(prefers-color-scheme: dark)" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1"
+		/>
+		<meta
+			name="text-scale"
+			content="scale"
+		/>
+		<meta
+			name="generator"
+			content={Astro.generator}
+		/>
+		<meta
+			name="theme-color"
+			content="#eedfc7"
+			media="(prefers-color-scheme: light)"
+		/>
+		<meta
+			name="theme-color"
+			content="#241708"
+			media="(prefers-color-scheme: dark)"
+		/>
 		<title>{title}</title>
-		<meta name="description" content={description} />
-		<meta name="author" content={site.author} />
-		{
-			noindex ? (
-				<meta name="robots" content="noindex" />
-			) : (
-				<meta
-					name="robots"
-					content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-				/>
-			)
-		}
-	{!noindex && <link rel="canonical" href={canonical} />}
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content={site.name} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		{!noindex && <meta property="og:url" content={canonical} />}
-	<meta property="og:locale" content="es_ES" />
-		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:type" content="image/jpeg" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={title} />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogImage} />
-		<meta name="twitter:image:alt" content={title} />
-		{
-			!noindex && (
-				<script
-					type="application/ld+json"
-					set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
-				/>
-			)
-		}
+		<meta
+			name="description"
+			content={description}
+		/>
+		<meta
+			name="author"
+			content={site.author}
+		/>
+		{noindex ? (
+			<meta
+				name="robots"
+				content="noindex"
+			/>
+		) : (
+			<meta
+				name="robots"
+				content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+			/>
+		)}
+		{!noindex && (
+			<link
+				rel="canonical"
+				href={canonical}
+			/>
+		)}
+		<link
+			rel="icon"
+			href="/favicon.svg"
+			type="image/svg+xml"
+		/>
+		<link
+			rel="preload"
+			href="/fonts/archivo-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/fonts/jetbrains-mono-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<meta
+			property="og:type"
+			content="website"
+		/>
+		<meta
+			property="og:site_name"
+			content={site.name}
+		/>
+		<meta
+			property="og:title"
+			content={title}
+		/>
+		<meta
+			property="og:description"
+			content={description}
+		/>
+		{!noindex && (
+			<meta
+				property="og:url"
+				content={canonical}
+			/>
+		)}
+		<meta
+			property="og:locale"
+			content="es_ES"
+		/>
+		<meta
+			property="og:image"
+			content={ogImage}
+		/>
+		<meta
+			property="og:image:type"
+			content="image/jpeg"
+		/>
+		<meta
+			property="og:image:width"
+			content="1200"
+		/>
+		<meta
+			property="og:image:height"
+			content="630"
+		/>
+		<meta
+			property="og:image:alt"
+			content={title}
+		/>
+		<meta
+			name="twitter:card"
+			content="summary_large_image"
+		/>
+		<meta
+			name="twitter:title"
+			content={title}
+		/>
+		<meta
+			name="twitter:description"
+			content={description}
+		/>
+		<meta
+			name="twitter:image"
+			content={ogImage}
+		/>
+		<meta
+			name="twitter:image:alt"
+			content={title}
+		/>
+		{!noindex && (
+			<script
+				type="application/ld+json"
+				set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+			/>
+		)}
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<div class="site-frame flex flex-1 flex-col">
-			<a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
-			<div class="scroll-blur" aria-hidden="true"></div>
+			<a
+				class="skip-link"
+				href="#main"
+			>
+				{t('a11y.skipToContent')}
+			</a>
+			<div
+				class="scroll-blur"
+				aria-hidden="true"
+			></div>
 
 			<header class="site-header sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
-				<div class="flex h-[62px] items-center gap-3 px-[1.125rem] md:gap-5 md:px-6 lg:px-11">
+				<div class="site-header-inner flex h-[62px] items-center gap-3 px-[1.125rem] md:gap-5 md:px-6 lg:px-11">
 					<a
-						class="text-[17px] font-bold tracking-[-0.5px]"
+						class="text-[1.0625rem] font-bold tracking-[-0.5px]"
 						href={homeHref}
 						translate="no"
 					>
@@ -185,64 +272,336 @@ const footerSections = [
 					</a>
 
 					<nav
-						class="hidden items-center gap-0.5 md:flex"
+						id="site-menu"
+						class="site-menu"
+						popover="auto"
 						aria-label={t('a11y.mainNav')}
 					>
-						{
-							navItems.map((item) => (
+						<ul
+							class="menu-list"
+							role="list"
+						>
+							{navItems.map((item) => (
+								<li>
+									<a
+										class="menu-link"
+										href={item.href}
+									>
+										{t(item.key)}
+									</a>
+								</li>
+							))}
+							<li class="menu-contact">
 								<a
-									class="rounded-nav px-2.5 py-[7px] text-[13px] text-muted transition-colors hover:bg-ink/5 hover:text-ink"
-									href={item.href}
+									class="menu-cta"
+									href={contactHref}
 								>
-									{t(item.key)}
+									{t('cta.contact')}
+									<ArrowIcon class="size-3.5 shrink-0" />
 								</a>
-							))
-						}
+							</li>
+						</ul>
 					</nav>
 
-					<div class="ml-auto flex items-center gap-4">
+					<div class="header-actions ml-auto flex items-center gap-3">
 						<ThemeToggle label={t('theme.toggle')} />
 						<a
-							class="hidden min-h-8 items-center gap-2 rounded-cta bg-accent px-3.5 py-[7px] text-xs font-bold text-accent-ink shadow-btn transition-[filter] duration-150 hover:brightness-105 sm:inline-flex"
+							class="hidden min-h-11 items-center gap-2 rounded-cta bg-accent px-3.5 py-[7px] text-xs font-bold text-accent-ink shadow-btn transition-[filter] duration-150 hover:brightness-105 md:inline-flex"
 							href={contactHref}
 						>
 							{t('cta.contact')}
 							<ArrowIcon class="size-3.5 shrink-0" />
 						</a>
 					</div>
-				</div>
 
-				<noscript>
-					<nav
-						class="px-[1.125rem] pb-3 md:hidden"
-						aria-label={t('a11y.mainNav')}
+					<button
+						class="menu-button size-11 shrink-0 place-items-center rounded-full border border-control-line text-ink"
+						type="button"
+						popovertarget="site-menu"
+						popovertargetaction="toggle"
+						aria-controls="site-menu"
+						aria-expanded="false"
+						aria-label={t('menu.open')}
+						data-menu-label-open={t('menu.open')}
+						data-menu-label-close={t('menu.close')}
+						data-menu-button
 					>
-						<ul class="flex flex-wrap gap-x-4 gap-y-2 text-[13px]" role="list">
-							{
-								navItems.map((item) => (
-									<li>
-										<a class="text-muted hover:text-ink" href={item.href}>
-											{t(item.key)}
-										</a>
-									</li>
-								))
-							}
-						</ul>
-					</nav>
-				</noscript>
+						<svg
+							class="menu-open-icon size-5"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<path d="M4 7h16M4 12h16M4 17h16"></path>
+						</svg>
+						<svg
+							class="menu-close-icon size-5"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<path d="m6 6 12 12M18 6 6 18"></path>
+						</svg>
+					</button>
+				</div>
 			</header>
+			<style>
+				.site-header-inner {
+					position: relative;
+					flex-wrap: wrap;
+					height: auto;
+					min-height: 3.875rem;
+				}
 
-			<main id="main" class="flex-1" tabindex="-1">
+				.menu-close-icon,
+				.menu-button[aria-expanded='true'] .menu-open-icon {
+					display: none;
+				}
+
+				/* Default hidden: only browsers with Popover get the hamburger. */
+				.menu-button {
+					display: none;
+				}
+
+				@supports selector(:popover-open) {
+					.menu-button {
+						display: grid;
+					}
+				}
+
+				.menu-button[aria-expanded='true'] .menu-close-icon {
+					display: block;
+				}
+
+				.site-menu {
+					order: 3;
+					flex: 1 1 100%;
+					margin: 0;
+					padding: 0;
+					border: 0;
+					background: transparent;
+					color: var(--color-ink);
+				}
+
+				.menu-list {
+					display: flex;
+					flex-wrap: wrap;
+					gap: 0.25rem;
+					margin: 0;
+					padding: 0 0 0.75rem;
+					list-style: none;
+				}
+
+				.menu-link {
+					display: flex;
+					align-items: center;
+					min-block-size: 2.75rem;
+					padding-inline: 0.625rem;
+					border-radius: var(--radius-nav);
+					color: var(--color-muted);
+					font-size: 0.875rem;
+					text-decoration: none;
+				}
+
+				.menu-link:hover {
+					background-color: color-mix(in oklab, var(--color-ink) 5%, transparent);
+					color: var(--color-ink);
+				}
+
+				.menu-contact {
+					display: none;
+				}
+
+				@supports selector(:popover-open) {
+					.site-header-inner {
+						flex-wrap: nowrap;
+						height: 3.875rem;
+					}
+
+					.menu-button {
+						display: grid;
+					}
+
+					.site-menu {
+						position: fixed;
+						inset: auto;
+						inset-block-start: 3.875rem;
+						inset-inline: 0;
+						order: 0;
+						flex: none;
+						inline-size: auto;
+						max-block-size: calc(100dvh - 4.5rem);
+						padding: 0.5rem 1.125rem 1rem;
+						overflow: auto;
+						overscroll-behavior: contain;
+						border: 0;
+						border-block-end: 1px solid var(--color-line);
+						border-radius: 0;
+						background-color: var(--color-page);
+					}
+
+					.site-menu::backdrop {
+						background-color: rgb(36 23 8 / 0.25);
+					}
+
+					.menu-list {
+						display: grid;
+						gap: 0.125rem;
+						padding: 0;
+					}
+
+					.menu-link {
+						padding-inline: 0.5rem;
+						color: var(--color-ink);
+						font-size: 1rem;
+					}
+
+					.menu-contact {
+						display: block;
+						margin-block-start: 0.5rem;
+						padding-block-start: 0.75rem;
+						border-block-start: 1px solid var(--color-line);
+					}
+
+					.menu-cta {
+						display: inline-flex;
+						align-items: center;
+						justify-content: center;
+						gap: 0.5rem;
+						min-block-size: 2.75rem;
+						padding-inline: 1rem;
+						border-radius: var(--radius-cta);
+						background-color: var(--color-accent);
+						color: var(--color-accent-ink);
+						font-size: 0.8125rem;
+						font-weight: 700;
+						text-decoration: none;
+						box-shadow: var(--shadow-btn);
+					}
+				}
+
+				@media (min-width: 768px) {
+					.site-header-inner {
+						flex-wrap: nowrap;
+						height: 3.875rem;
+					}
+
+					.menu-button {
+						display: none;
+					}
+
+					.site-menu {
+						position: static;
+						display: flex;
+						order: 0;
+						flex: 0 1 auto;
+						inline-size: auto;
+						max-block-size: none;
+						padding: 0;
+						overflow: visible;
+						border: 0;
+						background: transparent;
+					}
+
+					/* Before the script drops the attribute, keep the row visible. */
+					.site-menu[popover] {
+						display: flex;
+					}
+
+					.site-menu::backdrop {
+						display: none;
+					}
+
+					.menu-list {
+						display: flex;
+						align-items: center;
+						gap: 0.125rem;
+						padding: 0;
+					}
+
+					.menu-link {
+						min-block-size: 2.75rem;
+						padding-inline: 0.625rem;
+						color: var(--color-muted);
+						font-size: 0.8125rem;
+					}
+
+					.menu-contact {
+						display: none;
+					}
+				}
+			</style>
+			<script>
+				const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+				const menu = document.getElementById('site-menu') as HTMLElement | null;
+				const popoverSupported = 'popover' in HTMLElement.prototype;
+				const desktop = window.matchMedia('(min-width: 768px)');
+
+				if (menuButton && menu) {
+					/* Add the popover only when the platform can actually open it. */
+					if (!popoverSupported) {
+						menuButton.hidden = true;
+					}
+
+					const syncLabel = () => {
+						const open = popoverSupported && menu.matches(':popover-open');
+						menuButton.setAttribute('aria-expanded', String(open));
+						menuButton.setAttribute(
+							'aria-label',
+							open
+								? (menuButton.dataset.menuLabelClose ?? '')
+								: (menuButton.dataset.menuLabelOpen ?? ''),
+						);
+					};
+
+					/* Inline navigation on desktop: drop the popover, and close it. */
+					const syncPopoverMode = () => {
+						if (!popoverSupported) return;
+						if (desktop.matches) {
+							if (menu.matches(':popover-open')) menu.hidePopover();
+							menu.removeAttribute('popover');
+						} else {
+							menu.setAttribute('popover', 'auto');
+						}
+						syncLabel();
+					};
+
+					menu.addEventListener('toggle', syncLabel);
+					menu.addEventListener('click', (event) => {
+						const link = (event.target as Element | null)?.closest('a[href]');
+						if (link && desktop.matches === false && menu.matches(':popover-open')) {
+							menu.hidePopover();
+						}
+					});
+
+					desktop.addEventListener('change', syncPopoverMode);
+					syncPopoverMode();
+				}
+			</script>
+
+			<main
+				id="main"
+				class="flex-1"
+				tabindex="-1"
+			>
 				<slot />
 			</main>
 
 			<footer class="border-t border-line">
 				<div class="px-[1.125rem] pt-12 md:px-6 md:pt-14 lg:px-11 lg:pt-[3.75rem]">
-					<div
-						class="grid grid-cols-2 gap-x-5 gap-y-10 pb-11 md:gap-8 md:pb-14 lg:grid-cols-[1.15fr_1fr_1fr]"
-					>
+					<div class="grid grid-cols-2 gap-x-5 gap-y-10 pb-11 md:gap-8 md:pb-14 lg:grid-cols-[1.15fr_1fr_1fr]">
 						<div class="col-span-2 md:col-span-1">
-							<a class="text-[17px] font-bold tracking-[-0.5px]" href={homeHref} translate="no">
+							<a
+								class="text-[1.0625rem] font-bold tracking-[-0.5px]"
+								href={homeHref}
+								translate="no"
+							>
 								{site.name}
 							</a>
 							<p class="mt-3.5 max-w-56 text-[13px] leading-relaxed text-muted">
@@ -252,48 +611,55 @@ const footerSections = [
 
 						<nav aria-label={t('a11y.footerNav')}>
 							<h2 class="mb-4.5 text-sm font-semibold">{t('footer.explore')}</h2>
-							<ul class="space-y-3 text-[13px] text-muted" role="list">
-								{
-									footerSections.map((item) => (
-										<li>
-											<a class="transition-colors hover:text-ink" href={item.href}>
-												{t(item.key)}
-											</a>
-										</li>
-									))
-								}
+							<ul
+								class="space-y-3 text-[13px] text-muted"
+								role="list"
+							>
+								{footerSections.map((item) => (
+									<li>
+										<a
+											class="transition-colors hover:text-ink"
+											href={item.href}
+										>
+											{t(item.key)}
+										</a>
+									</li>
+								))}
 							</ul>
 						</nav>
 
 						<div>
 							<h2 class="mb-4.5 text-sm font-semibold">{t('footer.contact')}</h2>
-							<ul class="space-y-3 text-[13px] text-muted" role="list">
+							<ul
+								class="space-y-3 text-[13px] text-muted"
+								role="list"
+							>
 								<li>
-									<a class="transition-colors hover:text-ink" href={contactHref}>
+									<a
+										class="transition-colors hover:text-ink"
+										href={contactHref}
+									>
 										{t('cta.contact')}
 									</a>
 								</li>
-								{
-									site.contactEmail && (
-										<li>
-											<a
-												class="transition-colors hover:text-ink"
-												href={`mailto:${site.contactEmail}`}
-											>
-												{site.contactEmail}
-											</a>
-										</li>
-									)
-								}
+								{site.contactEmail && (
+									<li>
+										<a
+											class="transition-colors hover:text-ink"
+											href={`mailto:${site.contactEmail}`}
+										>
+											{site.contactEmail}
+										</a>
+									</li>
+								)}
 							</ul>
 						</div>
 					</div>
 
-					<div
-						class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle md:flex-row md:items-center md:justify-between md:pb-6 md:pe-40"
-					>
-						<p>© {year} {site.author}. {t('footer.rights')}</p>
-						<p>{t('footer.builtWith')}</p>
+					<div class="flex flex-col gap-2.5 border-t border-line pt-6 pb-20 text-[11px] text-subtle-text md:flex-row md:items-center md:justify-between md:pb-6 md:pe-40">
+						<p>
+							© {year} {site.author}. {t('footer.rights')}
+						</p>
 					</div>
 				</div>
 			</footer>

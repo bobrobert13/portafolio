@@ -1,13 +1,10 @@
 ---
-import ArrowIcon from '@/infra/components/ArrowIcon.astro';
-import BaseButton from '@/infra/components/BaseButton.vue';
 import { homeCopy } from '../i18n';
+import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import SocialLink from '../components/SocialLink.astro';
 import Logo from '../components/Logo.astro';
 
 const copy = homeCopy.projects;
-const contactHref = '#contacto';
-const folio = (value: number) => String(value).padStart(2, '0');
 const handleOf = (url: string) => {
 	try {
 		return new URL(url).pathname.split('/').filter(Boolean)[0] ?? 'instagram';
@@ -22,417 +19,495 @@ const hostOf = (url: string) => {
 		return '';
 	}
 };
+/** Determinista: el peso (soluciones) manda; la participación desborda a wide. EnviosMB wide de equilibrio para que cada fila sume 4. */
+const sizeOf = (
+	project: {
+		solutions?: { title: string; detail: string }[];
+		participation?: string[];
+		slug: string;
+	},
+	isSingle: boolean,
+) =>
+	(project.slug === 'sincronisa'
+		? 'nota'
+		: project.slug === 'enviosmb'
+			? 'wide'
+			: (project.solutions?.length ?? 0) >= 8 || (isSingle && (project.solutions?.length ?? 0) >= 4)
+				? 'band'
+				: (project.solutions?.length ?? 0) >= 4
+					? 'wide'
+					: (project.participation?.length ?? 0) >= 6 && (project.solutions?.length ?? 0) <= 2
+						? 'wide'
+						: 'tile') as 'tile' | 'wide' | 'band' | 'nota';
 ---
 
-<section id="proyectos" class="border-b border-line">
-	<header
-		class="projects-head flex flex-col items-start gap-6 px-[1.125rem] pt-13 pb-[1.875rem] md:px-6 md:pt-14 lg:flex-row lg:items-end lg:justify-between lg:px-11 lg:pb-10"
-	>
-		<div class="max-w-[672px]">
-			<p class="eyebrow">{copy.eyebrow}</p>
-			<h2
-				class="mt-4 text-[clamp(1.875rem,3.1vw,3.5rem)] leading-[1.08] tracking-[-0.028em] lg:leading-[1.04] lg:tracking-[-0.032em]"
+<section
+	id="proyectos"
+	class="relative isolate border-b border-line"
+>
+	<div class="projects-bento">
+		<div
+			class="ambient-field"
+			aria-hidden="true"
+		>
+			<span class="orb-wrap orb-e-a">
+				<span class="ambient-orb"></span>
+			</span>
+			<span class="orb-wrap orb-e-b">
+				<span class="ambient-orb"></span>
+			</span>
+		</div>
+		<header class="bento-head">
+			<div class="bento-head-text">
+				<p class="eyebrow">{copy.eyebrow}</p>
+				<h2 class="bento-title">{copy.title}</h2>
+				<p class="bento-lead">{copy.description}</p>
+			</div>
+			<a
+				class="bento-cta"
+				href="#contacto"
 			>
-				{copy.title}
-			</h2>
-			<p class="mt-4 max-w-[600px] text-base leading-[1.7] text-muted md:mt-5 md:text-[17px]">
-				{copy.description}
-			</p>
-			<p class="mt-3 max-w-[600px] font-mono text-[0.6875rem] leading-[1.5] text-muted">
-				{copy.privacyNote}
-			</p>
-		</div>
-		<BaseButton href={contactHref} variant="ghost">
-			{copy.cta}
-			<ArrowIcon slot="trailing" class="size-4 shrink-0" />
-		</BaseButton>
-	</header>
+				{copy.cta}
+				<ArrowIcon class="size-4 shrink-0" />
+			</a>
+		</header>
 
-	<div class="projects-chapters px-[1.125rem] md:px-6 lg:px-11">
-		<div class="chapters-head">
-			<p class="eyebrow">{copy.experienceLabel}</p>
-			<p class="chapters-count" aria-hidden="true">{folio(copy.items.length)}</p>
-		</div>
+		{copy.items.map((company) => (
+			<section
+				class="chapter"
+				aria-labelledby={`company-${company.slug}`}
+			>
+				<header class="chapter-head">
+					<span
+						class="chapter-logo"
+						aria-hidden="true"
+					>
+						{company.logo && (
+							<Logo
+								src={company.logo}
+								size={48}
+							/>
+						)}
+					</span>
+					<div class="chapter-title">
+						<h3 id={`company-${company.slug}`}>{company.name}</h3>
+						<p>{company.period ? `${company.meta} · ${company.period}` : company.meta}</p>
+						{company.context && <p class="chapter-context">{company.context}</p>}
+					</div>
+					<p class="chapter-count">
+						{company.projects.length}{' '}
+						{company.projects.length === 1 ? copy.projectLabel : copy.projectsLabel}
+					</p>
+				</header>
 
-		{
-			copy.items.map((company, companyIndex) => (
-				<section class="chapter" aria-labelledby={`company-${company.slug}`}>
-					<header class="chapter-head">
-						<span class="chapter-folio" aria-hidden="true">{folio(companyIndex + 1)}</span>
-						<span class="chapter-mark" aria-hidden="true">
-							{company.logo ? (
-								<Logo src={company.logo} size={48} />
-							) : (
-								company.mark
-							)}
-						</span>
-						<div class="chapter-title">
-							<div class="chapter-title-row">
-								<h3
-									id={`company-${company.slug}`}
-									class="text-[1.5rem] font-semibold leading-[1.1] tracking-[-0.028em] md:text-[1.75rem]"
-								>
-									{company.name}
-								</h3>
-								{(company.instagram?.length || company.url) && (
-									<span class="social-links">
-										{company.instagram?.map((url) => (
+				<div class="tiles">
+					{company.projects.map((project) => {
+						const size = sizeOf(project, company.projects.length === 1);
+						const solCount = project.solutions?.length ?? 0;
+						const partCount = project.participation?.length ?? 0;
+						const deep = partCount + solCount > 0 && size !== 'nota';
+						return (
+							<article
+								class={`tile tile--${size}`}
+								aria-labelledby={`project-${project.slug}`}
+							>
+								<div class="tile-head">
+									<span
+										class="tile-logo"
+										aria-hidden="true"
+									>
+										{project.logo && (
+											<Logo
+												src={project.logo}
+												size={24}
+											/>
+										)}
+									</span>
+									<h4 id={`project-${project.slug}`}>{project.name}</h4>
+									<span class="tag">{company.name}</span>
+								</div>
+								{(project.instagram?.length || project.url) && (
+									<p class="tile-links">
+										{project.instagram?.map((url) => (
 											<SocialLink
 												href={url}
 												label={`Instagram · @${handleOf(url)}`}
 												icon="instagram"
 											/>
 										))}
-										{company.url && (
+										{project.url && (
 											<SocialLink
-												href={company.url}
-												label={`${copy.siteLabel} · ${hostOf(company.url)}`}
+												href={project.url}
+												label={`${copy.siteLabel} · ${hostOf(project.url)}`}
 												icon="site"
 											/>
 										)}
-									</span>
+									</p>
 								)}
-							</div>
-							<p class="chapter-meta">
-								{company.period ? `${company.meta} · ${company.period}` : company.meta}
-							</p>
-							{company.context && <p class="chapter-context break-words">{company.context}</p>}
-						</div>
-						<p class="chapter-count">
-							{folio(company.projects.length)}{' '}
-							{company.projects.length === 1 ? copy.projectLabel : copy.projectsLabel}
-						</p>
-					</header>
-
-					<div class="cases">
-						{company.projects.map((project, projectIndex) => (
-							<article class="case" aria-labelledby={`project-${project.slug}`}>
-								<div class="case-body">
-									<div class="case-head">
-										<span class="case-folio" aria-hidden="true">
-											{folio(projectIndex + 1)}
-										</span>
-										{project.logo && (
-											<span class="case-logo" aria-hidden="true">
-												<Logo src={project.logo} size={24} />
-											</span>
-										)}
-										<h4 id={`project-${project.slug}`} class="case-name">
-											{project.name}
-										</h4>
-										{(project.instagram?.length || project.url) && (
-											<span class="social-links">
-												{project.instagram?.map((url) => (
-													<SocialLink
-														href={url}
-														label={`Instagram · @${handleOf(url)}`}
-														icon="instagram"
-													/>
-												))}
-												{project.url && (
-													<SocialLink
-														href={project.url}
-														label={`${copy.siteLabel} · ${hostOf(project.url)}`}
-														icon="site"
-													/>
-												)}
-											</span>
-										)}
-									</div>
-
-										{project.detail && <p class="case-detail break-words">{project.detail}</p>}
-
-										{(project.participation?.length || project.solutions?.length) && (
-											<div class="case-grid">
-												{project.participation?.length ? (
-													<div>
-														<p class="eyebrow">{copy.participationLabel}</p>
-														<ul class="participation" role="list">
-															{project.participation.map((line) => (
-																<li>
-																	<span class="participation-dot" aria-hidden="true"></span>
-																	<span>{line}</span>
-																</li>
-															))}
-														</ul>
-													</div>
-												) : null}
-												{project.solutions?.length ? (
-													<div>
-														<p class="eyebrow">{copy.solutionsLabel}</p>
-														<ul class="solutions" role="list">
-															{project.solutions.map((solution) => (
-																<li>
-																	<p class="solution-title">{solution.title}</p>
-																	<p class="solution-detail">{solution.detail}</p>
-																</li>
-															))}
-														</ul>
-													</div>
-												) : null}
-											</div>
-										)}
-									</div>
-								</article>
-						))}
-					</div>
-				</section>
-			))
-		}
+								{project.detail && <p class="tile-detail">{project.detail}</p>}
+								{deep && (
+									<details class="tile-details">
+										<summary>
+											{copy.detailsPrefix} {copy.participationLabel} y {copy.solutionsLabel}
+										</summary>
+										<div class="tile-details-body">
+											{project.participation?.length ? (
+												<div>
+													<p class="eyebrow">{copy.participationLabel}</p>
+													<ul role="list">
+														{project.participation.map((line) => (
+															<li>{line}</li>
+														))}
+													</ul>
+												</div>
+											) : null}
+											{project.solutions?.length ? (
+												<div>
+													<p class="eyebrow">{copy.solutionsLabel}</p>
+													<ul role="list">
+														{project.solutions.map((solution) => (
+															<li>
+																<strong>{solution.title}</strong>
+																<span>{solution.detail}</span>
+															</li>
+														))}
+													</ul>
+												</div>
+											) : null}
+										</div>
+									</details>
+								)}
+							</article>
+						);
+					})}
+				</div>
+			</section>
+		))}
 	</div>
 </section>
 
 <style>
-	.projects-chapters {
-		padding-bottom: 4rem;
+	.projects-bento {
+		--bento-gap: 10px;
+		--tile-pad: 16px;
+		position: relative;
+		isolation: isolate;
+		box-sizing: border-box;
+		max-width: 88rem;
+		margin: 0 auto;
+		padding: 6.5rem 1.125rem 3rem;
+		color: var(--color-ink);
+		background: var(--color-page);
 	}
-
-	.chapters-head {
+	@media (max-width: 639px) {
+		.projects-bento {
+			--bento-gap: 8px;
+		}
+	}
+	.bento-head {
 		display: flex;
-		align-items: baseline;
+		flex-wrap: wrap;
+		align-items: end;
 		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1rem;
+		gap: 1.25rem 2rem;
+		padding-bottom: 1.75rem;
+		border-bottom: 1px solid var(--color-line);
 	}
-
-	.chapters-count,
-	.chapter-folio,
-	.chapter-count,
-	.chapter-meta {
-		font-family: var(--font-mono);
-		color: var(--color-subtle);
+	.bento-head-text {
+		max-width: 42rem;
 	}
-
-	.chapters-count,
-	.chapter-count {
-		font-size: 0.625rem;
-		line-height: 1;
-		white-space: nowrap;
+	.bento-title {
+		margin: 0.5rem 0 0;
+		font-size: clamp(1.875rem, 3.1vw, 3.5rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -0.032em;
+		text-wrap: balance;
 	}
-
+	.bento-lead {
+		margin: 0.75rem 0 0;
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		color: var(--color-muted);
+	}
+	.bento-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-inline-size: 44px;
+		min-height: 2.75rem;
+		padding: 0.75rem 1.125rem;
+		border-radius: var(--radius-btn);
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+		box-shadow: var(--shadow-btn);
+	}
+	.bento-cta:hover {
+		background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
+	}
+	.bento-cta:focus-visible,
+	.tile a:focus-visible,
+	.tile-details summary:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 3px;
+	}
 	.chapter {
-		border-top: 1px solid var(--color-line);
-		padding-block: 2.5rem 1rem;
+		padding-block: 2.25rem 0.5rem;
 	}
-
-	.chapter:last-child {
-		padding-bottom: 2rem;
-	}
-
 	.chapter-head {
-		display: grid;
-		grid-template-columns: 2rem 3rem minmax(0, 1fr) auto;
-		align-items: start;
-		gap: 1rem;
-	}
-
-	.chapter-title-row {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.55rem;
+		align-items: start;
+		gap: 1rem 1.5rem;
+		margin-bottom: 1.5rem;
 	}
-
-	.social-links {
+	.chapter-logo {
 		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.35rem;
 	}
-
-	.chapter-folio {
-		padding-top: 0.4rem;
-		font-size: 0.625rem;
-		line-height: 1;
-	}
-
-	.chapter-mark {
-		display: grid;
-		place-items: center;
+	.chapter-logo :global(img) {
+		display: block;
 		width: 3rem;
 		height: 3rem;
-		overflow: hidden;
-		border: 1px solid var(--color-line);
-		border-radius: 8px;
-		background: var(--logo-plate);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.02em;
-		color: var(--logo-ink);
-	}
-
-	.chapter-mark img,
-	.case-logo img {
-		width: 100%;
-		height: 100%;
 		object-fit: contain;
-		padding: 4px;
 	}
-
-	.chapter-meta {
-		margin-top: 0.3rem;
+	.chapter-title {
+		flex: 1 1 20rem;
+		min-width: 0;
+		max-width: 42rem;
+	}
+	.chapter-title h3 {
+		margin: 0;
+		font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: -0.028em;
+		text-wrap: balance;
+	}
+	.chapter-title > p {
+		margin: 0.375rem 0 0;
+		font-family: var(--font-mono);
 		font-size: 0.625rem;
 		line-height: 1.4;
-		letter-spacing: 0.02em;
+		color: var(--color-accent-text);
 	}
-
-	.chapter-context {
-		margin-top: 0.85rem;
-		max-width: 42rem;
+	.chapter-title .chapter-context {
+		font-family: var(--font-sans);
 		font-size: 0.9375rem;
 		line-height: 1.7;
 		color: var(--color-muted);
 	}
-
-	.chapter-count {
-		padding-top: 0.4rem;
+	.tiles {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--bento-gap);
 	}
-
-	/* The case is a record, not a card with a hole: no image frame, the folio
-	   opens the head and the text takes the full width. */
-	.case {
-		display: block;
-		padding-block: 2rem;
-		border-top: 1px solid var(--color-line);
+	@media (min-width: 640px) {
+		.tiles {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
-
-	.case-folio {
-		flex: none;
-		align-self: center;
-		font-family: var(--font-mono);
-		font-size: 0.625rem;
-		line-height: 1;
-		color: var(--color-subtle);
+	@media (min-width: 1024px) {
+		.tiles {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.tile--wide {
+			grid-column: span 2;
+		}
+		.tile--band {
+			grid-column: span 4;
+		}
 	}
-
-	.case-grid > :only-child {
-		grid-column: 1 / -1;
+	.tile {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		padding: var(--tile-pad);
+		border: 1px solid var(--color-control-line);
+		border-radius: var(--radius-card);
+		background: var(--color-page);
 	}
-
-	.cases > .case:first-child {
-		margin-top: 1.75rem;
-		border-top: 0;
+	.tile:hover,
+	.tile:focus-within {
+		border-color: var(--color-control-line);
+		background: var(--color-page);
 	}
-
-	.case-head {
+	.tile--nota {
+		background: var(--color-band);
+	}
+	.tile-head {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.45rem 0.6rem;
+		gap: 0.5rem 0.75rem;
 	}
-
-	.case-name {
-		font-size: 1.25rem;
+	.tile-head > * {
+		min-width: 0;
+	}
+	.tile-logo :global(img) {
+		display: block;
+		width: 1.5rem;
+		height: 1.5rem;
+		object-fit: contain;
+	}
+	.tile-head h4 {
+		margin: 0;
+		font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
 		font-weight: 500;
 		line-height: 1.15;
 		letter-spacing: -0.02em;
+		text-wrap: balance;
+		overflow-wrap: break-word;
 	}
-
-	.case-logo {
-		display: grid;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		overflow: hidden;
-		border: 1px solid var(--color-line);
-		border-radius: 6px;
-		background: var(--logo-plate);
+	.tag {
+		align-self: flex-start;
+		padding: 0.125rem 0.5rem;
+		border-radius: var(--radius-xs);
+		background: var(--color-surface);
+		color: var(--color-accent-text);
+		font-family: var(--font-mono);
+		font-size: 0.5625rem;
+		letter-spacing: 0.04em;
 	}
-
-	.case-logo img {
-		padding: 2px;
+	.tile-links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
 	}
-
-	.case-detail {
-		margin-top: 0.65rem;
-		max-width: 42rem;
-		font-size: 0.9375rem;
-		line-height: 1.7;
-		color: color-mix(in oklab, var(--color-ink) 88%, transparent);
-	}
-
-	.case-grid {
-		display: grid;
-		gap: 1.5rem;
-		margin-top: 1.35rem;
-	}
-
-	.participation {
-		display: grid;
-		gap: 0.45rem;
-		margin-top: 0.6rem;
+	.tile-detail {
+		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.6;
 		color: var(--color-muted);
+		overflow-wrap: break-word;
 	}
-
-	.participation li {
-		display: flex;
-		gap: 0.5rem;
-	}
-
-	.participation-dot {
-		flex: none;
-		width: 0.25rem;
-		height: 0.25rem;
-		margin-top: 0.6em;
-		border-radius: 50%;
-		background: var(--color-accent);
-	}
-
-	.solutions {
+	.tile-details-body {
 		display: grid;
-		gap: 0.55rem;
-		margin-top: 0.6rem;
+		grid-template-columns: 1fr;
+		gap: 1rem;
 	}
-
-	.solutions li {
-		border-inline-start: 1px solid var(--color-line);
-		padding-inline-start: 0.65rem;
+	@media (min-width: 640px) {
+		.tile-details-body {
+			grid-template-columns: 1fr 1fr;
+			gap: 1.5rem;
+		}
 	}
-
-	.solution-title {
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.35;
-		color: color-mix(in oklab, var(--color-ink) 88%, transparent);
+	.tile-details-body ul {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
 	}
-
-	.solution-detail {
-		margin-top: 0.15rem;
+	.tile-details-body li {
 		font-size: 0.75rem;
 		line-height: 1.5;
 		color: var(--color-muted);
+		padding-block: 0.25rem;
+		overflow-wrap: break-word;
+	}
+	.tile-details-body li strong {
+		display: block;
+		color: var(--color-ink);
+		font-weight: 600;
+	}
+	.tile-details {
+		margin-top: auto;
+		border-top: 1px solid var(--color-line);
+		padding-top: 0.625rem;
+	}
+	.tile-details summary {
+		min-block-size: 2.75rem;
+		display: flex;
+		align-items: center;
+		width: fit-content;
+		padding-inline: 0.25rem;
+		cursor: pointer;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.04em;
+		color: var(--color-accent-text);
 	}
 
-	@media (min-width: 900px) {
-		.case-grid {
-			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-			gap: 2.5rem;
+	@media (max-width: 1023px) {
+		.tile-details summary {
+			min-height: 2.75rem;
+			font-size: 0.75rem;
 		}
 	}
-
-	@media (max-width: 767px) {
-		.chapter-head {
-			grid-template-columns: 1.75rem 2.5rem minmax(0, 1fr);
-			gap: 0.75rem;
-		}
-
-		.chapter-mark {
-			width: 2.5rem;
-			height: 2.5rem;
-			font-size: 0.6875rem;
-		}
-
-		.chapter-count {
-			grid-column: 3 / -1;
-			padding-top: 0;
-		}
-
-		.chapter-context {
-			margin-top: 0.6rem;
-			font-size: 0.9375rem;
-			line-height: 1.65;
-		}
+	.tile-details > [open] {
+		color: var(--color-ink);
+	}
+	.tile-details-body {
+		padding-top: 0.75rem;
+	}
+	.orb-wrap {
+		position: absolute;
+		top: var(--orb-top, 0);
+		left: var(--orb-left, 0);
+		width: calc(150% * var(--orb-size, 0.4));
+		aspect-ratio: 1;
+		transform: translate3d(0, 0, 0);
+		transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+		will-change: transform;
+	}
+	.orb-wrap > .ambient-orb {
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.projects-bento:has(.chapter:nth-of-type(1) .tile:hover) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(1) .tile:focus-within) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(1) .tile-details[open]) .orb-wrap.orb-e-a {
+		transform: translate(3%, -4%);
+	}
+	.projects-bento:has(.chapter:nth-of-type(1) .tile:hover) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(1) .tile:focus-within) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(1) .tile-details[open]) .orb-wrap.orb-e-b {
+		transform: translate(-2%, -3%);
+	}
+	.projects-bento:has(.chapter:nth-of-type(2) .tile:hover) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(2) .tile:focus-within) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(2) .tile-details[open]) .orb-wrap.orb-e-a {
+		transform: translate(4%, 2%);
+	}
+	.projects-bento:has(.chapter:nth-of-type(2) .tile:hover) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(2) .tile:focus-within) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(2) .tile-details[open]) .orb-wrap.orb-e-b {
+		transform: translate(-3%, 3%);
+	}
+	.projects-bento:has(.chapter:nth-of-type(3) .tile:hover) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(3) .tile:focus-within) .orb-wrap.orb-e-a,
+	.projects-bento:has(.chapter:nth-of-type(3) .tile-details[open]) .orb-wrap.orb-e-a {
+		transform: translate(5%, 6%);
+	}
+	.projects-bento:has(.chapter:nth-of-type(3) .tile:hover) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(3) .tile:focus-within) .orb-wrap.orb-e-b,
+	.projects-bento:has(.chapter:nth-of-type(3) .tile-details[open]) .orb-wrap.orb-e-b {
+		transform: translate(-4%, 5%);
+	}
+	.orb-e-a {
+		--orb-size: 0.5;
+		--orb-top: 52%;
+		--orb-left: -12%;
+		--orb-speed: 24s;
+		--orb-delay: -8s;
+		--orb-opacity: 0.47;
+		--orb-a: var(--orb-plate);
+		--orb-b: var(--orb-accent);
+		--orb-path: ambient-drift;
+	}
+	.orb-e-b {
+		--orb-size: 0.28;
+		--orb-top: -14%;
+		--orb-left: 56%;
+		--orb-speed: 32s;
+		--orb-delay: -30s;
+		--orb-opacity: 0.34;
+		--orb-path: ambient-drift;
 	}
 </style>

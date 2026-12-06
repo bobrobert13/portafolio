@@ -19,17 +19,20 @@ const errorMessage = t('chat.error');
 		aria-atomic="true"
 		data-chat-status
 	>
-		<p data-chat-status-text data-message={errorMessage}>{errorMessage}</p>
-		{
-			site.contactEmail && (
-				<a
-					class="mt-1 block break-words text-accent-text underline underline-offset-2 hover:text-ink"
-					href={`mailto:${site.contactEmail}`}
-				>
-					{site.contactEmail}
-				</a>
-			)
-		}
+		<p
+			data-chat-status-text
+			data-message={errorMessage}
+		>
+			{errorMessage}
+		</p>
+		{site.contactEmail && (
+			<a
+				class="mt-1 block break-words text-accent-text underline underline-offset-2 hover:text-ink"
+				href={`mailto:${site.contactEmail}`}
+			>
+				{site.contactEmail}
+			</a>
+		)}
 	</div>
 
 	<button
@@ -40,15 +43,15 @@ const errorMessage = t('chat.error');
 		aria-expanded="false"
 		aria-label={openAria}
 	>
-		<span
-			class="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105 sm:size-9"
-		>
+		<span class="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-btn transition-[filter] duration-150 group-hover:brightness-105 sm:size-9">
 			<ChatIcon class="size-[18px]" />
 		</span>
 		<span
 			class="hidden text-[12px] font-semibold leading-none tracking-[-0.01em] sm:inline"
-			data-chat-label>{openLabel}</span
+			data-chat-label
 		>
+			{openLabel}
+		</span>
 	</button>
 </div>
 
