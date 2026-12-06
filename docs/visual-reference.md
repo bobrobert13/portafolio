@@ -11,15 +11,15 @@ visual. El sitio es Next.js con CSS propio; no hay framework de utilidades.
 
 ## 1. Identidad
 
-| Rasgo | Valor observado |
-|---|---|
-| Tono | editorial técnico, directo, primera persona |
-| Energía | alta en el hero, contenida en el resto |
-| Audiencia | desarrolladores y fundadores que buscan construir SaaS |
-| Esquema | solo oscuro (`class="dark"`, `color-scheme` oscuro) |
-| Acento | un único naranja, usado en botones, cifras y enlaces |
+| Rasgo      | Valor observado                                                                   |
+| ---------- | --------------------------------------------------------------------------------- |
+| Tono       | editorial técnico, directo, primera persona                                       |
+| Energía    | alta en el hero, contenida en el resto                                            |
+| Audiencia  | desarrolladores y fundadores que buscan construir SaaS                            |
+| Esquema    | solo oscuro (`class="dark"`, `color-scheme` oscuro)                               |
+| Acento     | un único naranja, usado en botones, cifras y enlaces                              |
 | Estructura | marco de 1440 px con bordes verticales, secciones separadas por hairlines de 1 px |
-| Imagen | retrato en blanco y negro sobre degradado de acento |
+| Imagen     | retrato en blanco y negro sobre degradado de acento                               |
 
 La expresividad se concentra en tres piezas: el titular de tres líneas a 76 px,
 el panel degradado del retrato y las cifras monoespaciadas. Todo lo demás es
@@ -29,22 +29,22 @@ retícula, borde y tipografía.
 
 Variables de `.editorial-theme` en producción.
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--background` | `#0B0B0B` | fondo del marco |
-| fondo de página | `#080808` | detrás del marco |
-| `--background-secondary` | `#10100F` | paneles (consulting, formularios) |
-| `--background-tertiary` | `#181817` | superficies elevadas |
-| `--editorial-band` | `#0E0E0D` | bandas alternas |
-| `--foreground` | `#F4F3F1` | texto principal |
-| `--foreground-muted` | `#A6A5A2` | texto secundario |
-| `--foreground-subtle` | `#8A8986` | metadatos |
-| `--border-color` | `rgba(255,255,255,0.08)` | hairlines |
-| `--border-color-hover` | `rgba(255,255,255,0.19)` | hover de botones |
-| `--accent-primary` | `#F97316` | acento |
-| `--accent-start` / `--accent-end` | `#F97316` → `#EA580C` | degradados |
-| `--accent-secondary` | `#F59E0B` → `#D97706` | acento secundario |
-| texto sobre acento | `#191007` | botón primario |
+| Token                             | Valor                    | Uso                               |
+| --------------------------------- | ------------------------ | --------------------------------- |
+| `--background`                    | `#0B0B0B`                | fondo del marco                   |
+| fondo de página                   | `#080808`                | detrás del marco                  |
+| `--background-secondary`          | `#10100F`                | paneles (consulting, formularios) |
+| `--background-tertiary`           | `#181817`                | superficies elevadas              |
+| `--editorial-band`                | `#0E0E0D`                | bandas alternas                   |
+| `--foreground`                    | `#F4F3F1`                | texto principal                   |
+| `--foreground-muted`              | `#A6A5A2`                | texto secundario                  |
+| `--foreground-subtle`             | `#8A8986`                | metadatos                         |
+| `--border-color`                  | `rgba(255,255,255,0.08)` | hairlines                         |
+| `--border-color-hover`            | `rgba(255,255,255,0.19)` | hover de botones                  |
+| `--accent-primary`                | `#F97316`                | acento                            |
+| `--accent-start` / `--accent-end` | `#F97316` → `#EA580C`    | degradados                        |
+| `--accent-secondary`              | `#F59E0B` → `#D97706`    | acento secundario                 |
+| texto sobre acento                | `#191007`                | botón primario                    |
 
 Cifras de contraste: texto `#F4F3F1` sobre `#0B0B0B` ≈ 18:1; acento `#F97316`
 sobre `#0B0B0B` ≈ 7:1; texto del botón `#191007` sobre `#F97316` ≈ 9:1.
@@ -56,21 +56,21 @@ Familias: `DM Sans` (texto y titulares, pesos 300–800) y `JetBrains Mono`
 
 ### Escala
 
-| Rol | Tamaño | Interlínea | Tracking | Peso |
-|---|---|---|---|---|
-| H1 hero | 76 px | 0.96 | −0.042em | 700 |
-| H2 sección | 44 px | 1.04 | −0.032em | 700 |
-| H2 manifiesto | 40 px | 1.08 | −0.030em | 700 |
-| H2 about | `clamp(44px, 5.2vw, 88px)` | 0.95 | −0.035em | 400 |
-| H3 tarjeta | 20 px | 1.20 | −0.020em | 700 |
-| Lead hero | 22 px | 1.45 | 0 | 400 |
-| Cuerpo | 17 px | 1.75 | 0 | 400 |
-| Descripción de tarjeta | 14 px | 1.60 | 0 | 400 |
-| Botón | 14 px | 1.40 | 0 | 500 |
-| Botón primario | 14 px | 1.40 | 0 | 700 |
-| Eyebrow | 11 px | 1.50 | 1.6px | 400, mono, mayúsculas |
-| Cifra de stat | 26 px | 1.25 | 0 | 400, mono |
-| Etiqueta pequeña | 10–11 px | 1.50 | 0.2–0.3px | 400, mono |
+| Rol                    | Tamaño                     | Interlínea | Tracking  | Peso                  |
+| ---------------------- | -------------------------- | ---------- | --------- | --------------------- |
+| H1 hero                | 76 px                      | 0.96       | −0.042em  | 700                   |
+| H2 sección             | 44 px                      | 1.04       | −0.032em  | 700                   |
+| H2 manifiesto          | 40 px                      | 1.08       | −0.030em  | 700                   |
+| H2 about               | `clamp(44px, 5.2vw, 88px)` | 0.95       | −0.035em  | 400                   |
+| H3 tarjeta             | 20 px                      | 1.20       | −0.020em  | 700                   |
+| Lead hero              | 22 px                      | 1.45       | 0         | 400                   |
+| Cuerpo                 | 17 px                      | 1.75       | 0         | 400                   |
+| Descripción de tarjeta | 14 px                      | 1.60       | 0         | 400                   |
+| Botón                  | 14 px                      | 1.40       | 0         | 500                   |
+| Botón primario         | 14 px                      | 1.40       | 0         | 700                   |
+| Eyebrow                | 11 px                      | 1.50       | 1.6px     | 400, mono, mayúsculas |
+| Cifra de stat          | 26 px                      | 1.25       | 0         | 400, mono             |
+| Etiqueta pequeña       | 10–11 px                   | 1.50       | 0.2–0.3px | 400, mono             |
 
 Reglas:
 
@@ -100,30 +100,30 @@ Reglas:
 
 ### Breakpoints reales
 
-| Ancho | Cambios |
-|---|---|
-| ≥1440 | H1 a 76 px, tope de 600 px de ancho |
-| <1200 | H1 64 px, gutter 28 px, tarjetas 22/20 px |
-| <1024 | H1 56 px, hero en una columna de acciones, rejillas 2 columnas, testimonios 1 columna |
-| <768 | H1 44 px, manifiesto y grafo de proceso a 1 columna, padding de sección 56/24, footer 2 columnas |
-| <640 | marco sin bordes, hero en bloque con retrato absoluto de 390 px, H1 `clamp(43px, 10.5vw, 60px)`, tarjetas 1 columna |
-| <480 | botones del hero a ancho completo |
+| Ancho | Cambios                                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------- |
+| ≥1440 | H1 a 76 px, tope de 600 px de ancho                                                                                 |
+| <1200 | H1 64 px, gutter 28 px, tarjetas 22/20 px                                                                           |
+| <1024 | H1 56 px, hero en una columna de acciones, rejillas 2 columnas, testimonios 1 columna                               |
+| <768  | H1 44 px, manifiesto y grafo de proceso a 1 columna, padding de sección 56/24, footer 2 columnas                    |
+| <640  | marco sin bordes, hero en bloque con retrato absoluto de 390 px, H1 `clamp(43px, 10.5vw, 60px)`, tarjetas 1 columna |
+| <480  | botones del hero a ancho completo                                                                                   |
 
 ## 5. Anatomía del home
 
 Orden y medidas. Todas las secciones llevan `border-bottom: 1px solid
 var(--border-color)` salvo el pie.
 
-| # | Sección | Composición | Medidas clave |
-|---|---|---|---|
-| 1 | Hero | 2 columnas: texto + retrato | min-height 520 px; copy `88 36 72 44`; H1 76/0.96; lead 22 px; 2 CTAs; 3 stats con borde superior |
-| 2 | Manifiesto | H2 izquierda, 3 párrafos derecha | grid 1/1.15, gap 64; padding `76 44 72`; H2 40 px; cuerpo 17/1.75 |
-| 3 | Trabajo | cabecera + rejilla 3×2 | banda; cabecera `76 44 38`; tarjetas min 250 px, padding 25/24/24; tags mono 11 px |
-| 4 | Proceso | cabecera + grafo de 4 niveles | padding `0 44 68`; nodo de fase (icono 32 px + eyebrow + título) sobre su tronco; 3 pasos por columna, sangría 32 px; conector discontinuo de 32 px entre fases |
-| 5 | Feature | texto + panel | padding-block 52; grid 1/0.72 gap 48; panel con degradado de acento al 6 %, borde 18 %, radio 10 |
-| 6 | Testimonios | 3 placeholders + franja de stack | padding `64 44 30`; tarjetas min 236, padding 28; franja 34/22 |
-| 7 | About | biografía + contacto | sin retrato; H2 clamp 44–88 px a 14ch; regla a ancho completo; bio en 2 pistas, contacto en la tercera con regla vertical |
-| 8 | Footer | 4 columnas + barra inferior | padding `60 44 0`; columnas 1.15/1/1/1 gap 32; barra 11 px |
+| #   | Sección     | Composición                      | Medidas clave                                                                                                                                                   |
+| --- | ----------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Hero        | 2 columnas: texto + retrato      | min-height 520 px; copy `88 36 72 44`; H1 76/0.96; lead 22 px; 2 CTAs; 3 stats con borde superior                                                               |
+| 2   | Manifiesto  | H2 izquierda, 3 párrafos derecha | grid 1/1.15, gap 64; padding `76 44 72`; H2 40 px; cuerpo 17/1.75                                                                                               |
+| 3   | Trabajo     | cabecera + rejilla 3×2           | banda; cabecera `76 44 38`; tarjetas min 250 px, padding 25/24/24; tags mono 11 px                                                                              |
+| 4   | Proceso     | cabecera + grafo de 4 niveles    | padding `0 44 68`; nodo de fase (icono 32 px + eyebrow + título) sobre su tronco; 3 pasos por columna, sangría 32 px; conector discontinuo de 32 px entre fases |
+| 5   | Feature     | texto + panel                    | padding-block 52; grid 1/0.72 gap 48; panel con degradado de acento al 6 %, borde 18 %, radio 10                                                                |
+| 6   | Testimonios | 3 placeholders + franja de stack | padding `64 44 30`; tarjetas min 236, padding 28; franja 34/22                                                                                                  |
+| 7   | About       | biografía + contacto             | sin retrato; H2 clamp 44–88 px a 14ch; regla a ancho completo; bio en 2 pistas, contacto en la tercera con regla vertical                                       |
+| 8   | Footer      | 4 columnas + barra inferior      | padding `60 44 0`; columnas 1.15/1/1/1 gap 32; barra 11 px                                                                                                      |
 
 ### Hero
 
@@ -180,17 +180,17 @@ como un flujo.
 
 ## 6. Componentes
 
-| Componente | Medidas |
-|---|---|
-| Botón base | min-height 44 px, padding 12/18, radio 9 px, borde `rgba(255,255,255,0.15)`, 14 px/500, gap 9 px, icono 16 px |
-| Botón primario | fondo de acento, texto oscuro, borde de acento al 44 %, `inset 0 1px rgba(255,255,255,0.09)` |
-| CTA de cabecera | 12 px, min-height 32 px, padding 7/13, radio 7 px |
-| Nav | 13 px, gap 2 px, padding 7/10, radio 6 px; activo con fondo blanco al 5 % |
-| Tag | mono 11 px, padding 5/9, radio 5 px, fondo blanco al 3 %, borde al 5 % |
-| Acción de tarjeta | mono 11 px, padding 10/12, radio 8 px, borde hairline |
-| Eyebrow | mono 11 px, mayúsculas, tracking 1.6 px, color muted |
-| Punto de acento | círculo de 5 px |
-| Inputs | 44 px de alto, radio 8 px, fondo de superficie |
+| Componente        | Medidas                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| Botón base        | min-height 44 px, padding 12/18, radio 9 px, borde `rgba(255,255,255,0.15)`, 14 px/500, gap 9 px, icono 16 px |
+| Botón primario    | fondo de acento, texto oscuro, borde de acento al 44 %, `inset 0 1px rgba(255,255,255,0.09)`                  |
+| CTA de cabecera   | 12 px, min-height 32 px, padding 7/13, radio 7 px                                                             |
+| Nav               | 13 px, gap 2 px, padding 7/10, radio 6 px; activo con fondo blanco al 5 %                                     |
+| Tag               | mono 11 px, padding 5/9, radio 5 px, fondo blanco al 3 %, borde al 5 %                                        |
+| Acción de tarjeta | mono 11 px, padding 10/12, radio 8 px, borde hairline                                                         |
+| Eyebrow           | mono 11 px, mayúsculas, tracking 1.6 px, color muted                                                          |
+| Punto de acento   | círculo de 5 px                                                                                               |
+| Inputs            | 44 px de alto, radio 8 px, fondo de superficie                                                                |
 
 No hay sombras difusas. La profundidad viene de bordes, fondos y del `inset`
 blanco del botón primario.
@@ -283,18 +283,18 @@ Decisiones para el rediseño. El marco se conserva; la identidad cambia.
 Se sustituye el naranja por un eje verde lima/oliva para diferenciar el sitio.
 Los tokens viven en `src/infra/styles/theme.css`.
 
-| Token | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `--color-page` | `#FBFAF5` | `#080A07` | fondo |
-| `--color-band` | `#F4F4EA` | `#0D100B` | bandas |
-| `--color-surface` | `#EFF0E4` | `#11150E` | paneles |
-| `--color-ink` | `#12140E` | `#F2F4EC` | texto |
-| `--color-muted` | `#5E6259` | `#A7AC9F` | secundario |
-| `--color-subtle` | `#666B60` | `#858A7E` | metadatos |
-| `--color-line` | `#E0E1D5` | `rgba(255,255,255,0.08)` | hairlines |
-| `--color-accent` | `#4A6A00` | `#C7F24C` | acento |
-| `--color-accent-ink` | `#FFFFFF` | `#11150A` | texto sobre acento |
-| `--color-plate` | `#B8E04A` | `#C7F24C` | placa del retrato |
+| Token                | Claro     | Oscuro                   | Uso                |
+| -------------------- | --------- | ------------------------ | ------------------ |
+| `--color-page`       | `#FBFAF5` | `#080A07`                | fondo              |
+| `--color-band`       | `#F4F4EA` | `#0D100B`                | bandas             |
+| `--color-surface`    | `#EFF0E4` | `#11150E`                | paneles            |
+| `--color-ink`        | `#12140E` | `#F2F4EC`                | texto              |
+| `--color-muted`      | `#5E6259` | `#A7AC9F`                | secundario         |
+| `--color-subtle`     | `#666B60` | `#858A7E`                | metadatos          |
+| `--color-line`       | `#E0E1D5` | `rgba(255,255,255,0.08)` | hairlines          |
+| `--color-accent`     | `#4A6A00` | `#C7F24C`                | acento             |
+| `--color-accent-ink` | `#FFFFFF` | `#11150A`                | texto sobre acento |
+| `--color-plate`      | `#B8E04A` | `#C7F24C`                | placa del retrato  |
 
 Contraste: acento claro sobre fondo claro ≈ 5.5:1; acento oscuro sobre fondo
 oscuro ≈ 13:1. El acento no se usa como texto pequeño en modo claro sin
@@ -350,19 +350,19 @@ duotono; el about ya no usa imagen: su composición es tipográfica.
 
 ### Correspondencia de archivos
 
-| Pieza | Archivo |
-|---|---|
-| Tokens, fuentes, paleta | `src/infra/styles/theme.css` |
-| Base tipográfica | `src/infra/styles/base.css` |
-| Marco, gutter, eyebrow | `src/infra/styles/utilities.css` |
-| Cabecera y pie | `src/infra/layouts/BaseLayout.astro` |
-| Copy del home | `src/pages/_contexts/home/index/i18n.ts` |
-| Secciones | `src/pages/_contexts/home/index/sections/*.astro` |
-| Composición | `src/pages/_contexts/home/index/Page.astro` |
-| Pantallas apiladas | `src/infra/styles/slides.css` |
-| Toggle de tema | `src/infra/components/ThemeToggle.astro` |
-| Flechas | `src/infra/components/ArrowIcon.astro` |
-| Retrato provisional | `public/img/portrait-placeholder.jpg` |
+| Pieza                   | Archivo                                           |
+| ----------------------- | ------------------------------------------------- |
+| Tokens, fuentes, paleta | `src/infra/styles/theme.css`                      |
+| Base tipográfica        | `src/infra/styles/base.css`                       |
+| Marco, gutter, eyebrow  | `src/infra/styles/utilities.css`                  |
+| Cabecera y pie          | `src/infra/layouts/BaseLayout.astro`              |
+| Copy del home           | `src/pages/_contexts/home/index/i18n.ts`          |
+| Secciones               | `src/pages/_contexts/home/index/sections/*.astro` |
+| Composición             | `src/pages/_contexts/home/index/Page.astro`       |
+| Pantallas apiladas      | `src/infra/styles/slides.css`                     |
+| Toggle de tema          | `src/infra/components/ThemeToggle.astro`          |
+| Flechas                 | `src/infra/components/ArrowIcon.astro`            |
+| Retrato provisional     | `public/img/portrait-placeholder.jpg`             |
 
 ## 11. Pantallas apiladas
 

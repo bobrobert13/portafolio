@@ -14,37 +14,37 @@
 2. **No hay verificación ni envío de sitemap:** no existe `google-site-verification` (HTML/meta), ni `BingSiteAuth.xml`, ni TXT de verificación. Hasta hoy el sitio no se ha pedido indexar. El dominio se registró el **2026-11-25** (10 días) y no tiene capturas en Wayback ni resultados en `site:`.
 3. **Lighthouse SEO = 100 y aun así el sitio no es indexable.** Es exactamente el caso que advierte la skill: el score automático mide la etiqueta, no la alcanzabilidad. Los problemas reales son de infraestructura, consistencia de entidad y enlazado interno.
 
-Para tu objetivo concreto ("que al buscar *Robert Caraballo* salga el portafolio en primera página"): es alcanzable en cuanto el dominio resuelva, haya verificación y las señales de nombre sean consistentes. Hoy compiten LinkedIn y GitHub, y el sitio no puede entrar en la conversación porque el host canónico no existe.
+Para tu objetivo concreto ("que al buscar _Robert Caraballo_ salga el portafolio en primera página"): es alcanzable en cuanto el dominio resuelva, haya verificación y las señales de nombre sean consistentes. Hoy compiten LinkedIn y GitHub, y el sitio no puede entrar en la conversación porque el host canónico no existe.
 
 ---
 
 ## Evidencia
 
-| Señal | Condición | Resultado | Fuente |
-|---|---|---|---|
-| DNS apex | `A`/`AAAA`/`CNAME` | **Sin registros** (NODATA con SOA de Cloudflare) | Cloudflare DoH + Google DoH, 2026-12-05 |
-| HTTPS apex | `https://trebor-dev.com/` | **530 · error 1016** | curl `--resolve` a IP de Cloudflare |
-| HTTPS `www` | `https://www.trebor-dev.com/` | **200** | curl |
-| HTTP → HTTPS | `http://www.trebor-dev.com/` | 301 → `https://www…` | curl |
-| `www` → apex | Regla declarada en ADR-0006 | **No existe** (www responde 200) | curl |
-| Certificado | SAN | `trebor-dev.com`, `*.trebor-dev.com` válido | openssl |
-| Lighthouse móvil `/` | Lab, throttle simulado | Perf **98**, A11y **100**, BP **92**, SEO **100** | Lighthouse 13.6 |
-| Lighthouse móvil `/en/` | Lab, throttle simulado | Perf **96**, A11y **100**, BP **92**, SEO **100** | Lighthouse 13.6 |
-| LCP / CLS / TBT | `/` y `/en/` | 1.7 s / 0 / 130 ms · 2.3 s / 0 / 110 ms | Lighthouse |
-| Agentic Browsing | `/` | **100** | Lighthouse 13.6 |
-| `site:trebor-dev.com` | Bing | **0 resultados** | bing.com |
-| `site:www.trebor-dev.com` | Bing | **0 resultados** | bing.com |
-| Wayback | ambos hosts | **0 capturas** | CDX API |
-| Edad del dominio | RDAP | Registrado **2026-11-25**, expira 2027-11-25 | Verisign RDAP |
-| `/es/` | GET | **200** con `noindex` + meta-refresh (no 301) | curl |
-| `/es/perfil` | GET | **404** (el alias `/es/*` no se aplica) | curl |
-| `sitemap.xml` | Desde www | 200, pero `<loc>` = apex inexistente | curl |
-| `robots.txt` | Desde www | 200, `Sitemap:` = apex inexistente | curl |
-| JSON-LD en vivo | `/` | `WebSite.name` = `alternateName` = "Robert Caraballo" | curl + parse |
-| Build local | `/` | `WebSite.name` = "Trebor" | `dist/index.html` |
-| Verificación GSC/Bing | HTML/meta/archivo | **Ausente** (404 / sin TXT) | curl + DNS TXT |
-| `/api/contact` | POST desde el sitio | 503 `unavailable` y **ningún formulario lo llama** | curl + grep |
-| Consola | CSP | Bloquea `static.cloudflareinsights.com/beacon.min.js` | Lighthouse `errors-in-console` |
+| Señal                     | Condición                     | Resultado                                             | Fuente                                  |
+| ------------------------- | ----------------------------- | ----------------------------------------------------- | --------------------------------------- |
+| DNS apex                  | `A`/`AAAA`/`CNAME`            | **Sin registros** (NODATA con SOA de Cloudflare)      | Cloudflare DoH + Google DoH, 2026-12-05 |
+| HTTPS apex                | `https://trebor-dev.com/`     | **530 · error 1016**                                  | curl `--resolve` a IP de Cloudflare     |
+| HTTPS `www`               | `https://www.trebor-dev.com/` | **200**                                               | curl                                    |
+| HTTP → HTTPS              | `http://www.trebor-dev.com/`  | 301 → `https://www…`                                  | curl                                    |
+| `www` → apex              | Regla declarada en ADR-0006   | **No existe** (www responde 200)                      | curl                                    |
+| Certificado               | SAN                           | `trebor-dev.com`, `*.trebor-dev.com` válido           | openssl                                 |
+| Lighthouse móvil `/`      | Lab, throttle simulado        | Perf **98**, A11y **100**, BP **92**, SEO **100**     | Lighthouse 13.6                         |
+| Lighthouse móvil `/en/`   | Lab, throttle simulado        | Perf **96**, A11y **100**, BP **92**, SEO **100**     | Lighthouse 13.6                         |
+| LCP / CLS / TBT           | `/` y `/en/`                  | 1.7 s / 0 / 130 ms · 2.3 s / 0 / 110 ms               | Lighthouse                              |
+| Agentic Browsing          | `/`                           | **100**                                               | Lighthouse 13.6                         |
+| `site:trebor-dev.com`     | Bing                          | **0 resultados**                                      | bing.com                                |
+| `site:www.trebor-dev.com` | Bing                          | **0 resultados**                                      | bing.com                                |
+| Wayback                   | ambos hosts                   | **0 capturas**                                        | CDX API                                 |
+| Edad del dominio          | RDAP                          | Registrado **2026-11-25**, expira 2027-11-25          | Verisign RDAP                           |
+| `/es/`                    | GET                           | **200** con `noindex` + meta-refresh (no 301)         | curl                                    |
+| `/es/perfil`              | GET                           | **404** (el alias `/es/*` no se aplica)               | curl                                    |
+| `sitemap.xml`             | Desde www                     | 200, pero `<loc>` = apex inexistente                  | curl                                    |
+| `robots.txt`              | Desde www                     | 200, `Sitemap:` = apex inexistente                    | curl                                    |
+| JSON-LD en vivo           | `/`                           | `WebSite.name` = `alternateName` = "Robert Caraballo" | curl + parse                            |
+| Build local               | `/`                           | `WebSite.name` = "Trebor"                             | `dist/index.html`                       |
+| Verificación GSC/Bing     | HTML/meta/archivo             | **Ausente** (404 / sin TXT)                           | curl + DNS TXT                          |
+| `/api/contact`            | POST desde el sitio           | 503 `unavailable` y **ningún formulario lo llama**    | curl + grep                             |
+| Consola                   | CSP                           | Bloquea `static.cloudflareinsights.com/beacon.min.js` | Lighthouse `errors-in-console`          |
 
 ---
 
@@ -61,7 +61,7 @@ Para tu objetivo concreto ("que al buscar *Robert Caraballo* salga el portafolio
 - **Arreglo (no requiere código):**
   1. En **Cloudflare Pages → proyecto → Custom domains**, añade `trebor-dev.com` como dominio primario (y `www.trebor-dev.com`). En una zona del mismo account, Pages crea el registro del apex por CNAME flattening.
   2. Marca el apex como **primary domain** y deja que Pages redirija `www → apex` 301 (o crea una Redirect Rule `www.trebor-dev.com/*` → `https://trebor-dev.com/$1`, 301).
-  3. Verifica con los comandos de la sección *Verificación*.
+  3. Verifica con los comandos de la sección _Verificación_.
 - **No lo arregles cambiando `PUBLIC_SITE_URL` a `www`:** `src/config/env.ts:25-27` y ADR-0006 lo rechazan a propósito; el certificado ya cubre el apex y la marca objetivo es el apex. El problema es DNS, no la decisión.
 
 ### C2 · Nunca se ha pedido la indexación (sin Search Console, sin Bing, sin sitemap enviado)
@@ -70,7 +70,7 @@ Para tu objetivo concreto ("que al buscar *Robert Caraballo* salga el portafolio
 - **Impacto:** un dominio de 10 días sin GSC no tiene forma de que Google conozca el sitemap, ni de diagnosticar la exclusión, ni de pedir indexación tras cada deploy. Es el paso que convierte "sitio publicado" en "sitio en el índice".
 - **Arreglo:**
   1. Verifica hoy mismo una **propiedad de dominio** en Google Search Console (TXT en DNS). Un TXT **no necesita que el apex resuelva**, así que puedes verificarlo antes de arreglar C1.
-  2. Cuando C1 esté resuelto: *Sitemaps → enviar* `https://trebor-dev.com/sitemap.xml`; *Inspección de URL* → pedir indexación de `/` y `/en/`.
+  2. Cuando C1 esté resuelto: _Sitemaps → enviar_ `https://trebor-dev.com/sitemap.xml`; _Inspección de URL_ → pedir indexación de `/` y `/en/`.
   3. Bing Webmaster Tools: importar desde GSC o añadir el sitio; opcional, `IndexNow` con una key en `public/`.
   4. Añade el sitio al perfil de GitHub y a LinkedIn (ver M2) para que la verificación de marca no dependa sólo del DNS.
 
@@ -178,19 +178,23 @@ Para tu objetivo concreto ("que al buscar *Robert Caraballo* salga el portafolio
 ## Bajos
 
 ### B1 · Reflow forzado y CSS bloqueante (rendimiento ya bueno)
+
 - **Dónde:** bundle `Page.astro…js` (medición de las láminas en `Page.astro`), 2 hojas CSS (6 KB + 11 KB) en `<head>`.
 - **Evidencia:** Lighthouse `forced-reflow-insight` 87 ms; `render-blocking-insight` score 0.5.
 - **Acción:** opcional. LCP 1.7 s / CLS 0 ya cumplen. Si se toca, medir en `requestAnimationFrame` y agrupar lecturas de layout; no es prioritario.
 
 ### B2 · `/og/*` sin caché larga
+
 - **Dónde:** `public/_headers`.
 - **Acción:** añadir `Cache-Control: public, max-age=31536000, immutable` para `/og/*`.
 
 ### B3 · Código y configuración muertos
+
 - **Dónde:** `functions/api/contact.js` (ningún formulario lo llama; el POST en vivo devuelve 503), `vercel.json` (el hosting es Cloudflare Pages).
 - **Acción:** decidir si se elimina la función (y la dependencia `resend`) o se cablea el formulario; borrar `vercel.json` o documentar que es inerte. No afecta SEO, pero confunde la operación.
 
 ### B4 · `llms.txt` / IndexNow (opcionales)
+
 - No hay `llms.txt` (404). La skill lo considera opcional: no lo añadas sólo por el score. `IndexNow` sí ayuda a Bing a descubrir cambios antes; requiere una key en `public/`.
 
 ---
@@ -199,37 +203,37 @@ Para tu objetivo concreto ("que al buscar *Robert Caraballo* salga el portafolio
 
 ### P0 — desbloquear la indexación (esta semana)
 
-- [ ] **Añadir el apex como custom domain en Cloudflare Pages** y `www` como alias. Verificar `https://trebor-dev.com/` → 200 y `https://www.trebor-dev.com/` → 301 al apex. *(C1)*
-- [ ] **Redirect Rule `www → apex`** (301) si Pages no la crea sola. *(C1)*
-- [ ] **Verificar la propiedad de dominio en Search Console con TXT** (no necesita que el apex resuelva) y **Bing Webmaster**. *(C2)*
-- [ ] **Eliminar `src/pages/es/index.astro`** y dejar `_redirects` en sintaxis CF (`/es/* / 301`) + Redirect Rule de edge. Verificar `/es/` y `/es/perfil` → 301. *(A1)*
-- [ ] **Enviar `sitemap.xml`** en GSC y pedir indexación de `/` y `/en/`. *(C2)*
+- [ ] **Añadir el apex como custom domain en Cloudflare Pages** y `www` como alias. Verificar `https://trebor-dev.com/` → 200 y `https://www.trebor-dev.com/` → 301 al apex. _(C1)_
+- [ ] **Redirect Rule `www → apex`** (301) si Pages no la crea sola. _(C1)_
+- [ ] **Verificar la propiedad de dominio en Search Console con TXT** (no necesita que el apex resuelva) y **Bing Webmaster**. _(C2)_
+- [ ] **Eliminar `src/pages/es/index.astro`** y dejar `_redirects` en sintaxis CF (`/es/* / 301`) + Redirect Rule de edge. Verificar `/es/` y `/es/perfil` → 301. _(A1)_
+- [ ] **Enviar `sitemap.xml`** en GSC y pedir indexación de `/` y `/en/`. _(C2)_
 
 **Criterio de salida:** los cuatro curls de verificación pasan; GSC muestra "Sitemap leído" y las dos URLs "Indexación solicitada".
 
 ### P1 — consistencia de entidad y compartidos (este sprint)
 
-- [ ] Decidir marca: **Robert Caraballo** visible, **Trebor** alias. Ajustar `PUBLIC_SITE_NAME`, `WebSite.alternateName`, `og:site_name`, 404 y `PRODUCT.md`. *(A2)*
-- [ ] **Regenerar `og/es.jpg` y `og/en.jpg`** con el copy y la cabecera actuales; validar con un preview de tarjeta. *(A3)*
-- [ ] **Foto real** + `alt` con nombre y rol; renombrar el archivo. *(A4)*
-- [ ] **Allow-list de Cloudflare Insights en la CSP** y verificar que llegan datos. *(A5)*
-- [ ] **Enlace de idioma en el pie** (`/` ↔ `/en/`). *(M1)*
+- [ ] Decidir marca: **Robert Caraballo** visible, **Trebor** alias. Ajustar `PUBLIC_SITE_NAME`, `WebSite.alternateName`, `og:site_name`, 404 y `PRODUCT.md`. _(A2)_
+- [ ] **Regenerar `og/es.jpg` y `og/en.jpg`** con el copy y la cabecera actuales; validar con un preview de tarjeta. _(A3)_
+- [ ] **Foto real** + `alt` con nombre y rol; renombrar el archivo. _(A4)_
+- [ ] **Allow-list de Cloudflare Insights en la CSP** y verificar que llegan datos. _(A5)_
+- [ ] **Enlace de idioma en el pie** (`/` ↔ `/en/`). _(M1)_
 
 ### P2 — entidad y keywords (próximo sprint)
 
-- [ ] Enriquecer `Person`: `description`, `worksFor`, `hasOccupation`, `addressCountry` (si procede), `sameAs` completo. *(M2)*
-- [ ] **GitHub**: nombre visible "Robert Caraballo", website `https://trebor-dev.com`, bio con rol. **LinkedIn**: añadir el sitio. *(M2 — mayor palanca off-site)*
-- [ ] Nombre/rol en el eyebrow del hero. *(M3)*
-- [ ] `lastmod` honesto o eliminado. *(M4)*
-- [ ] Descripciones ≤155 caracteres. *(M5)*
-- [ ] Desactivar la ofuscación de correo de Cloudflare. *(M6)*
+- [ ] Enriquecer `Person`: `description`, `worksFor`, `hasOccupation`, `addressCountry` (si procede), `sameAs` completo. _(M2)_
+- [ ] **GitHub**: nombre visible "Robert Caraballo", website `https://trebor-dev.com`, bio con rol. **LinkedIn**: añadir el sitio. _(M2 — mayor palanca off-site)_
+- [ ] Nombre/rol en el eyebrow del hero. _(M3)_
+- [ ] `lastmod` honesto o eliminado. _(M4)_
+- [ ] Descripciones ≤155 caracteres. _(M5)_
+- [ ] Desactivar la ofuscación de correo de Cloudflare. _(M6)_
 
 ### P3 — higiene
 
-- [ ] Caché de `/og/*`. *(B2)*
-- [ ] Decidir sobre `functions/api/contact.js` y `vercel.json`. *(B3)*
-- [ ] Reflow/CSS sólo si quieres bajar de LCP 1.7 s; hoy no es un problema. *(B1)*
-- [ ] Opcional: `IndexNow`; `llms.txt` sólo si aporta algo real. *(B4)*
+- [ ] Caché de `/og/*`. _(B2)_
+- [ ] Decidir sobre `functions/api/contact.js` y `vercel.json`. _(B3)_
+- [ ] Reflow/CSS sólo si quieres bajar de LCP 1.7 s; hoy no es un problema. _(B1)_
+- [ ] Opcional: `IndexNow`; `llms.txt` sólo si aporta algo real. _(B4)_
 
 ---
 
@@ -263,7 +267,7 @@ curl -sS  https://trebor-dev.com/ | grep -oE '<meta property="og:site_name"[^>]*
 curl -sS  https://trebor-dev.com/ | grep -oE '<title>[^<]*</title>'
 ```
 
-Después: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build`, volver a pasar Lighthouse y reauditar en GSC (*Inspección de URL*). Comprobar también `/` y `/en/` renderizados en el navegador, no sólo el HTML fuente.
+Después: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build`, volver a pasar Lighthouse y reauditar en GSC (_Inspección de URL_). Comprobar también `/` y `/en/` renderizados en el navegador, no sólo el HTML fuente.
 
 **Verificado en esta auditoría:** DNS (dos resolvers), estado HTTP, redirecciones, metadatos, JSON-LD, Lighthouse lab (ES/EN + agentic), consola/CSP, indexación y registro. **Pendiente:** datos de campo CrUX (sin tráfico histórico), validación manual de accesibilidad y preview real de las tarjetas OG en cada red.
 
@@ -271,17 +275,17 @@ Después: `PUBLIC_SITE_URL=https://trebor-dev.com npm run build`, volver a pasar
 
 ## Anexo · Archivos clave
 
-| Archivo | Qué controla |
-|---|---|
-| `astro.config.mjs:42` | `site` / `PUBLIC_SITE_URL` del build |
-| `src/config/env.ts:11-36` | normalización y guardas del host (rechaza `www`) |
-| `src/config/site.ts:17-27` | marca, autor, selector de idioma |
-| `src/infra/layouts/BaseLayout.astro:38-183` | canonical, hreflang, OG, Twitter, JSON-LD |
-| `src/pages/sitemap.xml.ts` | sitemap (2 URLs, `lastmod` de build) |
-| `src/pages/robots.txt.ts` | robots + referencia al sitemap |
-| `src/pages/es/index.astro` | fallback `noindex` + meta-refresh de `/es/` |
-| `public/_redirects` | alias `/es/*` (sintaxis a corregir) |
-| `public/_headers` | CSP, HSTS y caché de `_astro` |
-| `public/og/{es,en}.jpg` | tarjetas sociales (desactualizadas) |
-| `src/pages/_contexts/home/index/i18n.ts` | todo el copy ES/EN (H1, meta, alt, keywords) |
-| `docs/decisions/0006-…` | decisión apex canónico (hoy incumplida en producción) |
+| Archivo                                     | Qué controla                                          |
+| ------------------------------------------- | ----------------------------------------------------- |
+| `astro.config.mjs:42`                       | `site` / `PUBLIC_SITE_URL` del build                  |
+| `src/config/env.ts:11-36`                   | normalización y guardas del host (rechaza `www`)      |
+| `src/config/site.ts:17-27`                  | marca, autor, selector de idioma                      |
+| `src/infra/layouts/BaseLayout.astro:38-183` | canonical, hreflang, OG, Twitter, JSON-LD             |
+| `src/pages/sitemap.xml.ts`                  | sitemap (2 URLs, `lastmod` de build)                  |
+| `src/pages/robots.txt.ts`                   | robots + referencia al sitemap                        |
+| `src/pages/es/index.astro`                  | fallback `noindex` + meta-refresh de `/es/`           |
+| `public/_redirects`                         | alias `/es/*` (sintaxis a corregir)                   |
+| `public/_headers`                           | CSP, HSTS y caché de `_astro`                         |
+| `public/og/{es,en}.jpg`                     | tarjetas sociales (desactualizadas)                   |
+| `src/pages/_contexts/home/index/i18n.ts`    | todo el copy ES/EN (H1, meta, alt, keywords)          |
+| `docs/decisions/0006-…`                     | decisión apex canónico (hoy incumplida en producción) |

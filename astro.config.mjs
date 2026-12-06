@@ -12,53 +12,53 @@ const { PUBLIC_SITE_URL } = loadEnv(mode, process.cwd(), '');
 const isBuild = process.argv.includes('build');
 
 if (isBuild && !PUBLIC_SITE_URL) {
-  throw new Error(
-    'PUBLIC_SITE_URL is required for production builds: canonical and sitemap depend on it.',
-  );
+	throw new Error(
+		'PUBLIC_SITE_URL is required for production builds: canonical and sitemap depend on it.',
+	);
 }
 
 if (isBuild && PUBLIC_SITE_URL) {
-  let parsedSiteUrl;
-  try {
-    parsedSiteUrl = new URL(PUBLIC_SITE_URL);
-  } catch {
-    throw new Error('PUBLIC_SITE_URL must be an absolute URL.');
-  }
-  if (parsedSiteUrl.protocol !== 'https:') {
-    throw new Error('PUBLIC_SITE_URL must use https:// in production builds.');
-  }
-  if (parsedSiteUrl.hostname.startsWith('www.')) {
-    throw new Error('PUBLIC_SITE_URL must use the apex host, without www.');
-  }
-  if (parsedSiteUrl.pathname !== '/') {
-    throw new Error('PUBLIC_SITE_URL must be the site origin, without a path.');
-  }
+	let parsedSiteUrl;
+	try {
+		parsedSiteUrl = new URL(PUBLIC_SITE_URL);
+	} catch {
+		throw new Error('PUBLIC_SITE_URL must be an absolute URL.');
+	}
+	if (parsedSiteUrl.protocol !== 'https:') {
+		throw new Error('PUBLIC_SITE_URL must use https:// in production builds.');
+	}
+	if (parsedSiteUrl.hostname.startsWith('www.')) {
+		throw new Error('PUBLIC_SITE_URL must use the apex host, without www.');
+	}
+	if (parsedSiteUrl.pathname !== '/') {
+		throw new Error('PUBLIC_SITE_URL must be the site origin, without a path.');
+	}
 }
 
 export default defineConfig({
-  // Fully static output: every route is prerendered at build time.
-  output: 'static',
+	// Fully static output: every route is prerendered at build time.
+	output: 'static',
 
-  site: PUBLIC_SITE_URL || 'http://localhost:4321',
-  integrations: [vue()],
+	site: PUBLIC_SITE_URL || 'http://localhost:4321',
+	integrations: [vue()],
 
-  env: {
-    schema: {
-      PUBLIC_SITE_URL: envField.string({ context: 'client', access: 'public', optional: true }),
-      PUBLIC_SITE_NAME: envField.string({
-        context: 'client',
-        access: 'public',
-        default: 'Trebor',
-      }),
-      PUBLIC_CONTACT_EMAIL: envField.string({
-        context: 'client',
-        access: 'public',
-        optional: true,
-      }),
-    },
-  },
+	env: {
+		schema: {
+			PUBLIC_SITE_URL: envField.string({ context: 'client', access: 'public', optional: true }),
+			PUBLIC_SITE_NAME: envField.string({
+				context: 'client',
+				access: 'public',
+				default: 'Trebor',
+			}),
+			PUBLIC_CONTACT_EMAIL: envField.string({
+				context: 'client',
+				access: 'public',
+				optional: true,
+			}),
+		},
+	},
 
-  vite: {
-    plugins: [tailwindcss()],
-  },
+	vite: {
+		plugins: [tailwindcss()],
+	},
 });

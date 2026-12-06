@@ -1,0 +1,13 @@
+{
+	"useTabs": true,
+	"tabWidth": 2,
+	"printWidth": 100,
+	"singleQuote": true,
+	"trailingComma": "all",
+	"semi": true,
+	"singleAttributePerLine": true,
+	"endOfLine": "lf",
+	"proseWrap": "preserve",
+	"plugins": ["prettier-plugin-astro"],
+	"overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }]
+}

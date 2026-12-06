@@ -53,9 +53,7 @@ function json(body, status) {
 
 function clientIp(request) {
 	return (
-		request.headers.get('cf-connecting-ip') ||
-		request.headers.get('x-forwarded-for') ||
-		'unknown'
+		request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'unknown'
 	);
 }
 
@@ -116,7 +114,9 @@ export async function onRequestPost(request, env) {
 	}
 
 	const name = rawName.trim().replace(/\s+/g, ' ');
-	const message = String(data.message ?? '').trim().replaceAll('\0', '');
+	const message = String(data.message ?? '')
+		.trim()
+		.replaceAll('\0', '');
 
 	if (!name || name.length > 100 || !message || message.length > 5000) {
 		return json({ ok: false, error: 'invalid' }, 400);
@@ -124,7 +124,10 @@ export async function onRequestPost(request, env) {
 
 	const result = await sendContactEmail(env, { name, message });
 	if (!result.ok) {
-		return json({ ok: false, error: result.status === 503 ? 'unavailable' : 'upstream' }, result.status);
+		return json(
+			{ ok: false, error: result.status === 503 ? 'unavailable' : 'upstream' },
+			result.status,
+		);
 	}
 
 	return json({ ok: true }, 200);
