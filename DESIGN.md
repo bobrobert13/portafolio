@@ -310,6 +310,7 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 - **Shape:** rectángulo suavizado (`9px`), altura mínima 44 px.
 - **Primary:** relleno naranja, texto cacao oscuro, peso 700, brillo interior de 1 px; al hover sube el brillo un 5 %.
 - **Ghost:** sin fondo, borde `rule`, texto tinta; al hover el borde sube a tinta al 25 % y aparece un fondo de tinta al 5 %.
+- **Icon-only:** cuadro de 44 × 44 px con el mismo radio que el botón, borde `rule` y glifo de 16 px en tinta, como el texto del ghost; hover con borde a tinta al 25 % y fondo al 5 %. Lleva nombre accesible. En el hero abre la fila de CTAs, a la izquierda de «Hablemos», con el perfil de LinkedIn.
 - **Focus:** contorno de 2 px en acento con 3 px de separación.
 
 ### Chips and Tags
