@@ -8,8 +8,8 @@ const about = copy.about;
 const profile = copy.profile;
 const contactHref = site.contactEmail ? `mailto:${site.contactEmail}` : '#perfil-contacto';
 const socials = [
-	{ label: profile.linkedin, href: site.socials.linkedin },
-	{ label: profile.github, href: site.socials.github },
+	{ label: profile.linkedin, href: site.socials.linkedin, rel: 'me noopener noreferrer' },
+	{ label: profile.whatsapp, href: site.whatsapp.url, rel: 'noopener noreferrer' },
 ];
 ---
 
@@ -52,7 +52,7 @@ const socials = [
 							class="inline-flex min-h-11 items-center gap-2 rounded-full border border-control-line px-3.5 py-2 text-[0.75rem] font-medium text-ink/80 transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 hover:text-accent-text"
 							href={social.href}
 							target="_blank"
-							rel="me noopener noreferrer"
+							rel={social.rel}
 						>
 							{social.label}
 							<ArrowIcon

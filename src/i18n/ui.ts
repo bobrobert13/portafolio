@@ -22,6 +22,8 @@ const ui = {
 	'a11y.nextSection': 'Siguiente sección',
 	'footer.explore': 'Explorar',
 	'footer.contact': 'Contacto',
+	'footer.whatsapp': 'WhatsApp',
+	'footer.linkedin': 'LinkedIn',
 	'footer.tagline': 'Llevo productos de la idea a producción.',
 	'footer.rights': 'Todos los derechos reservados.',
 } as const;

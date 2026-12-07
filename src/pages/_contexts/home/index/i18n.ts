@@ -71,6 +71,7 @@ const es = {
 		primaryCta: 'Hablemos',
 		secondaryCta: 'Ver proyectos',
 		portraitAlt: 'Retrato provisional del autor',
+		linkedinLabel: 'Perfil de LinkedIn',
 		stats: [
 			{ label: 'Años de experiencia', value: 'casi 5' },
 			{ label: 'Empresas', value: '3' },
@@ -229,7 +230,7 @@ const es = {
 		contactLead: '¿Tienes un proyecto en mente? Hablemos por las redes.',
 		emailLabel: 'Escríbeme',
 		linkedin: 'LinkedIn',
-		github: 'GitHub',
+		whatsapp: 'WhatsApp',
 	},
 	projects: {
 		eyebrow: 'Proyectos · Soluciones',

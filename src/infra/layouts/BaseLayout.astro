@@ -652,6 +652,27 @@ const footerSections = [{ key: 'nav.home' as const, href: homeHref }, ...navItem
 										</a>
 									</li>
 								)}
+								<li>
+									<a
+										class="transition-colors hover:text-ink"
+										href={site.whatsapp.url}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{site.whatsapp.display}
+										<span class="ms-1.5">· {t('footer.whatsapp')}</span>
+									</a>
+								</li>
+								<li>
+									<a
+										class="transition-colors hover:text-ink"
+										href={site.socials.linkedin}
+										target="_blank"
+										rel="me noopener noreferrer"
+									>
+										{t('footer.linkedin')}
+									</a>
+								</li>
 							</ul>
 						</div>
 					</div>
