@@ -252,7 +252,7 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 - **Subtitle** (600, 0.9375rem, 1.25, `-0.015em`): nombre de empresa en el índice, título de proyecto y de solución.
 - **Panel title** (600, 1.5rem en móvil y 1.75rem en escritorio, 1.1, `-0.028em`): nombre de la empresa en la ficha.
 - **Manifesto word** (400, `clamp(1.15rem, 1.7vw, 1.55rem)`, 1.1, `-0.025em`): nombre de cada estación del manifiesto.
-- **Stat** (mono, 400, 1.4375rem, 1.25): cifra del hero.
+- **Stat** (mono, 400, `clamp(0.9375rem, 5.2vw, 1.4375rem)` con `nowrap`, 1.25): cifra del hero. El suelo baja en móvil para que «casi 5» quepa en su tercio hasta 280 px; las tres cifras comparten fila con `subgrid`.
 - **Heading SM** (400, 1.375rem, 1.2, `-0.02em`): subcabeza de contacto y líneas del panel.
 - **Body** (400, 1rem, 1.6): descripciones y párrafos; máximo 600 px de línea.
 - **Lead** (400, 1.0625rem, 1.7): descripción de sección en escritorio.
