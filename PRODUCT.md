@@ -50,7 +50,7 @@ Producto completo, de la interfaz al despliegue: sitios estáticos, aplicaciones
 - Copy en español de OrinocoDev con sus siete clientes documentados (descripción, participación y soluciones), GLG (Global Logistic Group) y Colegio Simón Bolívar.
 - Los repositorios de OrinocoDev, GLG y el Colegio son privados. Sitios públicos enlazados desde el portafolio: Cuantia (mobile.cuantia.io), EnviosMB (enviosmb.com) y GLG (glgfreight.com).
 - Cuentas públicas de Instagram: OrinocoDev, ForoChats, Cuantia (dos), EnviosMB, OrinocoIO, GLG y Colegio Simón Bolívar; el resto de proyectos no tiene.
-- Retrato provisional en `public/img/portrait-placeholder.jpg`.
+- El hero no publica retrato: su composición es tipográfica, con el titular a la izquierda, el lead y los CTAs a la derecha y las cifras al pie.
 - No se publican imágenes de producto: se descartó la galería y cada proyecto se muestra solo con su texto. Las capturas disponibles no se usan en el sitio.
 - Ausencias que ninguna propuesta debe inventar: métricas de resultados, testimonios, logotipos de clientes, cifras de rendimiento.
 

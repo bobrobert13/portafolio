@@ -215,7 +215,7 @@ Paleta de papel y pigmento: dos neutros cálidos, un acento naranja y un verde o
 
 ### Secondary
 
-- **Oliva de archivo** (`#607938`): segunda voz del sistema; fondo del retrato, lavado de la sección de proyectos y tinte de los orbes ambientales.
+- **Oliva de archivo** (`#607938`): segunda voz del sistema; lavado de la sección de proyectos y tinte de los orbes ambientales.
 
 ### Neutral
 
@@ -276,7 +276,7 @@ Marco a sangre completa, sin borde exterior ni tope de 1440 px. El contenido res
 
 Las secciones se separan con una hairline inferior. Desde 1024 × 720 px el home usa pantallas apiladas de `100dvh` con `position: sticky`, salvo el capítulo de proyectos, que crece con su contenido y no se fija ni recorta. En resoluciones densas (`min-resolution: 1.5dppx`) el apilado vuelve a flujo natural para reducir recortes bajo ampliación. Dentro de cada pantalla el ritmo es 76 px arriba y 68 px abajo en escritorio, comprimido a 64 y 48 en portátiles bajos.
 
-Rejillas observadas: hero `1.05fr / 0.95fr`; proyectos en mosaico de cuatro columnas desde 1024 px; kit en mosaico absoluto de tres columnas; manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
+Rejillas observadas: hero `1.18fr / 0.82fr` solo para el titular y el bloque de lead y CTAs, que comparten línea de base; proyectos en mosaico de cuatro columnas desde 1024 px; kit en mosaico absoluto de tres columnas; manifiesto en tres columnas. Cuando dos bloques comparten borde, la rejilla usa `gap: 1px` sobre fondo `rule`, de modo que el hueco es la línea.
 
 Textos largos se limitan a 42–54 rem. Ninguna columna de lectura pasa de 672 px.
 

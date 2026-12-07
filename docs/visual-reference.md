@@ -315,10 +315,11 @@ el que se usa, sin condensar. Sin peticiones a Google en runtime.
 
 ### Imagen
 
-`public/img/portrait-placeholder.jpg` es una foto de Unsplash usada como
-marcador. Se reemplaza por el retrato definitivo sin tocar el layout. El panel
-del hero aplica `grayscale` + `mix-blend-multiply` sobre el acento para el
-duotono; el about ya no usa imagen: su composición es tipográfica.
+El hero no publica retrato: es una pieza tipográfica. El titular abre la
+columna izquierda, el lead y los CTAs cierran la derecha sobre la misma línea de
+base, y las cifras forman la franja inferior con divisores de 1 px. El fondo es
+el campo de orbes ambientales del sistema. El about tampoco usa imagen: su
+composición es tipográfica.
 
 ### Diferencias intencionales
 
@@ -330,9 +331,8 @@ duotono; el about ya no usa imagen: su composición es tipográfica.
   pie cubre los enlaces. En escritorio, las pantallas apiladas añaden un script
   de navegación para anclas, foco y deriva del contenido; el cubrimiento entre
   pantallas no usa JavaScript.
-- En móvil el retrato del hero va debajo del texto, con máscara inferior, en
-  lugar de superponerse. El texto oscuro sobre una placa oscura no garantiza
-  contraste en modo claro.
+- En móvil el hero mantiene el orden tipográfico: eyebrow, titular, lead, CTAs y
+  cifras en una sola columna, con las cifras al pie de la sección.
 - Sin enlaces a rutas inexistentes: los CTAs apuntan a `#contacto`, anclas de la
   página o `mailto:`; los testimonios se declaran pendientes.
 - Los botones que envían correo solo se renderizan cuando
@@ -362,7 +362,6 @@ duotono; el about ya no usa imagen: su composición es tipográfica.
 | Pantallas apiladas      | `src/infra/styles/slides.css`                     |
 | Toggle de tema          | `src/infra/components/ThemeToggle.astro`          |
 | Flechas                 | `src/infra/components/ArrowIcon.astro`            |
-| Retrato provisional     | `public/img/portrait-placeholder.jpg`             |
 
 ## 11. Pantallas apiladas
 

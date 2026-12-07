@@ -1,8 +1,8 @@
 ---
-import { Picture } from 'astro:assets';
 import ArrowIcon from '@/infra/components/ArrowIcon.astro';
 import BaseButton from '@/infra/components/BaseButton.vue';
-import portrait from '@/assets/portrait-placeholder.jpg';
+import LinkedInIcon from '@/infra/components/LinkedInIcon.astro';
+import { site } from '@/config';
 import { homeCopy } from '../i18n';
 
 const copy = homeCopy.hero;
@@ -12,7 +12,7 @@ const contactHref = '#contacto';
 <section
 	id="inicio"
 	aria-labelledby="hero-title"
-	class="relative isolate grid grid-cols-1 border-b border-line lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
+	class="relative isolate flex flex-col border-b border-line"
 >
 	<div
 		class="ambient-field"
@@ -22,37 +22,54 @@ const contactHref = '#contacto';
 		<span class="ambient-orb orb-hero-b"></span>
 		<span class="ambient-orb orb-hero-c"></span>
 	</div>
-	<div class="hero-copy slide-anim relative z-2 flex flex-col justify-center px-[1.125rem] pt-[8.75rem] pb-11 md:px-6 md:pt-18 md:pb-14 lg:pl-11 lg:pr-9 lg:pt-22 lg:pb-18 min-[1440px]:pr-11">
-		<p class="eyebrow">{copy.eyebrow}</p>
-		<h1
-			id="hero-title"
-			class="mt-5 max-w-[clamp(600px,40vw,1000px)] text-[clamp(2.6875rem,5.35vw,7rem)] leading-none tracking-[-0.04em]"
-		>
-			{copy.title.map((line) => (
-				<span class="block">{line}</span>
-			))}
-		</h1>
-		<p class="mt-6 max-w-[clamp(510px,32vw,680px)] text-[clamp(1.0625rem,1.55vw,1.75rem)] leading-[1.5] text-muted">
-			{copy.lead}
-		</p>
-		<div class="mt-7 flex flex-wrap items-center gap-2.5 lg:mt-8.5">
-			<BaseButton href={contactHref}>
-				{copy.primaryCta}
-				<ArrowIcon
-					slot="trailing"
-					class="size-4 shrink-0"
-				/>
-			</BaseButton>
-			<BaseButton
-				href="#proyectos"
-				variant="ghost"
-			>
-				{copy.secondaryCta}
-				<ArrowIcon
-					slot="trailing"
-					class="size-4 shrink-0"
-				/>
-			</BaseButton>
+	<div class="hero-copy slide-anim relative z-2 flex flex-1 flex-col justify-center px-[1.125rem] pt-[8.75rem] pb-11 md:px-6 md:pt-18 md:pb-14 lg:px-11 lg:pt-22 lg:pb-18">
+		<div class="grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-end lg:gap-12 xl:gap-16">
+			<div>
+				<p class="eyebrow">{copy.eyebrow}</p>
+				<h1
+					id="hero-title"
+					class="mt-4 max-w-[13ch] text-[clamp(2.6875rem,min(7.2vw,11vh),8rem)] leading-[0.94] tracking-[-0.04em]"
+				>
+					{copy.title.map((line) => (
+						<span class="block">{line}</span>
+					))}
+				</h1>
+			</div>
+
+			<div class="flex flex-col items-start">
+				<p class="max-w-[46ch] text-[clamp(1.0625rem,min(1.5vw,2.1vh),1.75rem)] leading-[1.5] text-muted">
+					{copy.lead}
+				</p>
+				<div class="mt-7 flex flex-wrap items-center gap-2.5 lg:mt-8">
+					<a
+						class="inline-grid size-11 place-items-center rounded-btn border border-line text-ink transition-colors duration-150 hover:border-ink/25 hover:bg-ink/5"
+						href={site.socials.linkedin}
+						target="_blank"
+						rel="me noopener noreferrer"
+						aria-label={copy.linkedinLabel}
+						title={copy.linkedinLabel}
+					>
+						<LinkedInIcon class="size-4" />
+					</a>
+					<BaseButton href={contactHref}>
+						{copy.primaryCta}
+						<ArrowIcon
+							slot="trailing"
+							class="size-4 shrink-0"
+						/>
+					</BaseButton>
+					<BaseButton
+						href="#proyectos"
+						variant="ghost"
+					>
+						{copy.secondaryCta}
+						<ArrowIcon
+							slot="trailing"
+							class="size-4 shrink-0"
+						/>
+					</BaseButton>
+				</div>
+			</div>
 		</div>
 		<dl class="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-[1.375rem] lg:mt-11 lg:pt-6">
 			{copy.stats.map((stat) => (
@@ -62,28 +79,6 @@ const contactHref = '#contacto';
 				</div>
 			))}
 		</dl>
-	</div>
-
-	<div class="slide-anim relative h-[390px] overflow-hidden bg-plate [mask-image:linear-gradient(#000_82%,transparent_100%)] lg:h-auto lg:min-h-[520px] lg:[mask-image:none]">
-		<Picture
-			src={portrait}
-			formats={['avif', 'webp']}
-			widths={[480, 800, 1200]}
-			sizes="(min-width: 1024px) 50vw, 100vw"
-			alt={copy.portraitAlt}
-			loading="eager"
-			fetchpriority="high"
-			decoding="async"
-			class="absolute inset-0 h-full w-full object-cover object-[center_22%] grayscale mix-blend-multiply md:object-[center_42%] lg:object-top"
-		/>
-		<div
-			class="absolute inset-0 bg-[linear-gradient(90deg,var(--color-page)_0%,transparent_42%)]"
-			aria-hidden="true"
-		></div>
-		<div
-			class="noise absolute inset-0"
-			aria-hidden="true"
-		></div>
 	</div>
 </section>
 

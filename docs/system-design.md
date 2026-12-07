@@ -179,7 +179,7 @@ en `site.routes`.
   `prefers-color-scheme` o por `data-theme` en `<html>`, persistido en
   `localStorage` con el script previo al pintado.
 - Sin `tailwind.config.js`: Tailwind 4 se configura en CSS.
-- Las utilidades compartidas (`page-container`, `site-frame`, `eyebrow`, `noise`,
+- Las utilidades compartidas (`page-container`, `site-frame`, `eyebrow`,
   `skip-link`, `section-glow`, `ambient-field`, `ambient-orb`) viven en
   `utilities.css` como `@utility`. Un valor de un solo uso usa sintaxis arbitraria.
 - Las secciones del home forman pantallas apiladas con `position: sticky` y

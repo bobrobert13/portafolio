@@ -70,7 +70,6 @@ const es = {
 		lead: 'Casi cinco años trabajando con equipos y clientes para llevar productos de la idea a producción. Ordeno el alcance, priorizo lo que importa y cuido que la entrega llegue clara y a tiempo, y que el esfuerzo rinda.',
 		primaryCta: 'Hablemos',
 		secondaryCta: 'Ver proyectos',
-		portraitAlt: 'Retrato provisional del autor',
 		linkedinLabel: 'Perfil de LinkedIn',
 		stats: [
 			{ label: 'Años de experiencia', value: 'casi 5' },
