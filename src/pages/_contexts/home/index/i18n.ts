@@ -189,7 +189,7 @@ const es = {
 
 	contact: {
 		eyebrow: 'Trabajemos juntos',
-		title: 'Tu próximo sitio empieza con una conversación.',
+		title: 'Empecemos a planificar tu próximo proyecto.',
 		description:
 			'De una primera versión a una base que pueda crecer. Trabajo con negocios y personas que necesitan claridad sobre el problema antes de elegir la tecnología.',
 		badge: 'Disponibilidad',

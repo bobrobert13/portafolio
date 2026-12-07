@@ -229,9 +229,13 @@ npm run preview   # sirve el build localmente
   `frame-src`, `connect-src`, estilos, fuentes e imágenes); el resto sigue en
   `'self'`. El salto de `www` al apex es una Redirect Rule de Cloudflare.
   nginx necesita equivalentes.
-- El retrato vive en `src/assets/` y `astro:assets` genera AVIF, WebP y JPEG con
-  `srcset`; las fuentes se sirven desde `public/`. La única petición a un tercero
-  es el script de Tawk.to, que no se carga hasta que el visitante abre la burbuja.
+- El hero no carga imágenes ni publica retrato: su retícula es titular a la
+  izquierda, lead y CTAs a la derecha, cifras al pie, todo sobre el campo de
+  orbes ambientales. Las fuentes se sirven desde `public/`. El favicon es el
+  isotipo de la marca en el naranja de acento y sin fondo (`favicon.svg`,
+  `favicon.ico`); `apple-touch-icon.png` lleva papel detrás porque iOS descarta
+  la transparencia. La única petición a un tercero es el script de Tawk.to, que
+  no se carga hasta que el visitante abre la burbuja.
 - `dist/`, `.astro/`, `node_modules/` y `graphify-out/` no se versionan. `.env` y
   `.env.production` están en `.gitignore`; `.env.example` sí se versiona.
 
