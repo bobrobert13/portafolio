@@ -327,8 +327,7 @@ No hay recortes decorativos. `overflow: clip` aparece solo donde una pantalla ap
 
 ### Experience Chapter
 
-- **Shape:** cabecera de capítulo con logo de 48 px, nombre en `panel-title-lg`, metadato mono y una frase de contexto.
-- **Count:** número de proyectos en mono a la derecha, en singular (`proyecto`) cuando el capítulo tiene uno.
+- **Shape:** cabecera de capítulo con logo de 48 px, nombre en `panel-title-lg`, metadato mono y una frase de contexto. Sin conteo de proyectos: el capítulo no numera lo que muestra.
 - **Height:** el capítulo crece con su contenido; nunca fija alto ni scrollea por dentro.
 - **Separation:** hairline de 1 px sobre cada empresa y 40 px de aire arriba.
 

@@ -19,7 +19,7 @@ const hostOf = (url: string) => {
 		return '';
 	}
 };
-/** Determinista: el peso (soluciones) manda; la participación desborda a wide. EnviosMB wide de equilibrio para que cada fila sume 4. */
+/** Determinista: el peso (soluciones) manda; la participación desborda a wide. EnviosMB y API de pagos van wide para que cada fila sume 4. */
 const sizeOf = (
 	project: {
 		solutions?: { title: string; detail: string }[];
@@ -28,17 +28,19 @@ const sizeOf = (
 	},
 	isSingle: boolean,
 ) =>
-	(project.slug === 'sincronisa'
-		? 'nota'
-		: project.slug === 'enviosmb'
-			? 'wide'
-			: (project.solutions?.length ?? 0) >= 8 || (isSingle && (project.solutions?.length ?? 0) >= 4)
-				? 'band'
-				: (project.solutions?.length ?? 0) >= 4
+	(project.slug === 'enviosmb' || project.slug === 'api-pagos'
+		? 'wide'
+		: (project.solutions?.length ?? 0) >= 8 || (isSingle && (project.solutions?.length ?? 0) >= 4)
+			? 'band'
+			: (project.solutions?.length ?? 0) >= 4
+				? 'wide'
+				: (project.participation?.length ?? 0) >= 6 && (project.solutions?.length ?? 0) <= 2
 					? 'wide'
-					: (project.participation?.length ?? 0) >= 6 && (project.solutions?.length ?? 0) <= 2
-						? 'wide'
-						: 'tile') as 'tile' | 'wide' | 'band' | 'nota';
+					: 'tile') as 'tile' | 'wide' | 'band';
+
+/** Entries flagged `hidden` stay in the copy but never reach the grid. */
+const visible = <T extends { hidden?: true }>(projects: T[]): T[] =>
+	projects.filter((project) => !project.hidden);
 ---
 
 <section
@@ -72,117 +74,116 @@ const sizeOf = (
 			</a>
 		</header>
 
-		{copy.items.map((company) => (
-			<section
-				class="chapter"
-				aria-labelledby={`company-${company.slug}`}
-			>
-				<header class="chapter-head">
-					<span
-						class="chapter-logo"
-						aria-hidden="true"
-					>
-						{company.logo && (
-							<Logo
-								src={company.logo}
-								size={48}
-							/>
-						)}
-					</span>
-					<div class="chapter-title">
-						<h3 id={`company-${company.slug}`}>{company.name}</h3>
-						<p>{company.period ? `${company.meta} · ${company.period}` : company.meta}</p>
-						{company.context && <p class="chapter-context">{company.context}</p>}
-					</div>
-					<p>
-						{company.projects.length}{' '}
-						{company.projects.length === 1 ? copy.projectLabel : copy.projectsLabel}
-					</p>
-				</header>
+		{copy.items.map((company) => {
+			const projects = visible(company.projects);
+			return (
+				<section
+					class="chapter"
+					aria-labelledby={`company-${company.slug}`}
+				>
+					<header class="chapter-head">
+						<span
+							class="chapter-logo"
+							aria-hidden="true"
+						>
+							{company.logo && (
+								<Logo
+									src={company.logo}
+									size={48}
+								/>
+							)}
+						</span>
+						<div class="chapter-title">
+							<h3 id={`company-${company.slug}`}>{company.name}</h3>
+							<p>{company.period ? `${company.meta} · ${company.period}` : company.meta}</p>
+							{company.context && <p class="chapter-context">{company.context}</p>}
+						</div>
+					</header>
 
-				<div class="tiles">
-					{company.projects.map((project) => {
-						const size = sizeOf(project, company.projects.length === 1);
-						const solCount = project.solutions?.length ?? 0;
-						const partCount = project.participation?.length ?? 0;
-						const deep = partCount + solCount > 0 && size !== 'nota';
-						return (
-							<article
-								class={size === 'tile' ? 'tile' : `tile tile--${size}`}
-								aria-labelledby={`project-${project.slug}`}
-							>
-								<div class="tile-head">
-									<span
-										class="tile-logo"
-										aria-hidden="true"
-									>
-										{project.logo && (
-											<Logo
-												src={project.logo}
-												size={24}
-											/>
-										)}
-									</span>
-									<h4 id={`project-${project.slug}`}>{project.name}</h4>
-									<span class="tag">{company.name}</span>
-								</div>
-								{(project.instagram?.length || project.url) && (
-									<p class="tile-links">
-										{project.instagram?.map((url) => (
-											<SocialLink
-												href={url}
-												label={`Instagram · @${handleOf(url)}`}
-												icon="instagram"
-											/>
-										))}
-										{project.url && (
-											<SocialLink
-												href={project.url}
-												label={`${copy.siteLabel} · ${hostOf(project.url)}`}
-												icon="site"
-											/>
-										)}
-									</p>
-								)}
-								{project.detail && <p class="tile-detail">{project.detail}</p>}
-								{deep && (
-									<details class="tile-details">
-										<summary>
-											{copy.detailsPrefix} {copy.participationLabel} y {copy.solutionsLabel}
-										</summary>
-										<div class="tile-details-body">
-											{project.participation?.length ? (
-												<div>
-													<p class="eyebrow">{copy.participationLabel}</p>
-													<ul role="list">
-														{project.participation.map((line) => (
-															<li>{line}</li>
-														))}
-													</ul>
-												</div>
-											) : null}
-											{project.solutions?.length ? (
-												<div>
-													<p class="eyebrow">{copy.solutionsLabel}</p>
-													<ul role="list">
-														{project.solutions.map((solution) => (
-															<li>
-																<strong>{solution.title}</strong>
-																<span>{solution.detail}</span>
-															</li>
-														))}
-													</ul>
-												</div>
-											) : null}
-										</div>
-									</details>
-								)}
-							</article>
-						);
-					})}
-				</div>
-			</section>
-		))}
+					<div class="tiles">
+						{projects.map((project) => {
+							const size = sizeOf(project, projects.length === 1);
+							const solCount = project.solutions?.length ?? 0;
+							const partCount = project.participation?.length ?? 0;
+							const deep = partCount + solCount > 0;
+							return (
+								<article
+									class={size === 'tile' ? 'tile' : `tile tile--${size}`}
+									aria-labelledby={`project-${project.slug}`}
+								>
+									<div class="tile-head">
+										<span
+											class="tile-logo"
+											aria-hidden="true"
+										>
+											{project.logo && (
+												<Logo
+													src={project.logo}
+													size={24}
+												/>
+											)}
+										</span>
+										<h4 id={`project-${project.slug}`}>{project.name}</h4>
+										<span class="tag">{company.name}</span>
+									</div>
+									{(project.instagram?.length || project.url) && (
+										<p class="tile-links">
+											{project.instagram?.map((url) => (
+												<SocialLink
+													href={url}
+													label={`Instagram · @${handleOf(url)}`}
+													icon="instagram"
+												/>
+											))}
+											{project.url && (
+												<SocialLink
+													href={project.url}
+													label={`${copy.siteLabel} · ${hostOf(project.url)}`}
+													icon="site"
+												/>
+											)}
+										</p>
+									)}
+									{project.detail && <p class="tile-detail">{project.detail}</p>}
+									{deep && (
+										<details class="tile-details">
+											<summary>
+												{copy.detailsPrefix} {copy.participationLabel} y {copy.solutionsLabel}
+											</summary>
+											<div class="tile-details-body">
+												{project.participation?.length ? (
+													<div>
+														<p class="eyebrow">{copy.participationLabel}</p>
+														<ul role="list">
+															{project.participation.map((line) => (
+																<li>{line}</li>
+															))}
+														</ul>
+													</div>
+												) : null}
+												{project.solutions?.length ? (
+													<div>
+														<p class="eyebrow">{copy.solutionsLabel}</p>
+														<ul role="list">
+															{project.solutions.map((solution) => (
+																<li>
+																	<strong>{solution.title}</strong>
+																	<span>{solution.detail}</span>
+																</li>
+															))}
+														</ul>
+													</div>
+												) : null}
+											</div>
+										</details>
+									)}
+								</article>
+							);
+						})}
+					</div>
+				</section>
+			);
+		})}
 	</div>
 </section>
 
@@ -330,9 +331,6 @@ const sizeOf = (
 		border: 1px solid var(--color-control-line);
 		border-radius: var(--radius-card);
 		background: var(--color-page);
-	}
-	.tile--nota {
-		background: var(--color-band);
 	}
 	.tile-head {
 		display: flex;

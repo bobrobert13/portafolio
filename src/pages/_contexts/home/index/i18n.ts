@@ -25,6 +25,8 @@ interface ProjectCopy {
 	participation?: string[];
 	solutions?: ProjectSolution[];
 	logo?: string | ImageMetadata;
+	/** Keeps the entry out of the rendered grid while its copy is still being written. */
+	hidden?: true;
 }
 
 interface CompanyCopy {
@@ -48,8 +50,6 @@ interface ProjectsCopy {
 	participationLabel: string;
 	solutionsLabel: string;
 	detailsPrefix: string;
-	projectsLabel: string;
-	projectLabel: string;
 	cta: string;
 	items: CompanyCopy[];
 }
@@ -241,8 +241,6 @@ const es = {
 		participationLabel: 'Mi participación',
 		solutionsLabel: 'Soluciones',
 		detailsPrefix: 'Ver',
-		projectsLabel: 'proyectos',
-		projectLabel: 'proyecto',
 		cta: 'Hablemos',
 		items: [
 			{
@@ -438,6 +436,7 @@ const es = {
 						slug: 'sincronisa',
 						name: 'SincronISA - API Valery',
 						logo: sincronisaLogo,
+						hidden: true,
 						detail:
 							'Proyecto de OrinocoDev. El alcance, la participación y las soluciones están pendientes de documentar.',
 					},
